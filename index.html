@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2a1b3d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="מורה פרטי">
+<title>מורה פרטי</title>
+<meta name="claude:search" content="אפליקציית לימוד אישית בעברית שנפתחת בברכת שלום על רקע נוף מצויר שהשמיים שלו משתנים לפי שעות היום. מדף של תיקיות נושאים: נכנסים לתיקייה, בוחרים שיעור וממשיכים מאיפה שעצרו, וההתקדמות נשמרת. התיקייה הראשונה היא קורס שעונים אינטראקטיבי של 12 שיעורים, ואפשר לרשום נושאים חדשים שרוצים ללמוד.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#fffdf9,#1d1a24);--ink:light-dark(#1f1a2b,#f1edf6);--mute:light-dark(#6b6478,#b3abc2);
+--line:light-dark(#ece6ef,#332d3f);--soft:light-dark(#f4eff6,#28232f);
+--sky1:#ff9a6b;--sky2:#6b3f8c;--h1:#b5527a;--h2:#7d3a72;--h3:#4a2a5e;--h4:#2a1b3d;--sun:#ffd9a0;--gink:#fff;--gsub:rgba(255,255,255,.82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--h4);color:var(--ink);font:17px/1.5 Assistant,Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+[hidden]{display:none!important}
+
+/* scene */
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+#scene .s1{stop-color:var(--sky1)}#scene .s2{stop-color:var(--sky2)}
+#scene .sun{fill:var(--sun)}
+#scene .a{fill:var(--h1)}#scene .b{fill:var(--h2)}#scene .c{fill:var(--h3)}#scene .d{fill:var(--h4)}
+#scene .stars{opacity:0;fill:#fff}
+.night #scene .stars{opacity:.9}
+#scene path,#scene circle,#scene stop{transition:fill 1.2s,stop-color 1.2s}
+
+/* home */
+#home{position:fixed;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 28px) 0 calc(env(safe-area-inset-bottom,0px) + 22px)}
+.hello{padding-inline:max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-left,0px));color:var(--gink)}
+.hello h1{font:700 clamp(84px,24vw,150px)/.82 Karantina,Assistant,sans-serif;margin:0;letter-spacing:-.01em}
+.hello p{margin:10px 0 0;font-size:19px;font-weight:600;color:var(--gsub)}
+.load .hello h1{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.load .hello p{animation:rise 1s .25s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.spacer{flex:1}
+.shelfhead{display:flex;justify-content:space-between;align-items:baseline;padding-inline:24px;color:#fff;margin-bottom:10px}
+.shelfhead h2{font:700 34px/1 Karantina,sans-serif;margin:0}
+.shelfhead span{font-size:15px;opacity:.8}
+.shelf{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 24px 12px;scrollbar-width:none;overscroll-behavior-x:contain}
+.shelf::-webkit-scrollbar{display:none}
+.load .shelf{animation:rise .9s .45s cubic-bezier(.2,.8,.2,1) both}
+
+/* folder */
+.folder{flex:none;width:min(62vw,230px);aspect-ratio:1/.86;scroll-snap-align:start;position:relative;border:0;padding:0;background:none;text-align:start;color:#fff}
+.folder .back{position:absolute;inset:0;border-radius:6px 18px 18px 18px;background:var(--fc);filter:brightness(.78)}
+.folder .back::before{content:"";position:absolute;top:-14px;right:0;width:46%;height:22px;background:inherit;border-radius:12px 12px 0 0}
+.folder .sheet{position:absolute;inset:10px 14px auto 14px;height:60%;background:#fffdf9;border-radius:6px;transform:rotate(-3deg);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.folder .sheet+.sheet{transform:rotate(2deg);inset-inline:20px 10px;background:#f3ece4}
+.folder .front{position:absolute;inset:26% 0 0 0;border-radius:18px;background:var(--fc);padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 -1px 0 rgba(255,255,255,.25) inset,0 12px 30px rgba(20,10,30,.35);transition:transform .25s}
+.folder:active .front{transform:translateY(6px)}
+.folder svg.ic{position:absolute;top:12px;left:14px;width:44px;height:44px}
+.folder b{font:700 38px/.95 Karantina,sans-serif}
+.folder small{font-size:14px;opacity:.9;margin-top:4px}
+.folder .meter{height:6px;border-radius:9px;background:rgba(255,255,255,.28);margin-top:8px;overflow:hidden}
+.folder .meter i{display:block;height:100%;background:#fff;border-radius:9px}
+.folder.wish .back,.folder.wish .front{background:rgba(255,255,255,.14);filter:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.folder.wish .front{border:2px dashed rgba(255,255,255,.55);box-shadow:none}
+.folder.add .front{align-items:center;justify-content:center;text-align:center}
+.folder.add .plus{font:400 64px/0.8 Karantina,sans-serif}
+
+.resume{margin:8px 24px 0;display:flex;align-items:center;gap:14px;width:calc(100% - 48px);padding:12px 16px;border:0;border-radius:16px;background:rgba(255,253,249,.94);color:#1f1a2b;text-align:start;box-shadow:0 10px 30px rgba(20,10,30,.25)}
+.resume .dot{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--fc,#b3123f);color:#fff;font-weight:800}
+.resume span{display:block;font-size:14px;color:#6b6478}
+.resume strong{display:block;font-size:17px;line-height:1.25}
+.load .resume{animation:rise .9s .6s cubic-bezier(.2,.8,.2,1) both}
+
+/* folder sheet */
+.panel{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(15,8,25,.35)}
+.panel .card{background:var(--paper);border-radius:28px 28px 0 0;max-height:calc(100% - env(safe-area-inset-top,0px) - 46px);display:flex;flex-direction:column;animation:up .38s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+@keyframes up{from{transform:translateY(100%)}}
+.ph{position:relative;background:var(--fc);color:#fff;border-radius:28px 28px 0 0;padding:16px 24px 22px}
+.grab{width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.5);margin:0 auto 12px}
+.ph h2{font:700 56px/.9 Karantina,sans-serif;margin:0}
+.ph p{margin:6px 0 0;opacity:.92;font-size:16px}
+.x{position:absolute;top:14px;left:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:1}
+.pbar{display:flex;gap:4px;margin-top:14px}
+.pbar i{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.25)}
+.pbar i.d{background:#fff}.pbar i.h{background:rgba(255,255,255,.6)}
+.list{overflow-y:auto;padding:6px 20px calc(env(safe-area-inset-bottom,0px) + 24px);-webkit-overflow-scrolling:touch}
+.list h3{font:700 28px/1 Karantina,sans-serif;margin:22px 4px 4px;color:var(--ink)}
+.list h3 small{display:block;font:400 15px/1.4 Assistant,sans-serif;color:var(--mute);margin-top:4px}
+.ls{list-style:none;margin:0;padding:0}
+.ls button{width:100%;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:start}
+.ls button:active{background:var(--soft)}
+.ring{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--ink);background:conic-gradient(var(--fc) calc(var(--p)*1%),var(--soft) 0)}
+.ring span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--paper)}
+.ls .done .ring span{background:var(--fc);color:#fff}
+.ls b{display:block;font-size:17px;line-height:1.25}
+.ls small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.ls em{font-style:normal;font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
+.ls .done em{color:var(--fc)}
+.ls .now em{color:var(--fc)}
+
+/* lesson */
+#lesson{position:fixed;inset:0;z-index:8;background:#fff;display:flex;flex-direction:column}
+.lbar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 6px) 12px 8px;background:var(--fc);color:#fff}
+.lbar button{display:flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 10px;border:0;border-radius:22px;background:rgba(255,255,255,.18);color:#fff;font-weight:700}
+.lbar strong{flex:1;font-size:16px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#frame{flex:1;width:100%;border:0;display:block;background:#fff}
+
+/* add sheet */
+.form{padding:20px 24px calc(env(safe-area-inset-bottom,0px) + 26px);display:grid;gap:12px}
+.form label{font-weight:700}
+.form input{width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--soft)}
+.form input:focus{border-color:var(--fc);outline:none}
+.form p{margin:0;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:10px 14px;border-radius:99px;border:0;background:var(--soft);font-size:15px}
+.go{height:52px;border:0;border-radius:16px;background:var(--fc);color:#fff;font-weight:800;font-size:17px}
+.wl{list-style:none;margin:0;padding:0}
+.wl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wl button{height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--soft);font-size:15px}
+
+@media(min-width:760px){
+ .panel{justify-content:center;align-items:center;padding:24px}
+ .panel .card{width:min(640px,100%);border-radius:28px;max-height:88vh}
+ .shelf{padding-inline:max(24px,calc((100vw - 1100px)/2))}
+ .hello,.shelfhead{padding-inline:max(24px,calc((100vw - 1100px)/2))}
+ .resume{margin-inline:max(24px,calc((100vw - 1100px)/2));width:auto;max-width:520px}
+}
+@media(max-height:620px){.hello h1{font-size:76px}.folder{width:min(48vw,190px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body id="tutor-shell" class="load">
+
+<svg id="scene" viewBox="0 0 400 860" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s2"/><stop offset=".62" class="s1"/></linearGradient></defs>
+ <rect width="400" height="860" fill="url(#sky)"/>
+ <g class="stars" id="stars"></g>
+ <circle class="sun" id="sun" cx="290" cy="330" r="46"/>
+ <path class="a" d="M0 430 C60 390 110 400 160 420 S260 370 320 395 S380 420 400 410 V860 H0Z"/>
+ <path class="b" d="M0 500 C50 470 90 455 150 480 S240 520 300 470 S370 455 400 470 V860 H0Z"/>
+ <path class="c" d="M0 580 C70 540 130 560 190 575 S300 530 400 560 V860 H0Z"/>
+ <path class="d" d="M0 650 C90 620 160 640 230 630 S340 610 400 625 V860 H0Z"/>
+</svg>
+
+<main id="home">
+ <header class="hello">
+  <h1 id="hi">שלום, מאור</h1>
+  <p id="sub"></p>
+ </header>
+ <div class="spacer"></div>
+ <div class="shelfhead"><h2>התיקיות שלי</h2><span id="count"></span></div>
+ <div class="shelf" id="shelf" aria-label="תיקיות נושאים"></div>
+ <button class="resume" id="resume" hidden></button>
+</main>
+
+<div class="panel" id="topic" hidden role="dialog" aria-modal="true" aria-labelledby="tname">
+ <div class="card">
+  <div class="ph"><div class="grab"></div><button class="x" id="tclose" aria-label="סגירת התיקייה">✕</button>
+   <h2 id="tname"></h2><p id="tdesc"></p><div class="pbar" id="tbar"></div></div>
+  <div class="list" id="tlist"></div>
+ </div>
+</div>
+
+<div class="panel" id="add" hidden role="dialog" aria-modal="true" aria-labelledby="aname" style="--fc:#5b3a8c">
+ <div class="card">
+  <div class="ph"><div class="grab"></div><button class="x" id="aclose" aria-label="סגירה">✕</button>
+   <h2 id="aname">נושא חדש</h2><p>מה בא לך ללמוד? רשום כאן, והתיקייה תחכה על המדף עד שנבנה לה שיעורים.</p></div>
+  <form class="form" id="aform">
+   <label for="wish">שם הנושא</label>
+   <input id="wish" maxlength="40" placeholder="למשל: אסטרונומיה" autocomplete="off">
+   <div class="chips" id="ideas"></div>
+   <button class="go" type="submit">הוספה למדף</button>
+   <p>כשתרצה להתחיל, כתוב לי בצ׳אט ״בוא נבנה את התיקייה של…״ ואכין לה שיעורים כמו בקורס השעונים.</p>
+   <ul class="wl" id="wl"></ul>
+  </form>
+ </div>
+</div>
+
+<section id="lesson" hidden>
+ <div class="lbar"><button id="lback" aria-label="חזרה לתיקייה"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3l6 6-6 6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>לתיקייה</button><strong id="ltitle"></strong></div>
+ <iframe id="frame" name="tutor-lesson" title="שיעור"></iframe>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ---- topics: each new subject is one more entry here ---- */
+const PASS={3:5,4:4,5:4,6:4,7:4,8:4,9:4,10:4,11:4,12:6};
+const TOPICS=[{
+ id:'watches',name:'שעונים',color:'#b3123f',src:'watches.html',
+ desc:'איך שעון עובד, איך הגענו לכאן, ומי מי בתעשייה. 12 שיעורים עם הדמיות, משחקים ובחנים.',
+ icon:'<circle cx="22" cy="22" r="17" fill="none" stroke="#fff" stroke-width="3"/><path d="M22 11v11l7 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="17" y="1" width="10" height="5" rx="2" fill="#fff"/>',
+ mods:[{t:'איך שעון עובד',d:'כל סוגי ההפעלה, מהקפיץ ועד השבב.'},{t:'איך הגענו לכאן',d:'ההיסטוריה של מדידת הזמן.'},{t:'מי מי היום',d:'מותגים, קבוצות ודגמים שכדאי להכיר.'}],
+ lessons:[
+  [0,'המנגנון המכני הידני','תלת-ממד של מנגנון שלם, מעבדת כיול, משחק הרכבה ובוחן'],
+  [0,'המנגנון האוטומטי','רוטור שמסתובב עם היד, ומתי שעון אוטומטי נעצר'],
+  [0,'קוורץ','גביש שרוטט 32,768 פעם בשנייה'],
+  [0,'ספרינג דרייב, סולארי וקינטי','המנגנונים ההיברידיים'],
+  [0,'השעון החכם','מעבד, חיישנים וסוללה'],
+  [0,'סיבוכים','תאריך, כרונוגרף, GMT, מופע ירח וטורבילון'],
+  [1,'משעון שמש למטוטלת','שעון מים, השעון המכני הראשון והמטוטלת של הויגנס'],
+  [1,'מהכיס אל פרק היד','הריסון, שעוני כיס והאויסטר העמיד במים'],
+  [1,'משבר הקוורץ והתחייה','אסטרון, סווטש, והחזרה של המכני'],
+  [2,'מפת התעשייה','שווייץ, יפן, גרמניה והקבוצות הגדולות'],
+  [2,'האייקונים','הדגמים שכל חובב מזהה ממבט'],
+  [2,'פרויקט סיום: השעון שלך','מעצבים שעון ומקבלים ביקורת על כל בחירה']
+ ],
+ progress(n){
+  const S=get('watchcourse-v1')||{}, f=a=>a.filter(Boolean).length/a.length;
+  if(n==1) return f([(S.explored||[]).length>=5,S.lab,S.built,(S.quiz||0)>=6]);
+  if(n==2){const o=S.l2||{};return f([o.rotor,o.day,o.built,(o.quiz||0)>=5]);}
+  const o=(S.lx||{})[n]||{}; return f([o.sim,o.built,(o.quiz||0)>=PASS[n]]);
+ },
+ href:n=>'watches.html#lesson-'+n
+}];
+const IDEAS=['אסטרונומיה','היסטוריה של ישראל','צילום','בישול','השקעות','מוזיקה'];
+
+let A=get('tutor-app-v1')||{};A.wishes=A.wishes||[];
+const save=()=>put('tutor-app-v1',A);
+const T=id=>TOPICS.find(t=>t.id==id);
+const stat=t=>{const p=t.lessons.map((_,i)=>t.progress(i+1));return{p,done:p.filter(x=>x>=1).length,next:p.findIndex(x=>x<1)};};
+
+/* ---- time of day ---- */
+const PH={
+ morning:{s1:'#ffd7b5',s2:'#f6a5a5',h:['#ec9a86','#cf7180','#9a5274','#563660'],sun:'#fff1c9',g:'#3a1f3f',gs:'rgba(58,31,63,.78)',sy:300,w:'בוקר טוב. מה לומדים הבוקר?'},
+ day:{s1:'#e3f3fb',s2:'#86c3ea',h:['#9cc9b9','#62a397','#3c7682','#244860'],sun:'#fffbe8',g:'#15324a',gs:'rgba(21,50,74,.78)',sy:190,w:'צהריים טובים. יש לך כמה דקות לשיעור?'},
+ evening:{s1:'#ff9a6b',s2:'#6b3f8c',h:['#b5527a','#7d3a72','#4a2a5e','#2a1b3d'],sun:'#ffd9a0',g:'#fff',gs:'rgba(255,255,255,.85)',sy:360,w:'ערב טוב. מה בא לך ללמוד הערב?'},
+ night:{s1:'#2c3c78',s2:'#0c1430',h:['#34427a','#252f5c','#1a2245','#0f152c'],sun:'#f4f1e6',g:'#fff',gs:'rgba(255,255,255,.82)',sy:220,w:'לילה טוב. שיעור קצר לפני השינה?'}
+};
+function sky(){
+ const h=new Date().getHours(), k=h>=5&&h<11?'morning':h>=11&&h<17?'day':h>=17&&h<20?'evening':'night', P=PH[k], r=document.documentElement.style;
+ r.setProperty('--sky1',P.s1);r.setProperty('--sky2',P.s2);r.setProperty('--sun',P.sun);r.setProperty('--gink',P.g);r.setProperty('--gsub',P.gs);
+ P.h.forEach((c,i)=>r.setProperty('--h'+(i+1),c));
+ $('#sun').setAttribute('cy',P.sy); document.body.classList.toggle('night',k=='night');
+ document.querySelector('meta[name=theme-color]')?.setAttribute('content',P.s2);
+ $('#sub').textContent=P.w;
+}
+let st='';for(let i=0;i<70;i++){const x=(i*97.3)%400,y=(i*53.7)%380,r=i%7?0.8:1.5;st+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`}
+$('#stars').innerHTML=st;
+
+/* ---- home ---- */
+function renderHome(){
+ $('#shelf').innerHTML=TOPICS.map(t=>{const s=stat(t),pct=Math.round(s.p.reduce((a,b)=>a+b,0)/s.p.length*100);
+  return `<button class="folder" data-t="${t.id}" style="--fc:${t.color}" aria-label="תיקיית ${esc(t.name)}, ${s.done} מתוך ${t.lessons.length} שיעורים הושלמו"><span class="back"></span><span class="sheet"></span><span class="sheet"></span><span class="front"><svg class="ic" viewBox="0 0 44 44" aria-hidden="true">${t.icon}</svg><b>${esc(t.name)}</b><small>${s.done} מתוך ${t.lessons.length} שיעורים</small><span class="meter"><i style="width:${pct}%"></i></span></span></button>`}).join('')
+ + A.wishes.map((w,i)=>`<button class="folder wish" data-w="${i}" aria-label="נושא שמחכה: ${esc(w)}"><span class="back"></span><span class="front"><b>${esc(w)}</b><small>מחכה לשיעורים</small></span></button>`).join('')
+ + `<button class="folder wish add" id="addbtn" aria-label="הוספת נושא חדש"><span class="back"></span><span class="front"><span class="plus">+</span><small>נושא חדש</small></span></button>`;
+ const n=TOPICS.length+A.wishes.length; $('#count').textContent=n==1?'תיקייה אחת':n+' תיקיות';
+ // resume
+ let L=A.last&&T(A.last.t)?A.last:null, t=L?T(L.t):TOPICS[0], s=stat(t);
+ let n2=L&&t.progress(L.n)<1?L.n:(s.next<0?null:s.next+1);
+ const b=$('#resume');
+ if(n2){b.hidden=false;b.style.setProperty('--fc',t.color);b.dataset.t=t.id;b.dataset.n=n2;
+  b.innerHTML=`<span class="dot">${n2}</span><span><span>${t.progress(n2)>0||L?'להמשיך מאיפה שעצרת':'להתחיל ללמוד'} · ${esc(t.name)}</span><strong>${esc(t.lessons[n2-1][1])}</strong></span>`;}
+ else b.hidden=true;
+}
+
+/* ---- topic ---- */
+let cur=null;
+function openTopic(id,push){
+ const t=T(id); if(!t)return; cur=t; const s=stat(t);
+ const c=$('#topic'); c.style.setProperty('--fc',t.color);
+ $('#tname').textContent=t.name; $('#tdesc').textContent=`${t.desc} הושלמו ${s.done} מתוך ${t.lessons.length}.`;
+ $('#tbar').innerHTML=s.p.map(x=>`<i class="${x>=1?'d':x>0?'h':''}"></i>`).join('');
+ $('#tlist').innerHTML=t.mods.map((m,mi)=>`<h3>${esc(m.t)}<small>${esc(m.d)}</small></h3><ol class="ls">${t.lessons.map((l,i)=>l[0]!=mi?'':(()=>{const p=s.p[i],n=i+1,cl=p>=1?'done':i==s.next?'now':'',lab=p>=1?'הושלם':p>0?Math.round(p*100)+'%':i==s.next?'הבא בתור':'';
+   return `<li><button data-n="${n}" class="${cl}"><span class="ring" style="--p:${Math.round(p*100)}"><span>${p>=1?'✓':n}</span></span><span><b>${esc(l[1])}</b><small>${esc(l[2])}</small></span><em>${lab}</em></button></li>`})()).join('')}</ol>`).join('');
+ c.hidden=false;
+ if(push!==false&&location.hash!='#'+id) location.hash=id;
+}
+function openLesson(id,n,push){
+ const t=T(id); if(!t)return; cur=t; A.last={t:id,n};save();
+ const l=$('#lesson'); l.style.setProperty('--fc',t.color); $('#ltitle').textContent=`${n}. ${t.lessons[n-1][1]}`;
+ const f=$('#frame'), want=t.href(n);
+ if(!f.src.endsWith(want)) f.src=want;
+ l.hidden=false; $('#topic').hidden=true;
+ if(push!==false) location.hash=id+'-'+n;
+}
+function home(){ $('#topic').hidden=true; $('#lesson').hidden=true; $('#add').hidden=true; renderHome(); }
+
+/* ---- routing on the hash: #watches, #watches-3 ---- */
+function route(){
+ const h=location.hash.slice(1), m=h.match(/^([a-z]+)-(\d+)$/);
+ if(m&&T(m[1])) return openLesson(m[1],+m[2],false);
+ renderHome(); $('#lesson').hidden=true;
+ if(T(h)) return openTopic(h,false);
+ $('#topic').hidden=true;
+}
+addEventListener('hashchange',route);
+
+/* lesson page tells us when it moves on */
+addEventListener('message',e=>{
+ if(e.source!==$('#frame').contentWindow||!e.data||e.data.tutor!='route'||!cur)return;
+ const v=String(e.data.v), m=v.match(/^lesson-(\d+)$/);
+ if(m){const n=+m[1]; A.last={t:cur.id,n};save(); $('#ltitle').textContent=`${n}. ${cur.lessons[n-1][1]}`; history.replaceState(null,'','#'+cur.id+'-'+n);}
+ else if(v=='course'&&!$('#lesson').hidden){location.hash=cur.id;}
+});
+
+/* ---- add a subject ---- */
+function renderWishes(){
+ $('#ideas').innerHTML=IDEAS.filter(x=>!A.wishes.includes(x)).map(x=>`<button type="button" data-i="${esc(x)}">${esc(x)}</button>`).join('');
+ $('#wl').innerHTML=A.wishes.map((w,i)=>`<li><span>${esc(w)}</span><button type="button" data-del="${i}">הסרה מהמדף</button></li>`).join('');
+}
+function openAdd(){renderWishes();$('#add').hidden=false;$('#wish').focus({preventScroll:true});}
+$('#aform').addEventListener('submit',e=>{e.preventDefault();const v=$('#wish').value.trim();if(!v)return;if(!A.wishes.includes(v))A.wishes.push(v);save();$('#wish').value='';$('#add').hidden=true;renderHome();
+ requestAnimationFrame(()=>$('#shelf').scrollTo({left:-$('#shelf').scrollWidth,behavior:'smooth'}));});
+$('#ideas').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){$('#wish').value=b.dataset.i;$('#wish').focus();}});
+$('#wl').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){A.wishes.splice(+b.dataset.del,1);save();renderWishes();renderHome();}});
+$('#aclose').addEventListener('click',()=>{$('#add').hidden=true});
+
+/* ---- events ---- */
+$('#shelf').addEventListener('click',e=>{const f=e.target.closest('.folder');if(!f)return;
+ if(f.dataset.t) openTopic(f.dataset.t);
+ else if(f.dataset.w!=null){openAdd();}
+ else openAdd();});
+$('#resume').addEventListener('click',e=>{const b=e.currentTarget;openLesson(b.dataset.t,+b.dataset.n);});
+$('#tlist').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)openLesson(cur.id,+b.dataset.n);});
+$('#tclose').addEventListener('click',()=>{location.hash='home'});
+$('#lback').addEventListener('click',()=>{location.hash=cur?cur.id:'home'});
+for(const id of['topic','add'])$('#'+id).addEventListener('click',e=>{if(e.target.id==id){id=='add'?$('#add').hidden=true:location.hash='home'}});
+addEventListener('keydown',e=>{if(e.key!='Escape')return;if(!$('#add').hidden)$('#add').hidden=true;else if(!$('#lesson').hidden)location.hash=cur.id;else if(!$('#topic').hidden)location.hash='home';});
+addEventListener('storage',()=>{renderHome();if(cur&&!$('#topic').hidden)openTopic(cur.id,false)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){sky();renderHome();}});
+
+sky(); setInterval(sky,5*60*1000);
+route();
+setTimeout(()=>document.body.classList.remove('load'),1800);
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>

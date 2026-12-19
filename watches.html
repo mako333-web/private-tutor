@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קורס שעונים אינטראקטיבי</title>
+<meta name="claude:search" content="קורס אינטראקטיבי בעברית על שעונים: איך מנגנונים עובדים, ההיסטוריה של מדידת הזמן ומותגי השעונים של היום. 12 שיעורים עם הדמיות, משחקי בנייה, מיון וזיהוי ובחנים, מקוורץ ושעון חכם ועד מטוטלת, ניווט ימי ומותגים. השיעור הראשון כולל הדמיית תלת-ממד של מנגנון מכני ידני שאפשר לסובב, לפרק ולהאט, מעבדת כיול, משחק הרכבה ובוחן. תוכנית הקורס מוצגת כחוגת שעון שבה כל סימון שעה הוא שיעור.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Suez+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#121417,#eceef1);--mute:light-dark(#5a6068,#a4aab2);
+--line:light-dark(#e2e5e9,#2a2e35);--card:light-dark(#f3f5f8,#171a20);
+--ruby:light-dark(#b3123f,#ff5c85);--blue:light-dark(#1c46a3,#16306e);--blueink:light-dark(#1c46a3,#8fb0ff);
+--face:light-dark(#ffffff,#f1f2f4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Suez One",Heebo,serif;font-weight:400;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--blueink)}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ruby);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{position:sticky;top:0;z-index:20;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font-family:"Suez One",serif;font-size:19px;color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:6px}
+.top nav a{padding:8px 14px;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:500}
+.top nav a.on{background:var(--ink);color:var(--bg)}
+[hidden]{display:none!important}
+.emb .top{display:none}.emb html,.emb{scroll-padding-top:12px}
+
+/* course hero */
+.hero{background:var(--blue);color:#fff}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lead{font-size:18px;opacity:.92}
+.prog{display:flex;gap:12px;align-items:center;margin:18px 0 22px;flex-wrap:wrap}
+.bar{flex:1 1 180px;height:10px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ruby);border-radius:99px;transition:width .4s}
+.cta{display:inline-block;background:#fff;color:#121417;padding:13px 22px;border-radius:99px;font-weight:700;text-decoration:none}
+#dial{width:100%;max-width:440px;justify-self:center;display:block}
+#dial .face{fill:var(--face)}
+#dial .tk{stroke:#9097a1;stroke-width:1.5}
+#dial .mk rect{fill:#c4c9d0}
+#dial .mk text{font:700 20px Heebo,sans-serif;text-anchor:middle;fill:#8a919b}
+#dial .mk{cursor:pointer}
+#dial .mk.open rect{fill:#1c46a3}#dial .mk.open text{fill:#1c46a3}
+#dial .mk.done rect{fill:#b3123f}#dial .mk.done text{fill:#b3123f}
+#dial .mk:focus{outline:none}#dial .mk:focus rect{stroke:#b3123f;stroke-width:4}
+#dial .hand path{fill:#16306e}#dial .hand .mn{fill:#1c46a3}
+#dial .cap{fill:#b3123f}
+#dial .dt{font:500 15px Heebo,sans-serif;text-anchor:middle;fill:#5a6068}
+#dial .dn{font:400 17px "Suez One",serif;text-anchor:middle;fill:#121417}
+
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;counter-reset:f}
+.flow li{background:var(--card);padding:18px 18px 18px;position:relative}
+.flow li:first-child{border-radius:0 14px 14px 0}.flow li:last-child{border-radius:14px 0 0 14px}
+.flow b{display:block;font-size:19px;color:var(--ruby)}
+.flow span{color:var(--mute)}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.mod h3{padding-bottom:8px;border-bottom:3px solid var(--ink)}
+.mod>p{color:var(--mute)}
+.mod ol{list-style:none;padding:0;margin:0}
+.mod li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line);transition:background .4s}
+.mod li.flash{background:color-mix(in srgb,var(--ruby) 14%,transparent)}
+.num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--card);color:var(--mute)}
+li.open .num{background:var(--blueink);color:var(--bg)}li.done .num{background:var(--ruby);color:#fff}
+.mod b{display:block;font-size:17px}
+.mod small{display:block;color:var(--mute);font-size:14px;line-height:1.5}
+.chip{grid-column:2;justify-self:start;font-style:normal;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--card);color:var(--mute)}
+li.open .chip{background:var(--blueink);color:var(--bg)}li.done .chip{background:var(--ruby);color:#fff}
+
+/* lesson */
+.lhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:end;margin-bottom:18px}
+.kick{color:var(--ruby);font-weight:700;margin:0 0 4px}
+.items{display:flex;flex-wrap:wrap;gap:6px}
+.items span{font-size:14px;padding:5px 12px;border-radius:99px;background:var(--card);color:var(--mute)}
+.items span.ok{background:var(--ruby);color:#fff}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+#viewer,.viewer{position:relative;background:#15181d;border-radius:16px;overflow:hidden;height:clamp(340px,60vh,580px)}
+#cv,#cv2{display:block;width:100%;height:100%;touch-action:none}
+#labels,.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;transform:translate(-50%,-130%);font:600 13px Heebo,sans-serif;color:#fff;background:rgba(12,14,18,.78);padding:2px 9px;border-radius:99px;white-space:nowrap}
+.lb.sel{background:#b3123f}
+#vmsg,.vmsg{position:absolute;inset:0;display:grid;place-items:center;color:#c9ced6;padding:20px;text-align:center}
+.vhint{position:absolute;bottom:10px;right:12px;left:12px;color:#aeb5be;font-size:13px;pointer-events:none;text-align:center}
+.status{position:absolute;top:10px;right:12px;left:12px;display:flex;justify-content:space-between;gap:10px;color:#e8eaed;font-size:14px;pointer-events:none}
+.status b{color:#ff7a9a;font-weight:700}
+.panel{background:var(--card);border-radius:16px;padding:18px}
+.panel h3{margin-bottom:2px}
+.en{color:var(--mute);font-size:14px;margin:0 0 10px}
+.fact{border-inline-start:3px solid var(--ruby);padding-inline-start:10px;color:var(--mute);font-size:15px}
+.ctl{display:grid;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.ctl label{display:grid;gap:4px;font-weight:500}
+.ctl label span{font-weight:400;color:var(--mute);font-size:14px}
+input[type=range]{width:100%;height:44px;accent-color:var(--ruby);margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{-webkit-touch-callout:none;min-height:44px;padding:10px 18px;border-radius:99px;border:0;background:var(--ink);color:var(--bg);font-weight:700;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.btn.ruby{background:var(--ruby);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:active{transform:scale(.97)}
+.tog{display:inline-flex!important;grid-auto-flow:column;align-items:center;gap:8px!important;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:var(--ruby)}
+.gauge{height:12px;border-radius:99px;background:light-dark(#dfe3e8,#2a2f37);overflow:hidden}
+.gauge i{display:block;height:100%;background:var(--ruby);width:50%}
+.t{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:2px dotted var(--ruby);cursor:help}
+#pop{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.5;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+#pop b{display:block;font-size:16px}
+#pop small{opacity:.7}
+
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.steps li{margin:0}
+.steps button{width:100%;height:100%;text-align:start;background:var(--card);border:0;color:var(--ink);padding:16px;display:grid;gap:6px;align-content:start;border-radius:4px}
+.steps li:first-child button{border-radius:0 14px 14px 0}.steps li:last-child button{border-radius:14px 0 0 14px}
+.steps button.on{background:var(--ruby);color:#fff}
+.steps button.on small{color:#ffe3ea}
+.steps strong{font-size:18px}
+.steps .sn{font:400 28px "Suez One",serif;color:var(--ruby);line-height:1}
+.steps button.on .sn{color:#fff}
+.steps small{color:var(--mute);font-size:14px;line-height:1.5}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+.nums div{border-top:3px solid var(--ink);padding-top:10px}
+.nums strong{display:block;font:400 clamp(28px,4vw,42px) "Suez One",serif;line-height:1.1}
+.nums div:first-child strong{color:var(--ruby)}
+.nums span{color:var(--mute);font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.dark{background:#15181d;color:#eceef1}
+.dark .card2{background:#1f232a}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.card2{background:var(--card);border-radius:16px;padding:20px}
+.big{font:400 clamp(30px,4.6vw,46px) "Suez One",serif;line-height:1.1}
+.scale{position:relative;height:40px;margin:14px 0 6px;border-radius:8px;background:#2a2f37;overflow:hidden}
+.scale .zone{position:absolute;top:0;bottom:0;background:#2f5fd0}
+.scale .mark{position:absolute;top:-2px;bottom:-2px;width:5px;margin-left:-2px;background:#ff5c85;border-radius:3px;transition:left .15s}
+.scale span{position:absolute;top:10px;font-size:13px;color:#aeb5be}
+.ok-msg{color:#ff8fab;font-weight:700}
+
+/* game */
+.slots{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.slots li{min-height:96px;border:2px dashed var(--line);border-radius:12px;padding:10px;display:grid;align-content:center;justify-items:center;text-align:center;gap:4px;color:var(--mute);font-size:14px}
+.slots li.fill{border:2px solid var(--ruby);background:color-mix(in srgb,var(--ruby) 10%,var(--bg));color:var(--ink);font-weight:700}
+.slots li.fill small{font-weight:400;color:var(--mute)}
+.pool{display:flex;flex-wrap:wrap;gap:10px}
+.card{min-height:64px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);display:flex;gap:10px;align-items:center;text-align:start;font-weight:700}
+.card svg{flex:none}
+.card small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.card.shake{animation:sh .4s;border-color:var(--ruby)}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.gmsg{min-height:52px;margin-top:14px;font-weight:500}
+.gmsg.bad{color:var(--ruby)}
+.gstat{color:var(--mute);font-size:15px}
+
+/* quiz */
+.quiz{max-width:760px}
+.qdots{display:flex;gap:6px;margin-bottom:14px}
+.qdots i{width:28px;height:6px;border-radius:9px;background:var(--line)}
+.qdots i.r{background:var(--blueink)}.qdots i.w{background:var(--ruby)}.qdots i.c{background:var(--ink)}
+.qq{font-size:21px;font-weight:700;margin-bottom:14px}
+.opts{display:grid;gap:8px}
+.opts button{min-height:52px;text-align:start;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.opts button.right{border-color:var(--blueink);background:color-mix(in srgb,var(--blueink) 12%,var(--bg))}
+.opts button.wrong{border-color:var(--ruby);background:color-mix(in srgb,var(--ruby) 10%,var(--bg))}
+.expl{margin:14px 0;padding:12px 14px;border-radius:12px;background:var(--card)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px;margin:0}
+.gl div{padding:12px 0;border-bottom:1px solid var(--line)}
+.gl dt{font-weight:800}
+.gl dt small{font-weight:400;color:var(--mute);margin-inline-start:6px}
+.gl dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.seg button{min-height:44px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}
+.week button{min-height:64px;border-radius:10px;border:1.5px dashed #4a505a;background:#1f232a;color:#eceef1;padding:8px 2px;display:grid;gap:2px;font-size:13px;align-content:center}
+.week button b{font-size:14px}
+.week button.w0{background:#2f5fd0;border:0}.week button.w1{background:#2a3d6e;border:0}
+.chart{display:flex;align-items:flex-end;gap:1px;height:150px;margin:16px 0 4px;border-bottom:1px solid #3a3f47}
+.chart i{flex:1;background:#5b7fd6;min-height:2px;border-radius:2px 2px 0 0}
+.chart i.z{background:#ff5c85;height:6px!important}
+.tl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.tl li{border-top:3px solid var(--ink);padding-top:10px}
+.tl b{display:block;font:400 24px "Suez One",serif;color:var(--ruby)}
+.tl span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.tl{grid-template-columns:minmax(0,1fr)}}
+.top select{min-height:40px;max-width:46vw;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px}
+.card.pick{border-color:var(--blueink);box-shadow:0 0 0 3px color-mix(in srgb,var(--blueink) 30%,transparent)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}
+.bucket{min-height:90px;border:2px dashed var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.bucket b{font-size:15px}
+.bucket span{font-size:14px;background:color-mix(in srgb,var(--ruby) 12%,var(--bg));border-radius:8px;padding:3px 8px}
+.bucket.shake{animation:sh .4s;border-color:var(--ruby)}
+.sim{margin-top:8px}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.stage{background:#15181d;color:#eceef1;border-radius:16px;padding:16px;position:relative}
+.stage svg{display:block;width:100%;height:auto}
+.dark .stage{background:#1f232a}
+@media(max-width:900px){.simgrid{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--bg);border:1.5px solid var(--line);border-radius:99px;padding:4px 12px;font-size:15px}
+.hbars div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.hbars span{font-weight:700}.hbars i{display:block;height:14px;background:var(--ruby);border-radius:99px;min-width:5px}
+.hbars b{grid-column:2;font-weight:400;color:var(--mute);font-size:15px}
+.tl.tl2{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.steps li>div{background:var(--card);padding:16px;display:grid;gap:6px;align-content:start;border-radius:12px;height:100%}
+.steps.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes osc{50%{transform:rotate(200deg)}}
+.spin{transform-box:view-box;transform-origin:120px 120px;animation:spin 12s linear infinite}
+.osc{transform-box:view-box;transform-origin:120px 120px;animation:osc .5s ease-in-out infinite}
+@media(max-width:900px){.steps.s4{grid-template-columns:minmax(0,1fr)}}
+.next{background:var(--blue);color:#fff}
+.next a{color:#fff}
+
+@media(max-width:900px){.hgrid,.vgrid,.two{grid-template-columns:minmax(0,1fr)}#dial{max-width:340px}.mods{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.steps li button,.steps li:first-child button,.steps li:last-child button{border-radius:12px}.steps button{grid-template-columns:40px minmax(0,1fr);}.steps button small{grid-column:2}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow li,.flow li:first-child,.flow li:last-child{border-radius:12px}.slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="#course" class="brand">שעונים · קורס אינטראקטיבי</a>
+  <nav><a href="#course" id="n-course">תוכנית הקורס</a><select id="jump" aria-label="מעבר לשיעור"></select></nav>
+</header>
+
+<main id="v-course">
+  <section class="band hero">
+    <div class="wrap hgrid">
+      <div>
+        <h1>איך שעון עובד, מאיפה הוא בא ומי מייצר אותו היום</h1>
+        <p class="lead">12 שיעורים בשלושה מודולים. בכל שיעור קודם מסובבים, מפרקים ומרכיבים בעצמך, ורק אחר כך נבחנים. כל סימון על החוגה הוא שיעור, וההתקדמות נשמרת בדפדפן הזה.</p>
+        <div class="prog"><div class="bar"><i id="cbar"></i></div><span id="ctext"></span></div>
+        <a class="cta" href="#lesson-1">התחל בשיעור 1: המנגנון המכני הידני</a>
+      </div>
+      <svg id="dial" viewBox="-200 -200 400 400" role="img" aria-label="חוגת שעון שבה כל סימון שעה הוא שיעור בקורס"></svg>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>כל שיעור בנוי מארבעה שלבים</h2>
+      <ol class="flow">
+        <li><b>רואים</b><span>הדמיה תלת-ממדית או ניסוי שמשחקים בו: מסובבים, מפרקים, מאטים.</span></li>
+        <li><b>מרכיבים</b><span>משחק בנייה או התאמה שבודק שהבנת איך החלקים מתחברים.</span></li>
+        <li><b>נבחנים</b><span>שאלות קצרות, עם הסבר לכל תשובה, גם כשצדקת.</span></li>
+        <li><b>מתקדמים</b><span>כל שלב שסיימת נצבע על החוגה. מושג חדש מסומן בקו מנוקד: הקש עליו להסבר.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>תוכנית הקורס</h2>
+      <div id="mods" class="mods"></div>
+    </div>
+  </section>
+</main>
+
+<main id="v-lesson-1" hidden>
+  <section class="band" style="padding-bottom:20px">
+    <div class="wrap">
+      <div class="lhead">
+        <div>
+          <p class="kick">מודול א׳ · שיעור 1</p>
+          <h1>המנגנון המכני הידני</h1>
+        </div>
+        <div class="items" id="items"></div>
+      </div>
+      <p>שעון מכני ידני הוא מכונה זעירה בלי סוללה. מסובבים את ה<button class="t" data-k="crown">כתר</button>, האנרגיה נאגרת ב<button class="t" data-k="mainspring">קפיץ ראשי</button>, ומשם היא יוצאת לאט, בצעדים קטנים ושווים, עד שהיא מזיזה את המחוגים. כל המכונה הזאת נקראת <button class="t" data-k="movement">מנגנון</button>. נסה: לחץ על ״מתח את הכתר״, האט את הזמן, ופרק את המנגנון לשכבות.</p>
+      <div class="vgrid">
+        <div id="viewer">
+          <canvas id="cv" aria-label="הדמיית תלת-ממד של מנגנון שעון מכני"></canvas>
+          <div id="labels"></div>
+          <div class="status"><span id="st1">טוען…</span><span id="st2"></span></div>
+          <div class="vhint">גרור לסיבוב · צבוט לקירוב · הקש על חלק כדי ללמוד עליו</div>
+          <div id="vmsg">טוען את מנוע התלת-ממד…</div>
+        </div>
+        <div class="panel">
+          <h3 id="pname">גלגל איזון וקפיץ שיער</h3>
+          <p class="en" id="pen">Balance wheel & hairspring</p>
+          <p id="ptext"></p>
+          <p class="fact" id="pfact"></p>
+          <div class="ctl">
+            <div>
+              <div class="row" style="justify-content:space-between"><b>רזרבת כוח</b><span id="pwr" class="gstat"></span></div>
+              <div class="gauge" style="margin:6px 0 10px"><i id="pbar"></i></div>
+              <button class="btn ruby" id="wind">החזק כדי למתוח את הכתר</button>
+            </div>
+            <label for="speed">מהירות הזמן <span id="spv"></span><input type="range" id="speed" min="0" max="100" value="38"></label>
+            <label for="explode">פירוק לשכבות <span id="exv">מורכב</span><input type="range" id="explode" min="0" max="100" value="0"></label>
+            <div class="row">
+              <label class="tog" for="lbl"><input type="checkbox" id="lbl" checked> תוויות</label>
+              <label class="tog" for="snd"><input type="checkbox" id="snd"> צליל תקתוק</label>
+              <button class="btn ghost" id="rview">איפוס מבט</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:24px">
+    <div class="wrap">
+      <h2>האנרגיה עוברת חמש תחנות</h2>
+      <p>הקש על תחנה, והחלקים שלה יידלקו בהדמיה למעלה.</p>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="nums">
+        <div><strong>28,800</strong><span><button class="t" data-k="bph">תנודות בשעה</button> בשעון מודרני נפוץ. זה 8 ״טיקים״ בשנייה, כלומר 4 <button class="t" data-k="hertz">הרץ</button>.</span></div>
+        <div><strong>40–80 שעות</strong><span><button class="t" data-k="reserve">רזרבת כוח</button> נפוצה אחרי מתיחה מלאה.</span></div>
+        <div><strong>17–21</strong><span><button class="t" data-k="jewel">אבנים</button> (רובי סינתטי) במנגנון ידני פשוט, כמסבים לצירים.</span></div>
+        <div><strong>‎−4 עד ‎+6</strong><span>שניות ביום: הסטייה המותרת ל<button class="t" data-k="cosc">כרונומטר מוסמך</button>.</span></div>
+      </div>
+      <p class="note">המספרים מתארים שעונים נפוצים ומעוגלים. ההדמיה מפשטת את יחסי השיניים כדי שכל הגלגלים יזוזו לעין.</p>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap two">
+      <div>
+        <h2>מעבדה: כייל את השעון</h2>
+        <p>הקצב של השעון נקבע ב<button class="t" data-k="regulator">מווסת</button>: גלגל האיזון וקפיץ השיער. קפיץ קשיח יותר מחזיר את הגלגל מהר יותר, והשעון מקדים. גלגל כבד יותר מתנדנד לאט יותר, והשעון מאחר. השענים משנים את האורך הפעיל של הקפיץ ומזיזים ברגים זעירים על שפת הגלגל.</p>
+        <p>המשימה: הבא את השעון לתחום הכחול, הדיוק של כרונומטר מוסמך. ההדמיה למעלה מתעדכנת לפי מה שתכייל.</p>
+      </div>
+      <div class="card2">
+        <div class="big" id="lres">+0 שניות ביום</div>
+        <div class="scale" id="scale"><div class="zone" id="zone"></div><span style="right:8px">מאחר</span><span style="left:8px">מקדים</span><div class="mark" id="lmark"></div></div>
+        <p class="gstat" id="lsub" style="color:#aeb5be"></p>
+        <label for="lk" style="display:grid;gap:2px;font-weight:500">קשיחות קפיץ השיער <input type="range" id="lk" min="95" max="105" step="0.01" value="102.4"></label>
+        <label for="li" style="display:grid;gap:2px;font-weight:500">משקל גלגל האיזון <input type="range" id="li" min="95" max="105" step="0.01" value="99.1"></label>
+        <p id="lok" class="ok-msg" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>משחק בנייה: הרכב את מסלול האנרגיה</h2>
+      <p>הקש על החלקים לפי הסדר שבו האנרגיה עוברת בהם, מהיד שלך ועד הלב של השעון. טעות? תקבל רמז.</p>
+      <ol class="slots" id="slots"></ol>
+      <div class="pool" id="pool"></div>
+      <div class="gmsg" id="gmsg" aria-live="polite"></div>
+      <div class="row"><button class="btn ghost" id="greset">ערבב והתחל מחדש</button><span class="gstat" id="gbest"></span></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>בוחן: 8 שאלות</h2>
+      <div class="quiz" id="quiz"></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>מילון המושגים של השיעור</h2>
+      <dl class="gl" id="gloss"></dl>
+    </div>
+  </section>
+
+  <section class="band next">
+    <div class="wrap">
+      <h2>השיעור הבא: המנגנון האוטומטי</h2>
+      <p>רוטור חצי-עגול שמסתובב עם תנועות היד ומותח את אותו הקפיץ שהכרת כאן. <a href="#lesson-2">לשיעור 2</a> · <a href="#course">חזרה לתוכנית הקורס</a></p>
+    </div>
+  </section>
+</main>
+
+<main id="v-lesson-2" hidden>
+  <section class="band" style="padding-bottom:20px">
+    <div class="wrap">
+      <div class="lhead">
+        <div><p class="kick">מודול א׳ · שיעור 2</p><h1>המנגנון האוטומטי</h1></div>
+        <div class="items" id="b-items"></div>
+      </div>
+      <p>שעון אוטומטי הוא בדיוק השעון מהשיעור הקודם, עם תוספת אחת: <button class="t" data-k="rotor">רוטור</button>, משקולת חצי-עגולה שמסתובבת בכל פעם שהיד זזה ומותחת את אותו קפיץ ראשי. כאן מסתכלים על השעון מהצד האחורי, כמו דרך <button class="t" data-k="caseback">גב שקוף</button>. נסה: בחר פעילות, או גרור על ההדמיה ימינה ושמאלה כדי להזיז את היד בעצמך.</p>
+      <div class="vgrid">
+        <div id="viewer2" class="viewer">
+          <canvas id="cv2" aria-label="הדמיית תלת-ממד של שעון אוטומטי מהגב, עם רוטור מסתובב"></canvas>
+          <div id="labels2" class="labels"></div>
+          <div class="status"><span id="b-st1">טוען…</span><span id="b-st2"></span></div>
+          <div class="vhint">גרור ימינה ושמאלה כדי לסובב את פרק היד</div>
+          <div id="vmsg2" class="vmsg">טוען את מנוע התלת-ממד…</div>
+        </div>
+        <div class="panel">
+          <h3>מה קורה עכשיו</h3>
+          <p id="b-now"></p>
+          <div class="ctl">
+            <div>
+              <div class="row" style="justify-content:space-between"><b>רזרבת כוח</b><span id="b-pwr" class="gstat"></span></div>
+              <div class="gauge" style="margin:6px 0 4px"><i id="b-pbar"></i></div>
+              <p class="gstat" id="b-slip" style="min-height:1.6em;margin:0"></p>
+            </div>
+            <div><b>פעילות</b><div class="seg" id="b-act"></div></div>
+            <div><b><button class="t" data-k="reverser">מחליף כיוון</button></b><div class="seg" id="b-dir"><button data-v="2" class="on">שני כיוונים</button><button data-v="1">כיוון אחד</button></div></div>
+            <label class="tog" for="lbl2"><input type="checkbox" id="lbl2" checked> תוויות</label>
+            <p class="gstat" id="b-turns" style="margin:0"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:24px">
+    <div class="wrap">
+      <h2>מהיד אל הקפיץ בחמש תחנות</h2>
+      <p>הקש על תחנה, והחלקים שלה יידלקו בהדמיה. מהקפיץ והלאה הכול זהה לשיעור 1.</p>
+      <ol class="steps" id="b-steps"></ol>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <h2>משחק: שבוע עם השעון</h2>
+      <p>שעון אוטומטי נטען רק כשהוא על היד. הקש על כל יום כדי לבחור: ענדתי כל היום, חצי יום, או שהשעון נשאר במגירה. הגרף מראה כמה <button class="t" data-k="reserve">רזרבת כוח</button> נשארה לאורך השבוע. המשימה: גלה איזה שבוע גורם לשעון לעצור.</p>
+      <div class="week" id="b-week"></div>
+      <div class="chart" id="b-chart"></div>
+      <p id="b-wmsg" class="ok-msg" aria-live="polite"></p>
+      <p class="note" style="color:#aeb5be">הנחות להמחשה: רזרבה מלאה של 42 שעות, שעה על היד מוסיפה בערך 3.5 שעות רזרבה, ובלילה השעון על השידה.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>משחק בנייה: מהיד ועד הלב</h2>
+      <p>סדר את החלקים לפי הדרך שהאנרגיה עוברת בשעון אוטומטי.</p>
+      <ol class="slots" id="b-slots"></ol>
+      <div class="pool" id="b-pool"></div>
+      <div class="gmsg" id="b-gmsg" aria-live="polite"></div>
+      <div class="row"><button class="btn ghost" id="b-greset">ערבב והתחל מחדש</button><span class="gstat" id="b-gbest"></span></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>איך הרוטור נולד</h2>
+      <ol class="tl">
+        <li><b>בערך 1776</b><span>אברהם-לואי פרלה (Perrelet) בונה שעון כיס שנמתח מההליכה, עם משקולת שקופצת למעלה ולמטה.</span></li>
+        <li><b>1923</b><span>ג׳ון הארווד (Harwood) רושם פטנט על שעון יד אוטומטי, עם משקולת שנעה בקשת ונעצרת בבולמים.</span></li>
+        <li><b>1931</b><span>רולקס מציגה את ה״פרפטואל״: רוטור חצי-עגול שמסתובב 360 מעלות. רוב האוטומטיים עובדים כך עד היום.</span></li>
+        <li><b>1954–1955</b><span>מגיע ה<button class="t" data-k="microrotor">מיקרו-רוטור</button>: רוטור קטן ששקוע בתוך המנגנון, לשעונים דקים.</span></li>
+        <li><b>1959</b><span>סייקו מציגה את ה״מג׳יק לבר״ (Magic Lever): מחליף כיוון פשוט ויעיל, שעדיין נמצא בשעונים שלה.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>בוחן: 7 שאלות</h2>
+      <div class="quiz" id="b-quiz"></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>מילון המושגים של השיעור</h2>
+      <dl class="gl" id="b-gloss"></dl>
+    </div>
+  </section>
+
+  <section class="band next">
+    <div class="wrap">
+      <h2>השיעור הבא: קוורץ</h2>
+      <p>גביש שרוטט 32,768 פעם בשנייה, ושבב שסופר את הרטטים. <a href="#lesson-3">לשיעור 3</a> · <a href="#course">חזרה לתוכנית הקורס</a></p>
+    </div>
+  </section>
+</main>
+
+<div id="pop" role="dialog" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="lessons-a.js"></script>
+<script src="lessons-b.js"></script>
+<script src="lessons-c.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- content ---------- */
+const GL={
+ movement:['מנגנון','Movement / Caliber','ה״מנוע״ של השעון: כל החלקים שמניעים את המחוגים. לדגם מסוים של מנגנון קוראים קליבר, למשל ״קליבר 3135״.'],
+ crown:['כתר','Crown','הכפתור בצד השעון. מסובבים אותו כדי למתוח את הקפיץ הראשי, ומושכים אותו החוצה כדי לכוון את השעה.'],
+ mainspring:['קפיץ ראשי','Mainspring','רצועת פלדה ארוכה מגולגלת בספירלה. כשמותחים אותה היא אוגרת אנרגיה, כמו גומייה שמסובבים.'],
+ barrel:['תוף','Barrel','קופסה עגולה עם שיניים בהיקף, שבתוכה יושב הקפיץ הראשי. כשהקפיץ משתחרר, התוף מסתובב לאט.'],
+ train:['רכבת גלגלים','Gear train','שרשרת גלגלי שיניים שמעבירה את הכוח מהתוף הלאה, ומחלקת את הזמן לשעות, דקות ושניות.'],
+ pinion:['גלגלון','Pinion','גלגל שיניים קטן שיושב על אותו ציר עם גלגל גדול. גלגל גדול שמסובב גלגלון קטן מאיץ את הסיבוב.'],
+ escapement:['מנגנון מילוט','Escapement','השומר בשער: משחרר את האנרגיה בצעדים קטנים ושווים במקום בבת אחת. ממנו מגיע התקתוק.'],
+ fork:['עוגן','Pallet fork','מנוף קטן בצורת עוגן. שתי אבני רובי בקצותיו נועלות ומשחררות את גלגל המילוט, והוא נותן דחיפה קטנה לגלגל האיזון.'],
+ balance:['גלגל איזון','Balance wheel','גלגל שמתנדנד הלוך וחזור בקצב קבוע. זה הלב של השעון: הוא קובע כמה מהר הזמן ״עובר״.'],
+ hairspring:['קפיץ שיער','Hairspring','קפיץ ספירלי דק כשערה, שמחזיר את גלגל האיזון למרכז בכל נדנוד ושומר על קצב קבוע.'],
+ jewel:['אבן','Jewel','רובי סינתטי זעיר שמשמש מסב לציר. הוא חלק וקשה מאוד, ולכן מקטין חיכוך ובלאי.'],
+ bph:['תנודות לשעה','Beats per hour, bph','כמה פעמים בשעה גלגל האיזון משנה כיוון. כל שינוי כיוון הוא ״טיק״ אחד.'],
+ hertz:['הרץ','Hertz, Hz','מספר הפעמים שמשהו קורה בשנייה. 4 הרץ = 4 תנודות מלאות בשנייה.'],
+ reserve:['רזרבת כוח','Power reserve','כמה זמן השעון ימשיך לעבוד אחרי מתיחה מלאה, בלי שתיגע בו.'],
+ amplitude:['משרעת','Amplitude','כמה רחוק גלגל האיזון מסתובב לכל צד, במעלות. שעון בריא ומתוח מגיע לסביבות 270–300 מעלות.'],
+ regulator:['מווסת','Regulator','החלק שקובע את הקצב: גלגל האיזון עם קפיץ השיער, ולפעמים גם ידית קטנה שמשנה את האורך הפעיל של הקפיץ.'],
+ cosc:['כרונומטר מוסמך','COSC chronometer','שעון שעבר מבחני דיוק של המכון השווייצרי הרשמי (COSC): 15 יום, 5 תנוחות ו-3 טמפרטורות, בסטייה של ‎−4 עד ‎+6 שניות ביום.'],
+ bridge:['גשר','Bridge','לוחית מתכת שמוברגת מעל הגלגלים ומחזיקה את הצד העליון של הצירים. בהדמיה הסתרנו את הגשרים כדי שתראה את הגלגלים.']
+};
+const PARTS={
+ crown:{n:'כתר',en:'Crown',t:'כאן הכול מתחיל: אתה מסובב את הכתר, ודרך ציר וגלגלים קטנים הוא מהדק את הקפיץ הראשי. בשעון ידני עושים את זה בערך פעם ביום, באותה שעה.',f:'בשעונים עמידים במים הכתר מוברג פנימה עם אטמי גומי. לפני מתיחה פותחים אותו.'},
+ barrel:{n:'תוף וקפיץ ראשי',en:'Barrel & mainspring',t:'הסוללה המכנית. הקפיץ מגולגל סביב ציר באמצע התוף. כשמותחים אותו הוא מתהדק לציר, וכשהוא משתחרר הוא מסובב את התוף כולו. שים לב לספירלה בהדמיה: היא משתנה כשאתה מותח.',f:'התוף מסתובב לאט מאוד: בשעון אמיתי בערך סיבוב אחד כל 6–8 שעות.'},
+ center:{n:'גלגל מרכזי',en:'Center wheel',t:'הגלגל הראשון ברכבת. הוא מסתובב בדיוק פעם בשעה, ולכן על הציר שלו יושב מחוג הדקות. מחוג השעות מקבל ממנו תנועה דרך גלגלים שמאטים פי 12.',f:'בגלל שהוא יושב במרכז, הוא קובע איפה יהיו המחוגים על החוגה.'},
+ third:{n:'גלגל שלישי',en:'Third wheel',t:'גלגל מתווך. הגלגלון הקטן שלו מסתובב בידי הגלגל המרכזי, והגלגל הגדול שלו מסובב את הגלגלון של הגלגל הרביעי. בכל צעד כזה הסיבוב מואץ.',f:'מה שמתקבל בהאצה מתבזבז בכוח: לכן הגלגלים בסוף הרכבת דקים וקלים מאוד.'},
+ fourth:{n:'גלגל רביעי',en:'Fourth wheel',t:'מסתובב פעם בדקה. בהרבה שעונים מחוג השניות יושב ישירות על הציר שלו, ולכן הוא נמצא לפעמים בחלון קטן ליד השעה 6.',f:'״שניות קטנות״ (small seconds) על חוגה הן סימן שמחוג השניות יושב על הגלגל הרביעי.'},
+ escape:{n:'גלגל מילוט',en:'Escape wheel',t:'גלגל עם שיניים בצורה מיוחדת. הוא כל הזמן ״רוצה״ להסתובב, אבל העוגן עוצר אותו ומשחרר אותו חצי שן בכל פעם. האט את הזמן וצפה: הוא זז בקפיצות.',f:'בשעון של 28,800 תנודות לשעה, גלגל מילוט עם 15 שיניים מסתובב פעם ב-3.75 שניות.'},
+ fork:{n:'עוגן',en:'Pallet fork',t:'המנוף שבין גלגל המילוט לגלגל האיזון. בכל נדנוד של גלגל האיזון, סיכה קטנה עליו מזיזה את העוגן, העוגן משחרר שן, ושן הגלגל דוחפת את העוגן, שמעביר דחיפה קטנה חזרה לגלגל האיזון. הנקישה של הנעילה היא ה״טיק״.',f:'את העיצוב הזה, ״מילוט העוגן השווייצרי״, המציא תומאס מאדג׳ האנגלי בערך ב-1755, ורוב השעונים המכניים משתמשים בו עד היום.'},
+ balance:{n:'גלגל איזון וקפיץ שיער',en:'Balance wheel & hairspring',t:'הלב. גלגל האיזון מתנדנד הלוך וחזור, וקפיץ השיער מחזיר אותו בכל פעם, כך שכל נדנוד לוקח בדיוק אותו זמן. כל שאר המנגנון רק סופר את הנדנודים האלה ומציג אותם כשעה.',f:'הברגים הזהובים על השפה הם משקולות כיול: הזזתם משנה את קצב השעון.'},
+ hands:{n:'מחוגים',en:'Hands',t:'התוצאה של כל העבודה. מחוג הדקות יושב על ציר הגלגל המרכזי, ומחוג השעות מסתובב פי 12 לאט יותר. בהדמיה הם מסתובבים מהר יותר מהמציאות, כי יחסי השיניים פושטו.',f:'מחוגים בצבע כחול כמו כאן נקראים ״פלדה מכחילה״: מחממים פלדה לכ-290 מעלות עד שהיא משנה צבע.'},
+ plate:{n:'פלטה ראשית',en:'Mainplate',t:'הבסיס שעליו הכול מורכב, עם חורים מדויקים לכל ציר. בשעון אמיתי מעליה מוברגים גם גשרים שמחזיקים את הצד העליון של הצירים.',f:'הקישוט העגול שרואים על פלטות של שעונים יוקרתיים נקרא פרלאז׳ (perlage): מאות עיגולים קטנים חופפים.'}
+};
+const STEPS=[
+ {n:'כתר',p:['crown'],d:'אתה מסובב את הכתר. זה הדלק של השעון.'},
+ {n:'קפיץ ראשי',p:['barrel'],d:'הקפיץ מתהדק בתוך התוף ואוגר את האנרגיה.'},
+ {n:'רכבת גלגלים',p:['center','third','fourth','hands'],d:'התוף מסובב שרשרת גלגלים שמאיצה את הסיבוב. הגלגל המרכזי נושא את מחוג הדקות.'},
+ {n:'מילוט',p:['escape','fork'],d:'העוגן עוצר את גלגל המילוט ומשחרר אותו שן אחר שן. כל שחרור הוא טיק.'},
+ {n:'גלגל איזון',p:['balance'],d:'מתנדנד בקצב קבוע בזכות קפיץ השיער, וקובע מתי העוגן ישחרר את השן הבאה.'}
+];
+const CARDS=[
+ {k:'crown',t:'כתר',d:'אתה מסובב אותו'},
+ {k:'barrel',t:'קפיץ ראשי בתוף',d:'אוגר את האנרגיה'},
+ {k:'train',t:'רכבת גלגלים',d:'מעבירה ומאיצה'},
+ {k:'escape',t:'גלגל מילוט',d:'רוצה להסתובב'},
+ {k:'fork',t:'עוגן',d:'נועל ומשחרר'},
+ {k:'balance',t:'גלגל איזון וקפיץ שיער',d:'קובע את הקצב'}
+];
+const HINTS=['האנרגיה מתחילה ממך. במה אתה נוגע כדי להפעיל שעון ידני?','הכתר מותח משהו. איפה האנרגיה נאגרת?','התוף מסתובב לאט. מה מעביר את הכוח הלאה ומאיץ אותו?','בסוף הרכבת יש גלגל עם שיניים מיוחדות שנעצר ומשתחרר שוב ושוב.','מי עוצר את גלגל המילוט ומשחרר אותו שן אחר שן?','נשאר החלק שקובע את הקצב, הלב של השעון.'];
+const ICON={
+ crown:'<rect x="6" y="10" width="14" height="16" rx="2" fill="#c99a3c"/><path d="M8 10v16M11 10v16M14 10v16M17 10v16" stroke="#7a5a1c"/><rect x="20" y="16" width="12" height="4" fill="#9aa3ad"/>',
+ barrel:'<circle cx="18" cy="18" r="15" fill="none" stroke="#c99a3c" stroke-width="3" stroke-dasharray="2 1.5"/><path d="M18 18m-2 0a2 2 0 1 1 4 0a5 5 0 1 1 -10 0a8 8 0 1 1 16 0a11 11 0 1 1 -22 0" fill="none" stroke="#5b7fd6" stroke-width="1.6"/>',
+ train:'<circle cx="12" cy="20" r="9" fill="none" stroke="#c99a3c" stroke-width="3" stroke-dasharray="2 1.6"/><circle cx="26" cy="12" r="6" fill="none" stroke="#c99a3c" stroke-width="3" stroke-dasharray="2 1.6"/><circle cx="27" cy="27" r="4" fill="none" stroke="#c99a3c" stroke-width="2.5" stroke-dasharray="1.6 1.4"/>',
+ escape:'<circle cx="18" cy="18" r="11" fill="none" stroke="#9aa3ad" stroke-width="3"/><path d="M18 3l4 5h-4zM31 13l-2 6-3-3zM28 30l-6 0 2-4zM8 30l-1-6 4 1zM5 13l6-3 0 4z" fill="#9aa3ad"/>',
+ fork:'<path d="M18 30V14M18 14L8 6M18 14l10-8" stroke="#9aa3ad" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="5" y="3" width="5" height="4" fill="#c0103c"/><rect x="26" y="3" width="5" height="4" fill="#c0103c"/>',
+ balance:'<circle cx="18" cy="18" r="14" fill="none" stroke="#c99a3c" stroke-width="3"/><path d="M4 18h28M18 4v28" stroke="#c99a3c" stroke-width="2"/><path d="M18 18m-1.5 0a1.5 1.5 0 1 1 3 0a4 4 0 1 1 -8 0a7 7 0 1 1 14 0" fill="none" stroke="#5b7fd6" stroke-width="1.4"/>'
+};
+const QUIZ=[
+ {q:'מאיפה מגיעה האנרגיה בשעון מכני ידני?',o:['מסוללה קטנה','מקפיץ ראשי שאתה מותח בכתר','מהחום של היד','מאור השמש'],a:1,e:'אין שם חשמל בכלל. כשאתה מסובב את הכתר אתה מהדק את הקפיץ הראשי, והוא משחרר את האנרגיה לאט במשך ימים.'},
+ {q:'מה התפקיד של מנגנון המילוט?',o:['להאיץ את הגלגלים','לשחרר את האנרגיה בצעדים קטנים ושווים','להציג את התאריך','למתוח את הקפיץ'],a:1,e:'בלי מילוט הקפיץ היה מסובב את כל הגלגלים בבת אחת ומתרוקן בשניות. המילוט נותן לאנרגיה לצאת ״טיק״ אחד בכל פעם.'},
+ {q:'איזה חלק קובע את הקצב של השעון?',o:['התוף','הגלגל המרכזי','גלגל האיזון וקפיץ השיער','הכתר'],a:2,e:'גלגל האיזון מתנדנד בקצב קבוע, וקפיץ השיער מחזיר אותו. כל שאר המנגנון רק סופר את הנדנודים.'},
+ {q:'שעון של 28,800 תנודות לשעה: כמה ״טיקים״ בשנייה?',o:['4','8','28','480'],a:1,e:'28,800 חלקי 3,600 שניות = 8 טיקים בשנייה. שני טיקים הם תנודה מלאה אחת, ולכן זה 4 הרץ.'},
+ {q:'למה יש אבני רובי בתוך המנגנון?',o:['בשביל היופי בלבד','כדי להקטין חיכוך ובלאי בצירים','כדי לייצר חשמל','כדי להוסיף משקל'],a:1,e:'הרובי הסינתטי קשה וחלק מאוד, ומשמש כמסב שבו הצירים מסתובבים. ככה המנגנון עובד עשרות שנים כמעט בלי שחיקה.'},
+ {q:'מה יקרה אם נוציא את קפיץ השיער?',o:['השעון יהיה מדויק יותר','אין מה שיחזיר את גלגל האיזון, והשעון יאבד את הקצב','השעון יעבוד בלי מתיחה','רק מחוג השניות ייעצר'],a:1,e:'קפיץ השיער הוא מה שהופך את הנדנוד לקבוע. בלעדיו גלגל האיזון סתם מסתובב, העוגן משתחרר באקראי והשעון לא מודד זמן.'},
+ {q:'השעון עמד על השולחן ונעצר אחרי יומיים. מה הסיבה הסבירה?',o:['הוא התקלקל','נגמרה רזרבת הכוח: צריך למתוח','הוא התקרר','אבן נפלה ממנו'],a:1,e:'רזרבת כוח נפוצה היא 40–80 שעות. שעון ידני שלא מותחים פשוט נעצר, וזה תקין. נסה זאת בהדמיה: חכה שהרזרבה תתרוקן.'},
+ {q:'מה עושה רכבת הגלגלים?',o:['מעבירה את הכוח מהתוף ומחלקת אותו לשעות, דקות ושניות','מודדת את הטמפרטורה','קובעת את הקצב','נועלת את גלגל המילוט'],a:0,e:'כל זוג של גלגל גדול וגלגלון קטן מאיץ את הסיבוב. ככה סיבוב איטי של התוף הופך לסיבוב בשעה (דקות) ובדקה (שניות).'}
+];
+const LESSONS=[
+ {n:1,m:0,t:'המנגנון המכני הידני',d:'תלת-ממד של מנגנון שלם שאפשר לפרק ולהאט, מעבדת כיול, משחק הרכבה ובוחן.',open:true},
+ {n:2,m:0,t:'המנגנון האוטומטי',d:'רוטור בתלת-ממד שמסתובב כשאתה מזיז את היד, ומשחק ״שבוע עם השעון״: מתי שעון אוטומטי נעצר.',open:true},
+ {n:3,m:0,t:'קוורץ',d:'גביש שרוטט 32,768 פעם בשנייה. תבנה בעצמך את המחלק שהופך את זה לטיק אחד בשנייה.'},
+ {n:4,m:0,t:'ספרינג דרייב, סולארי וקינטי',d:'המנגנונים ההיברידיים: קפיץ עם מוח אלקטרוני, ומחוג שניות שגולש. משחק השוואה בין כל הסוגים.'},
+ {n:5,m:0,t:'השעון החכם',d:'מה יש בפנים: מעבד, חיישנים, סוללה. משחק התאמת חיישן לפונקציה.'},
+ {n:6,m:0,t:'סיבוכים',d:'תאריך, כרונוגרף, GMT, מופע ירח וטורבילון מסתובב בתלת-ממד. משחק: זהה סיבוך לפי החוגה.'},
+ {n:7,m:1,t:'משעון שמש למטוטלת',d:'שעון שמש, שעון מים, השעון המכני הראשון והמטוטלת של הויגנס (1656), עם ניסוי מטוטלת.'},
+ {n:8,m:1,t:'מהכיס אל פרק היד',d:'הריסון ובעיית קו האורך, שעוני כיס, מלחמת העולם הראשונה והאויסטר העמיד במים (1926). משחק סידור ציר זמן.'},
+ {n:9,m:1,t:'משבר הקוורץ והתחייה',d:'סייקו אסטרון (1969), סווטש (1983), החזרה של המכני, ואפל ווטש (2015). משחק ״נחש את השנה״.'},
+ {n:10,m:2,t:'מפת התעשייה',d:'שווייץ, יפן, גרמניה, והקבוצות הגדולות שמחזיקות את רוב המותגים. משחק התאמת מותג לקבוצה.'},
+ {n:11,m:2,t:'האייקונים',d:'הדגמים שכל חובב מזהה ממבט. משחק זיהוי לפי צללית ופרטים קטנים.'},
+ {n:12,m:2,t:'פרויקט סיום: השעון שלך',d:'בחר מנגנון, סיבוכים, חומרים ועיצוב, וקבל ביקורת שמסבירה כל בחירה.'}
+];
+const MODS=[
+ {t:'מודול א׳ · איך שעון עובד',d:'כל סוגי ההפעלה, מהקפיץ ועד השבב.'},
+ {t:'מודול ב׳ · איך הגענו לכאן',d:'ההיסטוריה של מדידת הזמן בציר זמן שמשחקים בו.'},
+ {t:'מודול ג׳ · מי מי היום',d:'מותגים, קבוצות ודגמים שכדאי להכיר.'}
+];
+
+/* ---------- state ---------- */
+const KEY='watchcourse-v1';
+let S={explored:[],built:false,best:null,quiz:0,lab:false,k:102.4,i:99.1,l2:{},lx:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} renderProgress()};
+const items=n=>n>2?xItems(n):n==2?[
+ {t:'סובבתי את הרוטור',ok:!!S.l2.rotor},
+ {t:'גיליתי מתי השעון נעצר',ok:!!S.l2.day},
+ {t:'הרכבתי את המסלול',ok:!!S.l2.built},
+ {t:'עברתי בוחן',ok:(S.l2.quiz||0)>=5}]:[
+ {t:'חקרתי 5 חלקים',ok:S.explored.length>=5},
+ {t:'כיילתי במעבדה',ok:!!S.lab},
+ {t:'הרכבתי את המסלול',ok:!!S.built},
+ {t:'עברתי בוחן',ok:(S.quiz||0)>=6}];
+function xItems(n){const x=(window.XL||[]).find(y=>y.n==n), o=(S.lx&&S.lx[n])||{}; if(!x)return [{t:'',ok:false}]; return [{t:x.simLabel,ok:!!o.sim},{t:x.gameLabel,ok:!!o.built},{t:'עברתי בוחן',ok:(o.quiz||0)>=x.pass}];}
+const pct=n=>{n=n||1; const it=items(n); return it.filter(x=>x.ok).length/it.length;};
+const VIEWS=['course','lesson-1','lesson-2'];
+
+/* ---------- popover ---------- */
+const pop=$('#pop');
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.t');
+ if(b){const g=GL[b.dataset.k]; if(!g)return; e.stopPropagation();
+  pop.innerHTML=`<b>${esc(g[0])}</b><small>${esc(g[1])}</small><div>${esc(g[2])}</div>`; pop.hidden=false;
+  const r=b.getBoundingClientRect(), w=pop.offsetWidth, h=pop.offsetHeight;
+  let x=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12), y=r.bottom+8; if(y+h>innerHeight-8) y=r.top-h-8;
+  pop.style.left=x+'px'; pop.style.top=y+'px'; return;}
+ if(!e.target.closest('#pop')) pop.hidden=true;
+});
+addEventListener('scroll',()=>{pop.hidden=true},{passive:true});
+
+/* ---------- course view ---------- */
+const openL=()=>LESSONS.filter(l=>l.open);
+const curL=()=>{const o=openL(); return (o.find(l=>pct(l.n)<1)||o[o.length-1]).n;};
+function renderDial(){
+ const cur=curL(), p=pct(cur), P=Math.PI/180; let s='<circle r="194" fill="#aab1bb"/><circle r="186" fill="#1a1d22"/><circle r="176" class="face"/>';
+ for(let i=0;i<60;i++){if(i%5){const a=i*6*P;s+=`<line class="tk" x1="${(160*Math.sin(a)).toFixed(1)}" y1="${(-160*Math.cos(a)).toFixed(1)}" x2="${(167*Math.sin(a)).toFixed(1)}" y2="${(-167*Math.cos(a)).toFixed(1)}"/>`}}
+ LESSONS.forEach(l=>{const a=l.n*30*P,x=Math.sin(a),y=-Math.cos(a),st=l.open?(pct(l.n)>=1?'done':'open'):'soon';
+  s+=`<g class="mk ${st}" data-n="${l.n}" tabindex="0" role="button" aria-label="שיעור ${l.n}: ${l.t}"><rect x="-8" y="-22" width="16" height="40" rx="5" transform="translate(${(x*138).toFixed(1)} ${(y*138).toFixed(1)}) rotate(${l.n*30})"/><text x="${(x*100).toFixed(1)}" y="${(y*100).toFixed(1)}" dy=".36em">${l.n}</text></g>`});
+ s+=`<text y="50" class="dn">מורה פרטי</text><text y="76" class="dt">${Math.round(p*100)}% משיעור ${cur}</text>`;
+ s+=`<g class="hand"><path d="M-6 14 L-4 -74 L0 -84 L4 -74 L6 14Z" transform="rotate(${cur*30})"/><path class="mn" d="M-4 18 L-2.4 -128 L0 -140 L2.4 -128 L4 18Z" transform="rotate(${(p*360).toFixed(1)})"/></g><circle r="8" class="cap"/>`;
+ $('#dial').innerHTML=s;
+}
+function renderMods(){
+ $('#mods').innerHTML=MODS.map((m,i)=>`<div class="mod"><h3>${m.t}</h3><p>${m.d}</p><ol>${LESSONS.filter(l=>l.m==i).map(l=>{
+  const p=l.open?pct(l.n):0, st=l.open?(p>=1?'done':'open'):'soon', chip=st=='done'?'הושלם':st=='open'?(p>0?`בתהליך · ${Math.round(p*100)}%`:'פתוח'):'בבנייה';
+  return `<li id="L${l.n}" class="${st}"><span class="num">${l.n}</span><div><b>${l.open?`<a href="#lesson-${l.n}">${l.t}</a>`:l.t}</b><small>${l.d}</small></div><em class="chip">${chip}</em></li>`}).join('')}</ol></div>`).join('');
+}
+function goMarker(n){ if(LESSONS[n-1].open){location.hash='lesson-'+n;return;} const li=document.getElementById('L'+n); if(!li)return; li.scrollIntoView({behavior:'smooth',block:'center'}); li.classList.add('flash'); setTimeout(()=>li.classList.remove('flash'),1600);}
+$('#dial').addEventListener('click',e=>{const g=e.target.closest('.mk'); if(g) goMarker(+g.dataset.n)});
+$('#dial').addEventListener('keydown',e=>{const g=e.target.closest('.mk'); if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();goMarker(+g.dataset.n)}});
+
+function renderProgress(){
+ const done=openL().filter(l=>pct(l.n)>=1).length, cur=curL();
+ $('#cbar').style.width=(done/12*100)+'%';
+ $('#ctext').textContent=`${done} מתוך 12 שיעורים הושלמו · שיעור ${cur}: ${Math.round(pct(cur)*100)}%`;
+ const ch=n=>items(n).map(x=>`<span class="${x.ok?'ok':''}">${x.ok?'✓ ':''}${x.t}</span>`).join('');
+ $('#items').innerHTML=ch(1); $('#b-items').innerHTML=ch(2); XL.forEach(x=>{const e=document.getElementById('x'+x.n+'-items'); if(e)e.innerHTML=ch(x.n);});
+ renderDial(); renderMods();
+}
+
+/* ---------- routing ---------- */
+const EMB=window.parent!==window&&window.name=='tutor-lesson';
+if(EMB)document.documentElement.classList.add('emb');
+function route(){
+ const h=location.hash.slice(1), v=VIEWS.includes(h)?h:'course';
+ if(EMB)parent.postMessage({tutor:'route',v},'*');
+ for(const id of VIEWS){$('#v-'+id).hidden=id!=v;} $('#n-course').classList.toggle('on',v=='course'); $('#jump').value=v=='course'?'':v;
+ if(v=='lesson-1') init3D();
+ if(v=='lesson-2') init3D2();
+ scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ---------- steps ---------- */
+$('#steps').innerHTML=STEPS.map((s,i)=>`<li><button data-i="${i}" id="step${i}"><span class="sn">${i+1}</span><strong>${s.n}</strong><small>${s.d}</small></button></li>`).join('');
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; const s=STEPS[+b.dataset.i];
+ document.querySelectorAll('#steps button').forEach(x=>x.classList.toggle('on',x==b));
+ highlight(s.p); setPart(s.p[0]); $('#viewer').scrollIntoView({behavior:'smooth',block:'center'});});
+
+/* ---------- part panel ---------- */
+let selKeys=['balance'];
+function setPart(k,quiet){const p=PARTS[k]; if(!p)return;
+ $('#pname').textContent=p.n; $('#pen').textContent=p.en; $('#ptext').textContent=p.t; $('#pfact').textContent=p.f;
+ if(!quiet&&!S.explored.includes(k)){S.explored.push(k); save();}
+}
+function highlight(keys){selKeys=keys; if(T3) T3.updLabels=true;}
+
+/* ---------- lab ---------- */
+let rate=1;
+function lab(){
+ const k=+$('#lk').value, i=+$('#li').value; S.k=k; S.i=i; rate=Math.sqrt(k/i);
+ const sd=(rate-1)*86400, r=Math.round(sd);
+ $('#lres').textContent=(r>0?'+':r<0?'−':'±')+Math.abs(r).toLocaleString('he-IL')+' שניות ביום';
+ const cl=Math.max(-60,Math.min(60,sd)); $('#lmark').style.left=((cl+60)/120*100)+'%';
+ $('#lsub').textContent=`גלגל האיזון: ${Math.round(28800*rate).toLocaleString('he-IL')} תנודות בשעה במקום 28,800 · התחום הכחול: ‎−4 עד ‎+6`;
+ const ok=sd>=-4&&sd<=6;
+ $('#lok').textContent=ok?'מצוין! השעון שלך בדיוק של כרונומטר מוסמך.':(sd>0?'השעון מקדים: נסה קפיץ רך יותר או גלגל כבד יותר.':'השעון מאחר: נסה קפיץ קשיח יותר או גלגל קל יותר.');
+ if(ok&&!S.lab){S.lab=true; save();} else {try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+}
+$('#zone').style.left=((-4+60)/120*100)+'%'; $('#zone').style.width=(10/120*100)+'%';
+$('#lk').addEventListener('input',lab); $('#li').addEventListener('input',lab);
+
+/* ---------- build games ---------- */
+function ico(k){return `<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">${ICON[k]||ICON.train}</svg>`}
+function makeGame(p,cards,hints,goods,st,doneMsg){
+ const q=id=>document.getElementById(p+id); let G;
+ function rd(){
+  q('slots').innerHTML=cards.map((c,i)=>i<G.next?`<li class="fill">${ico(c.i||c.k)}${c.t}<small>${c.d}</small></li>`:`<li>${i+1}</li>`).join('');
+  q('pool').innerHTML=G.order.filter(c=>cards.indexOf(c)>=G.next).map(c=>`<button class="card" data-k="${c.k}">${ico(c.i||c.k)}<span>${c.t}<small>${c.d}</small></span></button>`).join('');
+  const b=st().best; q('gbest').textContent=b?`השיא שלך: ${b.s} שניות, ${b.m} טעויות`:'';
+ }
+ function nw(){G={next:0,miss:0,t0:0,order:[...cards].sort(()=>Math.random()-.5)}; rd(); q('gmsg').textContent=''; q('gmsg').className='gmsg';}
+ q('pool').addEventListener('click',e=>{const b=e.target.closest('.card'); if(!b)return; if(!G.t0)G.t0=Date.now(); const m=q('gmsg');
+  if(b.dataset.k==cards[G.next].k){G.next++; m.className='gmsg';
+   if(G.next==cards.length){const s=Math.round((Date.now()-G.t0)/1000), o=st();
+    m.textContent=`הרכבת את כל המסלול ב-${s} שניות עם ${G.miss} טעויות. ${doneMsg}`;
+    if(!o.best||G.miss<o.best.m||(G.miss==o.best.m&&s<o.best.s))o.best={s,m:G.miss}; o.built=true; save();}
+   else m.textContent='נכון! '+(goods[G.next]||'');
+   rd();
+  } else {G.miss++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); m.className='gmsg bad'; m.textContent='עוד לא. '+hints[G.next];}
+ });
+ q('greset').addEventListener('click',nw);
+ return {nw};
+}
+
+/* ---------- quizzes ---------- */
+function makeQuiz(id,QZ,st,pass){
+ const box=document.getElementById(id); let Q={i:0,res:[]};
+ function rd(){
+  const dots=`<div class="qdots">${QZ.map((_,j)=>`<i class="${Q.res[j]===true?'r':Q.res[j]===false?'w':j==Q.i?'c':''}"></i>`).join('')}</div>`;
+  if(Q.i>=QZ.length){const sc=Q.res.filter(x=>x).length, o=st();
+   if(sc>(o.quiz||0)){o.quiz=sc; save();}
+   box.innerHTML=dots+`<p class="qq">${sc} מתוך ${QZ.length}. ${sc>=pass?'עברת! השיעור הבא מחכה.':'כמעט. כדאי לחזור להדמיה ולנסות שוב.'}</p><p class="gstat">התוצאה הטובה שלך: ${o.quiz} מתוך ${QZ.length}</p><button class="btn qagain">נסה שוב</button>`;return;}
+  const q=QZ[Q.i];
+  box.innerHTML=dots+`<p class="gstat">שאלה ${Q.i+1} מתוך ${QZ.length}</p><p class="qq">${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><div class="qfb"></div>`;
+ }
+ box.addEventListener('click',e=>{
+  if(e.target.closest('.qagain')){Q={i:0,res:[]};rd();return;}
+  if(e.target.closest('.qnext')){Q.i++;rd();return;}
+  const b=e.target.closest('.opts button'); if(!b||Q.res[Q.i]!==undefined)return;
+  const q=QZ[Q.i], j=+b.dataset.j, ok=j==q.a; Q.res[Q.i]=ok;
+  box.querySelectorAll('.opts button').forEach((x,n)=>{if(n==q.a)x.classList.add('right'); else if(n==j)x.classList.add('wrong'); x.setAttribute('aria-disabled','true')});
+  box.querySelector('.qfb').innerHTML=`<div class="expl"><b>${ok?'נכון.':'לא בדיוק.'}</b> ${q.e}</div><button class="btn qnext">${Q.i==QZ.length-1?'לתוצאה':'לשאלה הבאה'}</button>`;
+  const d=box.querySelectorAll('.qdots i')[Q.i]; if(d)d.className=ok?'r':'w';
+ });
+ return {rd};
+}
+const GOODS1=['','הקפיץ אוגר את מה שהכתר נותן.','עכשיו הכוח זורם בגלגלים.','הגענו לגלגל המילוט.','העוגן עוצר ומשחרר.'];
+const game1=makeGame('',CARDS,HINTS,GOODS1,()=>S,'מהכתר, דרך הקפיץ והגלגלים, אל המילוט והלב.');
+const quiz1=makeQuiz('quiz',QUIZ,()=>S,6);
+
+/* ---------- glossary ---------- */
+const glossHTML=keys=>keys.map(k=>GL[k]).map(g=>`<div><dt>${g[0]}<small>${g[1]}</small></dt><dd>${g[2]}</dd></div>`).join('');
+$('#gloss').innerHTML=glossHTML(['movement','crown','mainspring','barrel','train','pinion','escapement','fork','balance','hairspring','jewel','bph','hertz','reserve','amplitude','regulator','cosc','bridge']);
+
+/* ---------- 3D ---------- */
+let T3=null;
+const ctl={speed:.15,explode:0,labels:true,sound:false,winding:false};
+function spMap(v){return 0.02*Math.pow(50,v/100)}
+function updSpeed(){ctl.speed=spMap(+$('#speed').value); const f=4*ctl.speed;
+ $('#spv').textContent=ctl.speed>=.98?'· מהירות אמיתית: 4 תנודות בשנייה':`· פי ${ctl.speed<.1?ctl.speed.toFixed(2):ctl.speed.toFixed(1)} מהמציאות (${f.toFixed(f<1?2:1)} תנודות בשנייה)`;}
+$('#speed').addEventListener('input',updSpeed);
+$('#explode').addEventListener('input',e=>{ctl.explode=e.target.value/100; $('#exv').textContent=ctl.explode<.02?'מורכב':ctl.explode>.98?'מפורק לגמרי':'מתפרק…'});
+$('#lbl').addEventListener('change',e=>{ctl.labels=e.target.checked; if(T3)T3.updLabels=true});
+$('#snd').addEventListener('change',e=>{ctl.sound=e.target.checked; if(ctl.sound)audio()});
+const wb=$('#wind');
+const wOn=e=>{e.preventDefault(); ctl.winding=true; wb.setPointerCapture?.(e.pointerId); setPart('crown'); highlight(['crown','barrel'])};
+const wOff=()=>{ctl.winding=false};
+wb.addEventListener('pointerdown',wOn); wb.addEventListener('pointerup',wOff); wb.addEventListener('pointercancel',wOff); wb.addEventListener('lostpointercapture',wOff);
+wb.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();ctl.winding=true}});
+wb.addEventListener('keyup',wOff);
+wb.addEventListener('contextmenu',e=>e.preventDefault());
+
+let AC=null;
+function audio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)(); AC.resume()}catch(e){AC=null}}
+function click(side){ if(!ctl.sound||!AC)return; try{const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+ o.type='square'; o.frequency.value=side>0?3200:2600; g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.0001,t+.025);
+ o.connect(g).connect(AC.destination); o.start(t); o.stop(t+.03);}catch(e){} }
+
+function init3D(){
+ if(T3)return;
+ if(!window.THREE||!THREE.OrbitControls){$('#vmsg').textContent='לא הצלחתי לטעון את מנוע התלת-ממד. נסה לרענן את הדף.';return;}
+ const box=$('#viewer'), cv=$('#cv');
+ let R; try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true});}catch(e){$('#vmsg').textContent='הדפדפן הזה לא תומך בתלת-ממד (WebGL).';return;}
+ $('#vmsg').hidden=true;
+ R.setPixelRatio(Math.min(devicePixelRatio||1,2)); R.outputEncoding=THREE.sRGBEncoding;
+ const scene=new THREE.Scene(); scene.background=new THREE.Color('#15181d');
+ try{const pm=new THREE.PMREMGenerator(R); scene.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;}catch(e){}
+ const cam=new THREE.PerspectiveCamera(36,1,.1,100); cam.up.set(0,0,1);
+ const HOME=[new THREE.Vector3(.4,-7.0,6.9),new THREE.Vector3(-.35,-.45,.5)];
+ cam.position.copy(HOME[0]);
+ const oc=new THREE.OrbitControls(cam,cv); oc.target.copy(HOME[1]); oc.enableDamping=true; oc.minDistance=3.5; oc.maxDistance=20; oc.enablePan=false; oc.update();
+ scene.add(new THREE.HemisphereLight(0xffffff,0x303844,.55));
+ const dl=new THREE.DirectionalLight(0xffffff,1.2); dl.position.set(-4,-5,10); scene.add(dl);
+ const dl2=new THREE.DirectionalLight(0x9fb8ff,.35); dl2.position.set(6,4,3); scene.add(dl2);
+
+ const M={
+  gold:()=>new THREE.MeshStandardMaterial({color:0xd8ab52,metalness:.9,roughness:.32}),
+  steel:()=>new THREE.MeshStandardMaterial({color:0xc9ced6,metalness:1,roughness:.25}),
+  plate:()=>new THREE.MeshStandardMaterial({color:0x4a525c,metalness:.6,roughness:.55}),
+  ruby:()=>new THREE.MeshStandardMaterial({color:0xc0103c,metalness:.1,roughness:.15,emissive:0x400010}),
+  blue:()=>new THREE.MeshStandardMaterial({color:0x2a5bd0,metalness:.8,roughness:.3})
+ };
+ function gearShape(Rr,n,h,o){o=o||{};const s=new THREE.Shape(),st=Math.PI*2/n,r0=Rr-h;
+  for(let i=0;i<n;i++){const a=i*st;
+   const pts=o.saw?[[r0,a],[Rr,a+st*.12],[Rr-h*.3,a+st*.32],[r0,a+st*.8]]:[[r0,a],[Rr,a+st*.2],[Rr,a+st*.45],[r0,a+st*.65]];
+   pts.forEach(([r,b],j)=>{const x=r*Math.cos(b),y=r*Math.sin(b); if(i==0&&j==0)s.moveTo(x,y); else s.lineTo(x,y)});}
+  s.closePath();
+  if(o.ring){const hp=new THREE.Path(); hp.absarc(0,0,o.ring,0,Math.PI*2,true); s.holes.push(hp);}
+  else if(o.spokes){const k=o.spokes,ri=Math.max(Rr*.24,.13),ro=r0-Math.max(.07,Rr*.1),g=.045,seg=Math.PI*2/k;
+   for(let i=0;i<k;i++){const b=i*seg+.3,p=new THREE.Path();
+    p.moveTo(ro*Math.cos(b+g/ro),ro*Math.sin(b+g/ro)); p.absarc(0,0,ro,b+g/ro,b+seg-g/ro,false);
+    p.lineTo(ri*Math.cos(b+seg-g/ri),ri*Math.sin(b+seg-g/ri)); p.absarc(0,0,ri,b+seg-g/ri,b+g/ri,true); p.closePath(); s.holes.push(p);}
+   const hp=new THREE.Path(); hp.absarc(0,0,.045,0,Math.PI*2,true); s.holes.push(hp);}
+  return s;}
+ function ext(shape,d){const g=new THREE.ExtrudeGeometry(shape,{depth:d,bevelEnabled:false,curveSegments:18}); g.translate(0,0,-d/2); return g;}
+ function cyl(r,h,seg){const g=new THREE.CylinderGeometry(r,r,h,seg||24); g.rotateX(Math.PI/2); return g;}
+ function spiral(r0,r1,turns,tube,fn){const pts=[];const N=Math.round(turns*48);
+  for(let i=0;i<=N;i++){const s=i/N,a=s*turns*Math.PI*2,r=fn?fn(s):r0+(r1-r0)*s; pts.push(new THREE.Vector3(r*Math.cos(a),r*Math.sin(a),0));}
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),N,tube,5,false);}
+
+ const root=new THREE.Group(); scene.add(root);
+ const P={};
+ function part(k,x,y,layer,top){const g=new THREE.Group(); g.position.set(x,y,0); root.add(g); P[k]={g,layer,mats:[],top:top||.5,x,y}; return g;}
+ function add(k,geo,m,z,parent){const mesh=new THREE.Mesh(geo,m); mesh.position.z=z||0; (parent||P[k].g).add(mesh); P[k].mats.push(m); mesh.userData.k=k; return mesh;}
+ function bar(k,x1,y1,x2,y2,w,d,m,z,parent){const L=Math.hypot(x2-x1,y2-y1),mesh=add(k,new THREE.BoxGeometry(L,w,d),m,z,parent); mesh.position.x=(x1+x2)/2; mesh.position.y=(y1+y2)/2; mesh.rotation.z=Math.atan2(y2-y1,x2-x1); return mesh;}
+ function jewel(k,z,parent){add(k,cyl(.075,.05,20),M.ruby(),z,parent);}
+
+ const D=a=>[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180)];
+ const W={barrel:{R:1.5},center:{p:.32,R:1.1},third:{p:.3,R:.95},fourth:{p:.28,R:.85},escape:{p:.25,R:.7}};
+ const pos={center:[0,0]};
+ let d=D(-50); pos.barrel=[-d[0]*1.82,-d[1]*1.82];
+ d=D(-20); pos.third=[pos.center[0]+d[0]*1.4,pos.center[1]+d[1]*1.4];
+ d=D(-100); pos.fourth=[pos.third[0]+d[0]*1.23,pos.third[1]+d[1]*1.23];
+ d=D(180); pos.escape=[pos.fourth[0]+d[0]*1.1,pos.fourth[1]+d[1]*1.1];
+ const FA=160; d=D(FA); pos.fork=[pos.escape[0]+d[0],pos.escape[1]+d[1]]; pos.balance=[pos.fork[0]+d[0]*1.2,pos.fork[1]+d[1]*1.2];
+
+ // plate
+ const PC=[-.4,-.25];
+ part('plate',PC[0],PC[1],-1.2,-.3); add('plate',cyl(3.45,.14,96),M.plate(),-.38);
+ add('plate',new THREE.TorusGeometry(3.45,.04,8,96),M.steel(),-.31);
+
+ // barrel
+ part('barrel',...pos.barrel,0,.25);
+ add('barrel',ext(gearShape(1.5,72,.08,{ring:1.34}),.32),M.gold(),0);
+ add('barrel',cyl(1.36,.04,64),M.gold(),-.14);
+ add('barrel',cyl(.2,.42,24),M.steel(),.02);
+ const sprM=new THREE.MeshStandardMaterial({color:0x8ea4c9,metalness:.85,roughness:.3}); P.barrel.mats.push(sprM);
+ let spring=null,sprPow=-1;
+ function buildSpring(pw){ if(Math.abs(pw-sprPow)<.03)return; sprPow=pw; if(spring){P.barrel.g.remove(spring); spring.geometry.dispose();}
+  const fn=s=>{const loose=.52+.46*s, tight=.0+.42*s, m=loose+(tight-loose)*pw; return .22+1.08*Math.min(1,m+(s<.03?0:0))};
+  spring=new THREE.Mesh(spiral(0,0,8,.022,fn),sprM); spring.position.z=.02; spring.scale.z=4; spring.userData.k='barrel'; P.barrel.g.add(spring);}
+
+ // wheels with pinions: layout z
+ const WZ={center:[.42,0],third:[.76,.42],fourth:[.42,.76],escape:[.76,.42]};
+ const LAYER={center:1,third:2,fourth:3,escape:4};
+ for(const k of ['center','third','fourth','escape']){
+  const w=W[k],[wz,pz]=WZ[k]; part(k,...pos[k],LAYER[k],wz+.12);
+  const teeth=k=='escape'?15:Math.round(w.R*58);
+  add(k,ext(gearShape(w.R,teeth,k=='escape'?.12:.07,k=='escape'?{saw:1,spokes:5}:{spokes:k=='center'?4:5}),k=='escape'?.08:.07),k=='escape'?M.steel():M.gold(),wz);
+  add(k,ext(gearShape(w.p,8,.07),.26),M.steel(),pz);
+  const lo=-.32,hi=Math.max(wz,pz)+.12; add(k,cyl(.04,hi-lo,12),M.steel(),(lo+hi)/2);
+  jewel(k,hi+.01);
+ }
+ // pallet fork (local: escape at (-1,0), balance at (+1.2,0))
+ part('fork',...pos.fork,5,.9); P.fork.g.rotation.z=FA*Math.PI/180;
+ const fz=.8, fm=M.steel();
+ const pal=[[-.394,.35],[-.394,-.35]];
+ pal.forEach(([x,y])=>{bar('fork',0,0,x*.78,y*.78,.09,.05,fm,fz); const st=bar('fork',x*.78,y*.78,x,y,.06,.07,M.ruby(),fz); st.scale.y=1.15;});
+ bar('fork',0,0,1.04,0,.065,.05,fm,fz); bar('fork',1.0,0,1.12,.075,.035,.05,fm,fz); bar('fork',1.0,0,1.12,-.075,.035,.05,fm,fz);
+ add('fork',cyl(.03,1.2,10),M.steel(),.25); jewel('fork',.87);
+ // balance
+ part('balance',...pos.balance,6,1.25); P.balance.g.rotation.z=FA*Math.PI/180;
+ const bz=1.05, gm=M.gold();
+ add('balance',new THREE.TorusGeometry(.9,.055,12,72),gm,bz);
+ for(let i=0;i<3;i++){const a=i*Math.PI*2/3; bar('balance',0,0,.88*Math.cos(a),.88*Math.sin(a),.07,.05,gm,bz);}
+ for(let i=0;i<10;i++){const a=i*Math.PI/5+.15,s=add('balance',cyl(.045,.06,10),M.gold(),bz); s.rotation.x=0; s.position.x=.97*Math.cos(a); s.position.y=.97*Math.sin(a); s.rotation.set(0,Math.PI/2,a,'ZYX');}
+ add('balance',cyl(.17,.04,24),M.steel(),.83);
+ const pin=add('balance',cyl(.03,.1,10),M.ruby(),.78); pin.position.x=-.14;
+ add('balance',cyl(.035,1.1,10),M.steel(),.62); jewel('balance',1.2);
+ const hs=new THREE.Group(); hs.position.z=1.17; P.balance.g.add(hs);
+ const hsM=new THREE.MeshStandardMaterial({color:0x6f8fd8,metalness:.85,roughness:.3});
+ add('balance',spiral(.08,.55,11,.009),hsM,0,hs);
+ // hands
+ part('hands',0,0,7,1.75);
+ const hm=M.blue(), hourG=new THREE.Group(), minG=new THREE.Group(); P.hands.g.add(hourG,minG);
+ bar('hands',-.25,0,1.4,0,.11,.03,hm,1.6,hourG); bar('hands',-.3,0,2.3,0,.07,.03,hm,1.68,minG);
+ add('hands',cyl(.09,.08,20),M.blue(),1.7);
+ add('hands',cyl(.05,1.1,10),M.steel(),1.15);
+ // crown
+ const cdx=pos.barrel[0]-PC[0],cdy=pos.barrel[1]-PC[1],cl=Math.hypot(cdx,cdy),cu=[cdx/cl,cdy/cl];
+ part('crown',PC[0]+cu[0]*3.85,PC[1]+cu[1]*3.85,0,.4);
+ const cg=new THREE.Group(); P.crown.g.add(cg); cg.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),new THREE.Vector3(cu[0],cu[1],0));
+ const knurl=add('crown',ext(gearShape(.34,28,.05),.42),M.gold(),.21,cg);
+ add('crown',cyl(.06,1.5,12),M.steel(),-.75,cg);
+ cg.position.z=0;
+
+ Object.values(P).forEach(o=>o.mats.forEach(m=>m.userData.e=m.emissive.clone()));
+ buildSpring(.7);
+
+ // labels
+ const LB={crown:'כתר',barrel:'תוף וקפיץ',center:'גלגל מרכזי',third:'גלגל שלישי',fourth:'גלגל רביעי',escape:'גלגל מילוט',fork:'עוגן',balance:'גלגל איזון',hands:'מחוגים',plate:'פלטה'};
+ const LOFF={center:[.75,.45],hands:[1.7,.9],plate:[2.4,-2.2],barrel:[.0,.9]};
+ const lbox=$('#labels');
+ lbox.innerHTML=Object.keys(LB).map(k=>`<span class="lb" id="lb-${k}">${LB[k]}</span>`).join('');
+ const lel={}; Object.keys(LB).forEach(k=>lel[k]=document.getElementById('lb-'+k));
+
+ // picking
+ const ray=new THREE.Raycaster(), mv=new THREE.Vector2(); let down=null;
+ cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+ cv.addEventListener('pointerup',e=>{ if(!down)return; const dd=Math.hypot(e.clientX-down[0],e.clientY-down[1]); down=null; if(dd>7)return;
+  const r=cv.getBoundingClientRect(); mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1); ray.setFromCamera(mv,cam);
+  const hit=ray.intersectObjects(root.children,true).find(h=>h.object.userData.k); if(!hit)return;
+  const k=hit.object.userData.k; setPart(k); highlight([k]); document.querySelectorAll('#steps button').forEach(x=>x.classList.remove('on'));});
+
+ // sim state
+ const st={phi:0,A:4.6,power:.7,fork:0,side:1,esc:0,escT:0};
+ const AMAX=4.9;
+ let vis=true; const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting}); io.observe(box);
+ const ro=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight; R.setSize(w,h,false); cam.aspect=w/h; cam.fov=w<520?46:36; cam.updateProjectionMatrix();}); ro.observe(box);
+ $('#rview').addEventListener('click',()=>{cam.position.copy(HOME[0]); oc.target.copy(HOME[1]); oc.update();});
+
+ const v3=new THREE.Vector3(); let last=performance.now(), uiT=0, hiT=0;
+ T3={updLabels:true};
+ function frame(now){
+  requestAnimationFrame(frame);
+  let dt=Math.max(0,Math.min(.05,(now-last)/1000)); last=now;
+  if(!vis||document.hidden||$('#v-lesson-1').hidden)return;
+  // winding
+  if(ctl.winding){st.power=Math.min(1,st.power+dt*.45); knurl.rotation.z+=dt*6;}
+  const f=4*ctl.speed*rate;
+  if(st.power>0){const tg=AMAX*(.45+.55*Math.min(1,st.power/.35)); st.A+=(tg-st.A)*Math.min(1,dt*1.5);}
+  else {st.A*=Math.exp(-dt*Math.max(f,.4)*.9); if(st.A<.05)st.A=0;}
+  if(st.A>0){const prev=Math.floor(st.phi/Math.PI); st.phi+=2*Math.PI*f*dt; const now2=Math.floor(st.phi/Math.PI);
+   if(now2!==prev&&st.power>0){st.side*=-1; st.escT-=Math.PI/15; st.power=Math.max(0,st.power-1/480); click(st.side);}}
+  const kf=Math.min(1,dt*Math.max(28*f,7)); st.fork+=(st.side*.11-st.fork)*kf; st.esc+=(st.escT-st.esc)*kf;
+  const th=st.A*Math.sin(st.phi);
+  // gear train
+  const aE=st.esc, a4=-aE*W.escape.p/W.fourth.R, a3=-a4*W.fourth.p/W.third.R, aC=-a3*W.third.p/W.center.R, aB=-aC*W.center.p/W.barrel.R;
+  P.escape.g.rotation.z=aE; P.fourth.g.rotation.z=a4; P.third.g.rotation.z=a3; P.center.g.rotation.z=aC; P.barrel.g.rotation.z=aB;
+  minG.rotation.z=aC+Math.PI/2; hourG.rotation.z=aC/12+Math.PI*1.1;
+  P.fork.g.rotation.z=FA*Math.PI/180+st.fork;
+  P.balance.g.rotation.z=FA*Math.PI/180+th;
+  hs.rotation.z=-th*.55; const br=1+.05*Math.sin(st.phi); hs.scale.set(br,br,1);
+  buildSpring(st.power);
+  // explode
+  const e=ctl.explode; for(const k in P){P[k].g.position.z=P[k].layer*e*.95;}
+  // highlight pulse
+  hiT+=dt; const pu=.35+.25*Math.sin(hiT*5);
+  for(const k in P){const on=selKeys.includes(k); P[k].mats.forEach(m=>{if(on)m.emissive.setRGB(.55*pu,.08*pu,.18*pu); else m.emissive.copy(m.userData.e);});}
+  oc.update(); R.render(scene,cam);
+  // labels
+  const w=box.clientWidth,h=box.clientHeight;
+  for(const k in lel){const el=lel[k]; if(!ctl.labels&&!selKeys.includes(k)){el.style.display='none';continue;} el.style.display='';
+   const o=P[k], off=LOFF[k]||[0,0]; v3.set(o.g.position.x+off[0],o.g.position.y+off[1],o.g.position.z+o.top); v3.project(cam);
+   if(v3.z>1){el.style.display='none';continue;}
+   el.style.transform=`translate(${((v3.x+1)/2*w).toFixed(0)}px,${((1-v3.y)/2*h).toFixed(0)}px) translate(-50%,-130%)`; el.classList.toggle('sel',selKeys.includes(k));}
+  // ui
+  uiT+=dt; if(uiT>.2){uiT=0;
+   $('#pbar').style.width=(st.power*100)+'%';
+   $('#pwr').textContent=`${Math.round(st.power*60)} שעות (בערך)`;
+   const deg=Math.round(st.A*180/Math.PI);
+   $('#st1').innerHTML=st.A>0?(st.power>0?`השעון עובד · <span>משרעת ${deg}°</span>`:'<b>הרזרבה נגמרה, גלגל האיזון נעצר</b>'):'<b>השעון עומד: החזק ״מתח את הכתר״</b>';
+   $('#st2').textContent=ctl.speed<.98?`הזמן מואט פי ${Math.round(1/ctl.speed)}`:'זמן אמיתי';
+  }
+ }
+ requestAnimationFrame(frame);
+}
+
+/* ================= template lessons 3-12 ================= */
+const XL=window.XL||[];
+XL.forEach(x=>{LESSONS[x.n-1].open=true});
+function makeSort(el,def,st){
+ const items=def.items.map((it,i)=>({...it,i})); let sel=null,placed={},miss=0;
+ function rd(){
+  const left=items.filter(it=>!(it.i in placed));
+  el.innerHTML=`<p class="gstat">${def.how||'הקש על פריט, ואז על המקום שאליו הוא שייך.'}</p>
+  <div class="pool">${left.map(it=>`<button class="card${sel===it.i?' pick':''}" data-i="${it.i}">${it.t}${it.d?`<small>${it.d}</small>`:''}</button>`).join('')}</div>
+  <div class="buckets">${def.buckets.map((b,j)=>`<div class="bucket" data-j="${j}" role="button" tabindex="0"><b>${b}</b>${items.filter(it=>placed[it.i]===j).map(it=>`<span>${it.t}</span>`).join('')}</div>`).join('')}</div>
+  <div class="gmsg" aria-live="polite"></div><div class="row"><button class="btn ghost sreset">התחל מחדש</button></div>`;
+ }
+ function msg(t,bad){const m=el.querySelector('.gmsg'); m.textContent=t; m.className='gmsg'+(bad?' bad':'');}
+ el.addEventListener('click',e=>{
+  if(e.target.closest('.sreset')){sel=null;placed={};miss=0;rd();return;}
+  const c=e.target.closest('.card'); if(c){sel=+c.dataset.i; el.querySelectorAll('.card').forEach(x=>x.classList.toggle('pick',x==c)); msg('עכשיו הקש על המקום הנכון.'); return;}
+  const b=e.target.closest('.bucket'); if(!b) return; if(sel===null){msg('קודם בחר פריט מהרשימה.');return;}
+  const j=+b.dataset.j, it=items[sel];
+  if(it.b===j){placed[sel]=j; sel=null; rd();
+   if(Object.keys(placed).length==items.length){msg(`כל הכבוד! סיימת עם ${miss} טעויות. ${def.done||''}`); const o=st(); o.built=true; save();}
+   else msg('נכון! '+(it.e||''));}
+  else {miss++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); msg('לא כאן. '+(it.h||'נסה מקום אחר.'),true);}
+ });
+ el.addEventListener('keydown',e=>{const b=e.target.closest('.bucket'); if(b&&(e.key=='Enter'||e.key==' ')){e.preventDefault(); b.click();}});
+ rd();
+}
+function buildXL(x){
+ Object.assign(GL,x.gl||{}); Object.assign(ICON,x.icons||{});
+ const n=x.n,p='x'+n+'-',L=LESSONS[n-1],nx=LESSONS[n],st=()=>(S.lx[n]=S.lx[n]||{});
+ const html=`<main id="v-lesson-${n}" hidden>
+ <section class="band" style="padding-bottom:20px"><div class="wrap">
+  <div class="lhead"><div><p class="kick">${MODS[L.m].t.split(' · ')[0]} · שיעור ${n}</p><h1>${L.t}</h1></div><div class="items" id="${p}items"></div></div>
+  ${x.intro}
+ </div></section>
+ <section class="band${x.simDark?' dark':''}"${x.simDark?'':' style="padding-top:0"'}><div class="wrap"><h2>${x.simTitle}</h2>${x.simText||''}<div id="${p}sim" class="sim"></div></div></section>
+ ${x.extra?`<section class="band"${x.simDark?'':' style="padding-top:0"'}><div class="wrap">${x.extra}</div></section>`:''}
+ <section class="band"><div class="wrap"><h2>${x.gameTitle}</h2><p>${x.gameText}</p><div id="${p}game"></div></div></section>
+ <section class="band" style="padding-top:0"><div class="wrap"><h2>בוחן: ${x.quiz.length} שאלות</h2><div class="quiz" id="${p}quiz"></div></div></section>
+ <section class="band" style="padding-top:0"><div class="wrap"><h2>מילון המושגים של השיעור</h2><dl class="gl" id="${p}gloss"></dl></div></section>
+ <section class="band next"><div class="wrap">${nx?`<h2>השיעור הבא: ${nx.t}</h2><p>${nx.d} <a href="#lesson-${nx.n}">לשיעור ${nx.n}</a> · <a href="#course">חזרה לתוכנית הקורס</a></p>`:`<h2>סוף הקורס</h2><p>עברת את כל הדרך מהקפיץ ועד המותגים. <a href="#course">חזרה לתוכנית הקורס</a></p>`}</div></section>
+ </main>`;
+ $('#pop').insertAdjacentHTML('beforebegin',html);
+ const g=$('#'+p+'game');
+ if(x.game.type=='order'){g.innerHTML=`<ol class="slots" id="${p}slots"></ol><div class="pool" id="${p}pool"></div><div class="gmsg" id="${p}gmsg" aria-live="polite"></div><div class="row"><button class="btn ghost" id="${p}greset">ערבב והתחל מחדש</button><span class="gstat" id="${p}gbest"></span></div>`;
+  makeGame(p,x.game.cards,x.game.hints,x.game.goods||[],st,x.game.done||'').nw();}
+ else makeSort(g,x.game,st);
+ makeQuiz(p+'quiz',x.quiz,st,x.pass).rd();
+ $('#'+p+'gloss').innerHTML=glossHTML(x.glossKeys||Object.keys(x.gl||{}));
+ try{x.sim($('#'+p+'sim'),()=>{const o=st(); if(!o.sim){o.sim=true; save();}},st);}catch(e){$('#'+p+'sim').textContent='ההדמיה לא נטענה: '+e.message;}
+ VIEWS.push('lesson-'+n);
+}
+const shown=el=>!!el.offsetParent&&!document.hidden;
+window.__S=()=>S;
+function loop(el,fn){let last=performance.now(); (function f(now){requestAnimationFrame(f); const dt=Math.max(0,Math.min(.05,(now-last)/1000)); last=now; if(shown(el))fn(dt,now/1000);})(last);}
+window.__loop=loop;
+
+/* ================= LESSON 2: automatic ================= */
+Object.assign(GL,{
+ rotor:['רוטור','Rotor','משקולת חצי-עגולה שמסתובבת סביב מרכז המנגנון בכל תנועה של היד, ומותחת את הקפיץ הראשי.'],
+ reverser:['מחליף כיוון','Reverser','גלגלים מיוחדים שהופכים סיבוב לשני הכיוונים לסיבוב בכיוון אחד, כך שהקפיץ נמתח תמיד באותו כיוון.'],
+ reduction:['גלגלי הפחתה','Reduction gears','גלגלים שמאטים את הסיבוב המהיר של הרוטור ומגבירים את הכוח שלו, כדי שיצליח להדק את הקפיץ.'],
+ bridle:['צימוד מחליק','Slipping bridle','הקצה החיצוני של הקפיץ הראשי מוחזק בחיכוך בלבד. כשהקפיץ מלא הוא מחליק, ולכן אי אפשר למתוח שעון אוטומטי יותר מדי.'],
+ winder:['מסובב שעונים','Watch winder','קופסה עם מנוע קטן שמסובבת שעון אוטומטי כשלא עונדים אותו, כדי שלא ייעצר.'],
+ microrotor:['מיקרו-רוטור','Micro-rotor','רוטור קטן ששקוע בתוך המנגנון במקום מעליו. ככה השעון יוצא דק יותר.'],
+ bidir:['מתיחה דו-כיוונית','Bidirectional winding','מתיחה שמנצלת את סיבוב הרוטור לשני הכיוונים. במתיחה חד-כיוונית רק כיוון אחד מותח, והשני מסתובב חופשי.'],
+ caseback:['גב שקוף','Display caseback','גב שעון עם זכוכית ספיר, שדרכו רואים את המנגנון עובד.']
+});
+Object.assign(ICON,{
+ hand:'<rect x="11" y="2" width="14" height="32" rx="4" fill="#6b4a33"/><circle cx="18" cy="18" r="9" fill="#c9ced6"/><circle cx="18" cy="18" r="6.5" fill="#fff"/><path d="M18 18V13M18 18l3 2" stroke="#1c46a3" stroke-width="1.6"/>',
+ rotor:'<path d="M3 18a15 15 0 0 0 30 0z" fill="#c99a3c"/><path d="M6 18a12 12 0 0 0 24 0" fill="none" stroke="#7a5a1c" stroke-width="2"/><circle cx="18" cy="18" r="3" fill="#9aa3ad"/>',
+ reverser:'<circle cx="12" cy="18" r="7" fill="none" stroke="#9aa3ad" stroke-width="3" stroke-dasharray="2 1.5"/><circle cx="25" cy="18" r="7" fill="none" stroke="#9aa3ad" stroke-width="3" stroke-dasharray="2 1.5"/><path d="M8 5a8 8 0 0 1 8 0l-2-2M28 31a8 8 0 0 1-8 0l2 2" stroke="#c0103c" stroke-width="2" fill="none"/>',
+ reduction:'<circle cx="14" cy="16" r="11" fill="none" stroke="#c99a3c" stroke-width="3" stroke-dasharray="2 1.6"/><circle cx="29" cy="26" r="4.5" fill="none" stroke="#c99a3c" stroke-width="2.5" stroke-dasharray="1.6 1.4"/>'
+});
+const STEPS2=[
+ {n:'תנועת היד',p:['case'],d:'כל תנועה של פרק היד מסובבת את השעון כולו.'},
+ {n:'רוטור',p:['rotor'],d:'המשקולת נשארת תלויה למטה בגלל כוח הכבידה, ולכן היא מסתובבת ביחס לשעון.'},
+ {n:'מחליף כיוון',p:['reverser'],d:'לא משנה לאיזה צד הרוטור מסתובב: יוצא סיבוב בכיוון אחד.'},
+ {n:'גלגלי הפחתה',p:['reduction'],d:'מאטים את הסיבוב ומגבירים את הכוח.'},
+ {n:'קפיץ ראשי',p:['barrel'],d:'נמתח, ומשם הכול ממשיך בדיוק כמו בשיעור 1.'}
+];
+const CARDS2=[
+ {k:'hand',t:'תנועת היד',d:'מקור האנרגיה'},
+ {k:'rotor',t:'רוטור',d:'מסתובב לשני הצדדים'},
+ {k:'reverser',t:'מחליף כיוון',d:'הופך לכיוון אחד'},
+ {k:'reduction',t:'גלגלי הפחתה',d:'מאטים ומחזקים'},
+ {k:'barrel',t:'קפיץ ראשי בתוף',d:'אוגר את האנרגיה'},
+ {k:'train',t:'רכבת גלגלים ומילוט',d:'כמו בשיעור 1'}
+];
+const HINTS2=['הכול מתחיל ממך, אבל בלי לגעת בכתר. מה זז כל היום?','איזה חלק כבד מסתובב כשהיד זזה?','הרוטור מסתובב פעם לכאן ופעם לשם. מה מסדר את זה לכיוון אחד?','הרוטור מהיר וחלש. מה מאט אותו ומגביר את הכוח?','לאן כל הכוח הזה הולך להיאגר?','ומשם, בדיוק כמו בשיעור 1…'];
+const GOODS2=['','הרוטור מרגיש כל תנועה.','עכשיו כל הסיבובים באותו כיוון.','הסיבוב הואט והכוח גדל.','הקפיץ נמתח.'];
+const QUIZ2=[
+ {q:'מה מותח את הקפיץ בשעון אוטומטי?',o:['סוללה קטנה','רוטור שמסתובב מתנועת היד','החום של הגוף','רק הכתר'],a:1,e:'הרוטור מסתובב כשהיד זזה, ודרך מחליף הכיוון וגלגלי ההפחתה מותח את הקפיץ. ברוב האוטומטיים אפשר למתוח גם בכתר.'},
+ {q:'מה ההבדל העיקרי בין שעון ידני לאוטומטי?',o:['האוטומטי תמיד מדויק יותר','לאוטומטי יש רוטור שמותח לבד, ושאר המנגנון כמעט זהה','לאוטומטי אין קפיץ ראשי','הידני עובד עם סוללה'],a:1,e:'הלב, המילוט ורכבת הגלגלים זהים. ההבדל הוא רק בדרך שבה האנרגיה נכנסת לקפיץ.'},
+ {q:'מה התפקיד של מחליף הכיוון?',o:['לכוון את השעה','להפוך סיבוב לשני הכיוונים למתיחה בכיוון אחד','לעצור את הרוטור בלילה','להחליף את התאריך'],a:1,e:'הרוטור מסתובב פעם לכאן ופעם לשם, אבל הקפיץ צריך להימתח תמיד באותו כיוון. מחליף הכיוון מסדר את זה.'},
+ {q:'השארת שעון אוטומטי במגירה לסוף שבוע. מה סביר שיקרה?',o:['ימשיך לעבוד לנצח','ייעצר כשהרזרבה תיגמר','יתקלקל','יתחיל לרוץ אחורה'],a:1,e:'בלי תנועה אין מתיחה. אחרי 40–80 שעות הוא ייעצר, וזה תקין. עונדים, מותחים כמה סיבובים בכתר ומכוונים את השעה.'},
+ {q:'למה אי אפשר למתוח שעון אוטומטי ״יותר מדי״?',o:['יש צימוד מחליק שמחליק כשהקפיץ מלא','הרוטור ננעל','יש חיישן אלקטרוני','אפשר, וזה מסוכן'],a:0,e:'הקצה החיצוני של הקפיץ מוחזק בחיכוך. כשהקפיץ מלא הוא פשוט מחליק, ולכן אפשר לענוד את השעון כל היום בלי חשש.'},
+ {q:'למה ממציאים מיקרו-רוטור?',o:['כדי שהשעון יהיה דק יותר','כדי שימתח מהר יותר','כדי שיהיה זול יותר','כדי שיהיה מדויק יותר'],a:0,e:'הרוטור הקטן שקוע בתוך המנגנון במקום לשבת מעליו, ולכן השעון יוצא דק. החיסרון: הוא קל, ומותח פחות טוב.'},
+ {q:'איזו חברה הציגה ב-1931 רוטור שמסתובב 360 מעלות?',o:['סייקו','רולקס','אפל','סווטש'],a:1,e:'ה״פרפטואל״ של רולקס הציג רוטור חצי-עגול שמסתובב בלי מעצורים. רוב השעונים האוטומטיים עובדים כך עד היום.'}
+];
+const game2=makeGame('b-',CARDS2,HINTS2,GOODS2,()=>S.l2,'מהיד, דרך הרוטור והגלגלים, אל הקפיץ והלב.');
+const quiz2=makeQuiz('b-quiz',QUIZ2,()=>S.l2,5);
+$('#b-gloss').innerHTML=glossHTML(['rotor','bidir','reverser','reduction','bridle','microrotor','winder','caseback']);
+let sel2=['rotor'];
+$('#b-steps').innerHTML=STEPS2.map((s,i)=>`<li><button data-i="${i}"><span class="sn">${i+1}</span><strong>${s.n}</strong><small>${s.d}</small></button></li>`).join('');
+$('#b-steps').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return;
+ document.querySelectorAll('#b-steps button').forEach(x=>x.classList.toggle('on',x==b)); sel2=STEPS2[+b.dataset.i].p; $('#viewer2').scrollIntoView({behavior:'smooth',block:'center'});});
+
+/* week planner */
+const DAYN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const WOPT=[['כל היום',16],['חצי יום',8],['במגירה',0]];
+let week=[0,0,0,0,0,0,0];
+function renderWeek(){
+ $('#b-week').innerHTML=week.map((w,i)=>`<button class="w${w}" data-i="${i}"><b>${DAYN[i]}</b>${WOPT[w][0]}</button>`).join('');
+ let r=42,stop=null,low=42,after=false; const bars=[];
+ for(let d=0;d<7;d++)for(let h=0;h<24;h++){
+  const worn=h>=8&&h<8+WOPT[week[d]][1];
+  r=Math.min(42,r-1+(worn?3.5:0)); if(r<=0){r=0; if(!stop)stop={d,h};} else if(stop&&worn)after=true;
+  low=Math.min(low,r); if(h%2==1)bars.push(r);
+ }
+ $('#b-chart').innerHTML=bars.map(v=>`<i class="${v<=0?'z':''}" style="height:${(v/42*100).toFixed(1)}%"></i>`).join('');
+ const m=$('#b-wmsg');
+ if(stop){m.textContent=`השעון נעצר ביום ${DAYN[stop.d]} בסביבות ${String(stop.h).padStart(2,'0')}:00. `+(after?'כשענדת אותו שוב הרוטור החזיר אותו לחיים, אבל השעה כבר לא נכונה: צריך לכוון אותה.':'בלי תנועה אין מתיחה. מי שמחזיק כמה אוטומטיים שם אותם לפעמים במסובב שעונים.');
+  if(!S.l2.day){S.l2.day=true; save();}}
+ else m.textContent=`השעון לא נעצר השבוע. הרזרבה הכי נמוכה הייתה ${Math.round(low)} שעות. נסה להשאיר אותו במגירה כמה ימים ברצף.`;
+}
+$('#b-week').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; const i=+b.dataset.i; week[i]=(week[i]+1)%3; renderWeek();});
+
+/* 3D: automatic */
+let T4=null;
+const C2={act:'walk',dir:2};
+const ACTS={sleep:['שינה',0,0],desk:['מול מחשב',.22,.3],walk:['הליכה',.85,.9],run:['ריצה',1.4,1.45]};
+$('#b-act').innerHTML=Object.entries(ACTS).map(([k,v])=>`<button data-v="${k}" class="${k==C2.act?'on':''}">${v[0]}</button>`).join('');
+function seg(id,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; $(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b)); fn(b.dataset.v); nowText();});}
+seg('#b-act',v=>C2.act=v); seg('#b-dir',v=>C2.dir=+v);
+function nowText(){
+ const t={sleep:'השעון מונח על השידה. הרוטור תלוי למטה ולא זז, והרזרבה יורדת לאט. זה בדיוק מה שקורה בלילה.',
+  desk:'תנועות קטנות מול מחשב מזיזות את הרוטור מעט. לפעמים זה פחות ממה שהשעון צורך, והרזרבה יורדת.',
+  walk:'בהליכה היד מתנדנדת, הרוטור מסתובב הלוך וחזור, ומחליף הכיוון הופך את שני הכיוונים למתיחה. הרזרבה עולה.',
+  run:'בריצה הרוטור מסתובב חזק. כשהקפיץ מתמלא, הצימוד המחליק מחליק ומונע מתיחת יתר.'}[C2.act];
+ $('#b-now').textContent=t+(C2.dir==1?' במצב חד-כיווני רק חצי מהתנועות מותחות, אז הטעינה איטית יותר.':'');
+}
+nowText();
+function init3D2(){
+ if(T4)return;
+ if(!window.THREE){$('#vmsg2').textContent='לא הצלחתי לטעון את מנוע התלת-ממד. נסה לרענן את הדף.';return;}
+ const box=$('#viewer2'), cv=$('#cv2');
+ let R; try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true});}catch(e){$('#vmsg2').textContent='הדפדפן הזה לא תומך בתלת-ממד (WebGL).';return;}
+ $('#vmsg2').hidden=true; T4={};
+ R.setPixelRatio(Math.min(devicePixelRatio||1,2)); R.outputEncoding=THREE.sRGBEncoding;
+ const scene=new THREE.Scene(); scene.background=new THREE.Color('#15181d');
+ try{const pm=new THREE.PMREMGenerator(R); scene.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;}catch(e){}
+ const cam=new THREE.PerspectiveCamera(34,1,.1,100); cam.position.set(0,-3.4,13.5); cam.lookAt(0,-.2,0);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x303844,.55));
+ const dl=new THREE.DirectionalLight(0xffffff,1.2); dl.position.set(-4,5,10); scene.add(dl);
+ const mk=(c,me,ro)=>new THREE.MeshStandardMaterial({color:c,metalness:me,roughness:ro});
+ const cyl=(r,h,s)=>{const g=new THREE.CylinderGeometry(r,r,h,s||24); g.rotateX(Math.PI/2); return g;};
+ const ext=(sh,d)=>{const g=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:false,curveSegments:18}); g.translate(0,0,-d/2); return g;};
+ function gear(Rr,n,h){const s=new THREE.Shape(),st=Math.PI*2/n,r0=Rr-h;
+  for(let i=0;i<n;i++){const a=i*st;[[r0,a],[Rr,a+st*.2],[Rr,a+st*.45],[r0,a+st*.65]].forEach(([r,b],j)=>{const x=r*Math.cos(b),y=r*Math.sin(b); if(!i&&!j)s.moveTo(x,y); else s.lineTo(x,y)});}
+  s.closePath(); return s;}
+ const P={}, mats={};
+ const reg=(k,m)=>{(mats[k]=mats[k]||[]).push(m); m.userData.e=m.emissive.clone(); return m;};
+ const mesh=(k,g,m,par,z)=>{const o=new THREE.Mesh(g,reg(k,m)); o.position.z=z||0; par.add(o); return o;};
+ const watch=new THREE.Group(); scene.add(watch);
+ // strap + case
+ const strapM=mk(0x2e1d12,0,.9);
+ [[1,1],[-1,1]].forEach(([s])=>{const st=new THREE.Mesh(new THREE.BoxGeometry(2.6,4.2,.35),reg('case',strapM)); st.position.set(0,s*5.2,-.25); watch.add(st);});
+ mesh('case',new THREE.TorusGeometry(3.35,.32,16,96),mk(0xc9ced6,1,.25),watch,0);
+ [[1.5,3.4],[-1.5,3.4],[1.5,-3.4],[-1.5,-3.4]].forEach(([x,y])=>{const l=mesh('case',new THREE.BoxGeometry(.5,1.1,.4),mk(0xc9ced6,1,.25),watch,-.05); l.position.x=x; l.position.y=y;});
+ mesh('case',cyl(3.1,.12,96),mk(0x30363e,.4,.7),watch,-.25);
+ // barrel
+ const bar=new THREE.Group(); bar.position.set(-1.2,1.05,0); watch.add(bar);
+ const rg=gear(1.0,56,.07); const hp=new THREE.Path(); hp.absarc(0,0,.86,0,Math.PI*2,true); rg.holes.push(hp);
+ mesh('barrel',ext(rg,.24),mk(0xd8ab52,.9,.32),bar,0); mesh('barrel',cyl(.88,.03,48),mk(0xd8ab52,.9,.32),bar,-.1); mesh('barrel',cyl(.14,.3,16),mk(0xc9ced6,1,.25),bar,0);
+ const sprM=reg('barrel',mk(0x8ea4c9,.85,.3)); let spr=null,sp=-1;
+ function spring(pw){if(Math.abs(pw-sp)<.03)return; sp=pw; if(spr){bar.remove(spr);spr.geometry.dispose();}
+  const pts=[],N=300; for(let i=0;i<=N;i++){const s=i/N,a=s*7*Math.PI*2,m=(.52+.46*s)+((.42*s)-(.52+.46*s))*pw,r=.16+.66*m; pts.push(new THREE.Vector3(r*Math.cos(a),r*Math.sin(a),0));}
+  spr=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),N,.018,5,false),sprM); spr.scale.z=4; bar.add(spr);}
+ // reduction gear (between reverser and barrel)
+ const red=new THREE.Group(); red.position.set(.22,1.45,.12); watch.add(red);
+ mesh('reduction',ext(gear(.5,34,.06),.06),mk(0xd8ab52,.9,.32),red,0); mesh('reduction',ext(gear(.16,8,.05),.16),mk(0xc9ced6,1,.25),red,-.08);
+ // reversers
+ const rv=[[.62,.72],[.98,.98]].map(([x,y])=>{const g=new THREE.Group(); g.position.set(x,y,.2); watch.add(g);
+  mesh('reverser',ext(gear(.24,16,.05),.06),mk(0xc9ced6,1,.25),g,0); mesh('reverser',cyl(.06,.05,16),mk(0xc0103c,.1,.15),g,.05); return g;});
+ // balance (decor)
+ const bal=new THREE.Group(); bal.position.set(1.9,.55,.1); watch.add(bal);
+ mesh('balance',new THREE.TorusGeometry(.62,.045,10,48),mk(0xd8ab52,.9,.32),bal,0);
+ for(let i=0;i<3;i++){const a=i*Math.PI*2/3,b=mesh('balance',new THREE.BoxGeometry(.6,.05,.04),mk(0xd8ab52,.9,.32),bal,0); b.position.set(.3*Math.cos(a),.3*Math.sin(a),0); b.rotation.z=a;}
+ // rotor
+ const rot=new THREE.Group(); rot.position.z=.55; watch.add(rot);
+ const rs=new THREE.Shape(); rs.moveTo(2.9,0); rs.absarc(0,0,2.9,0,-Math.PI,true); rs.lineTo(-.35,0); rs.absarc(0,0,.35,Math.PI,0,false);
+ mesh('rotor',ext(rs,.07),mk(0xd8ab52,.95,.28),rot,0);
+ const rim=new THREE.Shape(); rim.moveTo(2.9,0); rim.absarc(0,0,2.9,0,-Math.PI,true); rim.lineTo(-2.45,0); rim.absarc(0,0,2.45,-Math.PI,0,false);
+ mesh('rotor',ext(rim,.2),mk(0xb98a3a,.95,.35),rot,.05);
+ mesh('rotor',cyl(.32,.18,24),mk(0xc9ced6,1,.25),rot,.05); mesh('rotor',cyl(.1,.06,16),mk(0xc0103c,.1,.15),rot,.16);
+ // labels
+ const LB2={rotor:['רוטור',[0,-2.2,.7]],reverser:['מחליף כיוון',[.8,.85,.3]],reduction:['גלגלי הפחתה',[.22,1.45,.25]],barrel:['קפיץ ראשי',[-1.2,1.05,.2]],balance:['גלגל איזון',[1.9,.55,.2]]};
+ const lb=$('#labels2'); lb.innerHTML=Object.keys(LB2).map(k=>`<span class="lb" id="lb2-${k}">${LB2[k][0]}</span>`).join('');
+ // interaction: drag to tilt wrist
+ let drag=null,psi=0,psiPrev=0,dragPsi=0,blend=0;
+ cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,p:psi}; cv.setPointerCapture?.(e.pointerId);});
+ cv.addEventListener('pointermove',e=>{if(!drag)return; dragPsi=Math.max(-2.4,Math.min(2.4,drag.p-(e.clientX-drag.x)/box.clientWidth*4));});
+ const up=()=>{drag=null}; cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+ let vis=true; new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(box);
+ const ro2=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight; R.setSize(w,h,false); cam.aspect=w/h; cam.position.z=w/h<.9?19:15.5; cam.updateProjectionMatrix();}); ro2.observe(box);
+ const st={a:0,v:0,power:.35,turns:0,t:0,bal:0}; let last=performance.now(),ui=0,hi=0; const v3=new THREE.Vector3();
+ function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.max(0,Math.min(.05,(now-last)/1000)); last=now;
+  if(!vis||document.hidden||$('#v-lesson-2').hidden)return;
+  st.t+=dt; const A=ACTS[C2.act];
+  let target=A[1]*Math.sin(2*Math.PI*A[2]*st.t)+(C2.act=='desk'?.1*Math.sin(2*Math.PI*.7*st.t):0);
+  if(drag){blend=1;} else blend=Math.max(0,blend-dt*.8);
+  psiPrev=psi; psi=drag?dragPsi:(blend>0?dragPsi*blend+target*(1-blend):target); if(!drag)dragPsi=psi;
+  const pv=(psi-psiPrev)/Math.max(dt,1e-3);
+  let gain=0; const n=4,h=dt/n;
+  for(let i=0;i<n;i++){const acc=-9*Math.sin(st.a)-.6*(st.v-pv); st.v+=acc*h; st.a+=st.v*h;
+   const rel=st.v-pv; gain+=(C2.dir==2?Math.abs(rel):Math.max(0,rel))*h; st.turns+=Math.abs(rel)*h/(Math.PI*2);}
+  st.power+=gain*.05; st.power-=dt/90; const full=st.power>=1; st.power=Math.max(0,Math.min(1,st.power));
+  watch.rotation.z=psi; rot.rotation.z=st.a-psi;
+  rv[0].rotation.z+=(st.v-pv)*dt*4; rv[1].rotation.z-=(st.v-pv)*dt*4;
+  if(!full){red.rotation.z-=gain*1.6; bar.rotation.z+=gain*.12;}
+  spring(st.power);
+  st.bal=st.power>0?2.4*Math.sin(st.t*2*Math.PI*1.2):st.bal*.96; bal.rotation.z=st.bal;
+  if(!S.l2.rotor&&st.turns>=5){S.l2.rotor=true; save();}
+  hi+=dt; const pu=.35+.25*Math.sin(hi*5);
+  for(const k in mats){const on=sel2.includes(k); mats[k].forEach(m=>{if(on)m.emissive.setRGB(.55*pu,.08*pu,.18*pu); else m.emissive.copy(m.userData.e);});}
+  R.render(scene,cam);
+  const w=box.clientWidth,hh=box.clientHeight, lon=$('#lbl2').checked;
+  for(const k in LB2){const el=document.getElementById('lb2-'+k); if(!lon&&!sel2.includes(k)){el.style.display='none';continue;} el.style.display='';
+   const o=LB2[k][1]; v3.set(o[0],o[1],o[2]); if(k=='rotor')v3.set(2.2*Math.sin(st.a-psi),-2.2*Math.cos(st.a-psi),o[2]); watch.localToWorld(v3); v3.project(cam);
+   el.style.transform=`translate(${((v3.x+1)/2*w).toFixed(0)}px,${((1-v3.y)/2*hh).toFixed(0)}px) translate(-50%,-130%)`; el.classList.toggle('sel',sel2.includes(k));}
+  ui+=dt; if(ui>.2){ui=0;
+   $('#b-pbar').style.width=(st.power*100)+'%'; $('#b-pwr').textContent=`${Math.round(st.power*42)} מתוך 42 שעות`;
+   $('#b-slip').textContent=full?'הקפיץ מלא: הצימוד המחליק מחליק, ושום דבר לא נשבר.':'';
+   $('#b-st1').innerHTML=st.power>0?'השעון עובד':'<b>השעון נעצר: הזז את היד</b>';
+   $('#b-st2').textContent=drag?'אתה מזיז את היד':ACTS[C2.act][0];
+   $('#b-turns').textContent=`הרוטור הסתובב ${st.turns.toFixed(1)} סיבובים ביחס לשעון · כל שנייה כאן היא בערך חצי שעה`;
+  }
+ }
+ requestAnimationFrame(frame);
+}
+/* ---------- boot ---------- */
+function start(d){
+ try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+ if(d&&d.S)Object.assign(S,d.S);
+ S.l2=Object.assign({rotor:false,day:false,built:false,best:null,quiz:0},S.l2||{}); S.lx=S.lx||{};
+ XL.forEach(buildXL);
+ $('#jump').innerHTML='<option value="">מעבר לשיעור…</option>'+LESSONS.filter(l=>l.open).map(l=>`<option value="lesson-${l.n}">שיעור ${l.n}: ${l.t}</option>`).join('');
+ $('#jump').addEventListener('change',e=>{if(e.target.value)location.hash=e.target.value;});
+ $('#lk').value=S.k; $('#li').value=S.i;
+ lab(); updSpeed(); game1.nw(); quiz1.rd(); setPart('balance',1);
+ game2.nw(); quiz2.rd(); renderWeek();
+ renderProgress(); route();
+}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
