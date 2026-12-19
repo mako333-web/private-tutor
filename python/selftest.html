@@ -301,7 +301,510 @@ const SOLUTIONS = {
         }
       ]
     }
-  ]
+  ],
+  strings: [
+  {
+    "ok": [
+      {
+        "code": "name = \"Maya\"\nage = 12\nprint(f\"{name} is {age} years old\")\nprint(f\"Next year: {age + 1}\")"
+      }
+    ],
+    "bad": [
+      {
+        "code": "name = \"Maya\"\nage = 12\nprint(\"Maya is 12 years old\")\nprint(\"Next year: 13\")"
+      },
+      {
+        "code": "name = \"Maya\"\nage = 12\nprint(\"{name} is {age} years old\")\nprint(\"Next year: {age + 1}\")"
+      },
+      {
+        "code": "name = \"Maya\"\nage = 12\nprint(f\"{name} is {age} years old\")\nprint(f\"Next year: {age}\")"
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "code": "word = input(\"Word? \")\nprint(word.upper() + \"!\")",
+        "answers": [
+          "hello"
+        ]
+      },
+      {
+        "code": "word = input(\"Word? \")\nprint(f\"{word.upper()}!\")",
+        "answers": [
+          "yes"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "code": "word = input(\"Word? \")\nprint(word.upper())",
+        "answers": [
+          "hello"
+        ]
+      },
+      {
+        "code": "word = input(\"Word? \")\nword.upper()\nprint(word + \"!\")",
+        "answers": [
+          "hello"
+        ]
+      },
+      {
+        "code": "word = input(\"Word? \")\nprint(\"HELLO!\")",
+        "answers": [
+          "hello"
+        ]
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "code": "sentence = \"I like to learn python today\"\nwords = sentence.split()\nprint(f\"Words: {len(words)}\")\n\nlongest = \"\"\nfor w in words:\n    if len(w) > len(longest):\n        longest = w\nprint(f\"Longest: {longest}\")"
+      }
+    ],
+    "bad": [
+      {
+        "code": "sentence = \"I like to learn python today\"\nprint(f\"Words: {len(sentence)}\")\nlongest = \"\"\nfor w in sentence.split():\n    if len(w) > len(longest):\n        longest = w\nprint(f\"Longest: {longest}\")"
+      },
+      {
+        "code": "sentence = \"I like to learn python today\"\nwords = sentence.split()\nprint(f\"Words: {len(words)}\")\nfor w in words:\n    longest = w\nprint(f\"Longest: {longest}\")"
+      },
+      {
+        "code": "sentence = \"I like to learn python today\"\nwords = sentence.split()\nprint(f\"Words: {len(words)}\")\nfor w in words:\n    pass\nprint(\"Longest: python\")"
+      }
+    ]
+  }
+],
+  dicts: [
+  {
+    "ok": [
+      {
+        "code": "phones = {\"Dana\": \"050-1111\", \"Avi\": \"052-2222\"}\nprint(phones[\"Avi\"])\nphones[\"Noa\"] = \"054-3333\"\nprint(len(phones))"
+      }
+    ],
+    "bad": [
+      {
+        "code": "phones = {\"Dana\": \"050-1111\", \"Avi\": \"052-2222\", \"Noa\": \"054-3333\"}\nprint(phones[\"Avi\"])\nprint(len(phones))"
+      },
+      {
+        "code": "phones = {\"Dana\": \"050-1111\", \"Avi\": \"052-2222\"}\nprint(phones[\"Avi\"])\nphones[\"Noa\"] = \"054-3333\"\nprint(3)"
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "code": "phones = {\"Dana\": \"050-1111\", \"Avi\": \"052-2222\", \"Noa\": \"054-3333\"}\nname = input(\"Name? \")\nif name in phones:\n    print(phones[name])\nelse:\n    print(\"Not found\")",
+        "answers": [
+          "Dana"
+        ]
+      },
+      {
+        "code": "phones = {\"Dana\": \"050-1111\", \"Avi\": \"052-2222\", \"Noa\": \"054-3333\"}\nname = input(\"Name? \")\nif name in phones:\n    print(phones[name])\nelse:\n    print(\"Not found\")",
+        "answers": [
+          "Moshe"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "code": "phones = {\"Dana\": \"050-1111\", \"Avi\": \"052-2222\", \"Noa\": \"054-3333\"}\nname = input(\"Name? \")\nif name in phones:\n    print(name)\nelse:\n    print(\"Not found\")",
+        "answers": [
+          "Dana"
+        ]
+      },
+      {
+        "code": "phones = {\"Dana\": \"050-1111\", \"Avi\": \"052-2222\", \"Noa\": \"054-3333\"}\nname = input(\"Name? \")\nif name in phones:\n    print(\"Not found\")\nelse:\n    print(phones[name])",
+        "answers": [
+          "Moshe"
+        ]
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "code": "text = \"red blue red green blue red\"\ncounts = {}\nfor w in text.split():\n    if w in counts:\n        counts[w] = counts[w] + 1\n    else:\n        counts[w] = 1\n\nfor w in counts:\n    print(f\"{w}: {counts[w]}\")"
+      }
+    ],
+    "bad": [
+      {
+        "code": "text = \"red blue red green blue red\"\ncounts = {}\nfor w in text.split():\n    counts[w] = 1\n\nfor w in counts:\n    print(f\"{w}: {counts[w]}\")"
+      },
+      {
+        "code": "text = \"red blue red green blue red\"\ncounts = {}\nfor w in text.split():\n    if w in counts:\n        counts[w] = counts[w] + 1\n    else:\n        counts[w] = 1\n    print(f\"{w}: {counts[w]}\")"
+      }
+    ]
+  }
+],
+  write: [
+  {
+    "ok": [
+      {
+        "code": "with open(\"shop.txt\", \"w\") as f:\n    f.write(\"milk\\n\")\n    f.write(\"bread\\n\")\n    f.write(\"eggs\\n\")\n\nprint(open(\"shop.txt\").read())"
+      },
+      {
+        "code": "with open(\"shop.txt\", \"w\") as f:\n    for item in [\"milk\", \"bread\", \"eggs\"]:\n        f.write(item + \"\\n\")\n\nprint(open(\"shop.txt\").read())"
+      }
+    ],
+    "bad": [
+      {
+        "code": "with open(\"shop.txt\", \"w\") as f:\n    f.write(\"milk\")\n    f.write(\"bread\")\n    f.write(\"eggs\")\n\nprint(open(\"shop.txt\").read())"
+      },
+      {
+        "code": "print(\"milk\")\nprint(\"bread\")\nprint(\"eggs\")"
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "code": "with open(\"diary.txt\", \"w\") as f:\n    f.write(\"Day 1: started\\n\")\n\nentry = input(\"Today? \")\nwith open(\"diary.txt\", \"a\") as f:\n    f.write(f\"Day 2: {entry}\\n\")\n\nprint(open(\"diary.txt\").read())",
+        "answers": [
+          "swim"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "code": "with open(\"diary.txt\", \"w\") as f:\n    f.write(\"Day 1: started\\n\")\n\nentry = input(\"Today? \")\nwith open(\"diary.txt\", \"w\") as f:\n    f.write(f\"Day 2: {entry}\\n\")\n\nprint(open(\"diary.txt\").read())",
+        "answers": [
+          "swim"
+        ]
+      },
+      {
+        "code": "with open(\"diary.txt\", \"w\") as f:\n    f.write(\"Day 1: started\\n\")\n\nentry = input(\"Today? \")\nwith open(\"diary.txt\", \"a\") as f:\n    f.write(f\"Day 2: {entry}\")\n    f.write(\"Day 3\")\n\nprint(open(\"diary.txt\").read())",
+        "answers": [
+          "swim"
+        ]
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "code": "scores = {\"Dana\": 90, \"Avi\": 75, \"Noa\": 82}\n\nwith open(\"scores.txt\", \"w\") as f:\n    for name in scores:\n        f.write(f\"{name},{scores[name]}\\n\")\n\nprint(open(\"scores.txt\").read())"
+      },
+      {
+        "code": "scores = {\"Dana\": 90, \"Avi\": 75, \"Noa\": 82}\n\nwith open(\"scores.txt\", \"w\") as f:\n    for name in scores:\n        f.write(name + \",\" + str(scores[name]) + \"\\n\")\n\nprint(open(\"scores.txt\").read())"
+      }
+    ],
+    "bad": [
+      {
+        "code": "scores = {\"Dana\": 90, \"Avi\": 75, \"Noa\": 82}\n\nwith open(\"scores.txt\", \"w\") as f:\n    for name in scores:\n        f.write(f\"{name}{scores[name]}\\n\")\n\nprint(open(\"scores.txt\").read())"
+      },
+      {
+        "code": "scores = {\"Dana\": 90, \"Avi\": 75, \"Noa\": 82}\n\nwith open(\"scores.txt\", \"w\") as f:\n    for name in scores:\n        f.write(f\"{name},{scores[name]}\")\n\nprint(open(\"scores.txt\").read())"
+      }
+    ]
+  }
+],
+  read: [
+  {
+    "ok": [
+      {
+        "code": "with open(\"shop.txt\", \"w\") as f:\n    f.write(\"milk\\nbread\\neggs\\n\")\n\nwith open(\"shop.txt\") as f:\n    for line in f:\n        print(\"- \" + line.strip())"
+      }
+    ],
+    "bad": [
+      {
+        "code": "with open(\"shop.txt\", \"w\") as f:\n    f.write(\"milk\\nbread\\neggs\\n\")\n\nwith open(\"shop.txt\") as f:\n    for line in f:\n        print(\"- \" + line)"
+      },
+      {
+        "code": "with open(\"shop.txt\", \"w\") as f:\n    f.write(\"milk\\nbread\\neggs\\n\")\n\nwith open(\"shop.txt\") as f:\n    for line in f:\n        print(line.strip())"
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "code": "with open(\"nums.txt\", \"w\") as f:\n    f.write(\"12\\n7\\n30\\n1\\n\")\n\ntotal = 0\ncount = 0\nwith open(\"nums.txt\") as f:\n    for line in f:\n        total = total + int(line)\n        count = count + 1\n\nprint(f\"Total: {total}\")\nprint(f\"Average: {total / count}\")"
+      }
+    ],
+    "bad": [
+      {
+        "code": "with open(\"nums.txt\", \"w\") as f:\n    f.write(\"12\\n7\\n30\\n1\\n\")\n\ntotal = 0\ncount = 0\nwith open(\"nums.txt\") as f:\n    for line in f:\n        total = total + int(line)\n        count = count + 1\n\nprint(f\"Total: {total}\")\nprint(f\"Average: {total // count}\")"
+      },
+      {
+        "code": "with open(\"nums.txt\", \"w\") as f:\n    f.write(\"12\\n7\\n30\\n1\\n\")\n\ntotal = \"\"\nwith open(\"nums.txt\") as f:\n    for line in f:\n        total = total + line.strip()\nprint(f\"Total: {total}\")\nprint(f\"Average: {int(total)}\")"
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "code": "with open(\"scores.txt\", \"w\") as f:\n    f.write(\"Dana,90\\nAvi,75\\nNoa,82\\n\")\n\nbest_name = \"\"\nbest_score = 0\nwith open(\"scores.txt\") as f:\n    for line in f:\n        parts = line.strip().split(\",\")\n        name = parts[0]\n        score = int(parts[1])\n        if score >= 80:\n            print(f\"{name}: pass\")\n        else:\n            print(f\"{name}: fail\")\n        if score > best_score:\n            best_score = score\n            best_name = name\n\nprint(f\"Best: {best_name}\")"
+      }
+    ],
+    "bad": [
+      {
+        "code": "with open(\"scores.txt\", \"w\") as f:\n    f.write(\"Dana,90\\nAvi,75\\nNoa,82\\n\")\n\nwith open(\"scores.txt\") as f:\n    for line in f:\n        parts = line.strip().split(\",\")\n        name = parts[0]\n        score = int(parts[1])\n        if score >= 80:\n            print(f\"{name}: pass\")\n        else:\n            print(f\"{name}: fail\")\n        best_name = name\n\nprint(f\"Best: {best_name}\")"
+      },
+      {
+        "code": "with open(\"scores.txt\", \"w\") as f:\n    f.write(\"Dana,90\\nAvi,75\\nNoa,82\\n\")\n\nbest_name = \"\"\nbest_score = 0\nwith open(\"scores.txt\") as f:\n    for line in f:\n        parts = line.strip().split(\",\")\n        name = parts[0]\n        score = int(parts[1])\n        if score >= 70:\n            print(f\"{name}: pass\")\n        else:\n            print(f\"{name}: fail\")\n        if score > best_score:\n            best_score = score\n            best_name = name\n\nprint(f\"Best: {best_name}\")"
+      }
+    ]
+  }
+],
+  modules: [
+  {
+    "ok": [
+      {
+        "code": "import random\n\na = random.randint(1, 6)\nb = random.randint(1, 6)\nprint(f\"Dice: {a} and {b}\")\nprint(f\"Sum: {a + b}\")"
+      }
+    ],
+    "bad": [
+      {
+        "code": "import random\n\na = random.randint(1, 6)\nb = random.randint(1, 6)\nprint(f\"Dice: {a} and {b}\")\nprint(f\"Sum: {a + b + 20}\")"
+      },
+      {
+        "code": "print(\"Dice: 3 and 5\")\nprint(\"Sum: 8\")"
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "code": "from datetime import date\n\ntoday = date(2026, 12, 19)\ntrip = date(2027, 4, 1)\nprint(f\"Days left: {(trip - today).days}\")"
+      }
+    ],
+    "bad": [
+      {
+        "code": "from datetime import date\n\ntoday = date(2026, 12, 19)\ntrip = date(2027, 4, 1)\nprint(f\"Days left: {(today - trip).days}\")"
+      },
+      {
+        "code": "from datetime import date\n\nprint(\"Days left: 103\")"
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "code": "import random\n\nsecret = random.randint(1, 10)\nguess = 0\nwhile guess != secret:\n    guess = int(input(\"Guess? \"))\n    if guess < secret:\n        print(\"Too low\")\n    elif guess > secret:\n        print(\"Too high\")\n    else:\n        print(\"Correct!\")",
+        "answers": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ]
+      },
+      {
+        "code": "import random\n\nsecret = random.randint(1, 10)\nguess = 0\nwhile guess != secret:\n    guess = int(input(\"Guess? \"))\n    if guess < secret:\n        print(\"Too low\")\n    elif guess > secret:\n        print(\"Too high\")\n    else:\n        print(\"Correct!\")",
+        "answers": [
+          "10",
+          "9",
+          "8",
+          "7",
+          "6",
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "code": "import random\n\nsecret = random.randint(1, 10)\nsecret = 5\nguess = 0\nwhile guess != secret:\n    guess = int(input(\"Guess? \"))\n    if guess < secret:\n        print(\"Too high\")\n    elif guess > secret:\n        print(\"Too low\")\n    else:\n        print(\"Correct!\")",
+        "answers": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ]
+      },
+      {
+        "code": "import random\n\nsecret = random.randint(1, 10)\nguess = 0\nwhile guess != secret:\n    guess = int(input(\"Guess? \"))\n    if guess < secret:\n        print(\"Too low\")\n    elif guess > secret:\n        print(\"Too high\")\nprint(\"Correct\")",
+        "answers": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ]
+      }
+    ]
+  }
+],
+  errors: [
+  {
+    "ok": [
+      {
+        "code": "try:\n    n = int(input(\"Number? \"))\n    print(f\"Double: {n * 2}\")\nexcept ValueError:\n    print(\"Not a number\")",
+        "answers": [
+          "7"
+        ]
+      },
+      {
+        "code": "try:\n    n = int(input(\"Number? \"))\n    print(f\"Double: {n * 2}\")\nexcept ValueError:\n    print(\"Not a number\")",
+        "answers": [
+          "abc"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "code": "try:\n    n = int(input(\"Number? \"))\n    print(f\"Double: {n * 2}\")\nexcept ValueError:\n    print(\"Not a number\")\nprint(\"Not a number\")",
+        "answers": [
+          "7"
+        ]
+      },
+      {
+        "code": "try:\n    n = int(input(\"Number? \"))\n    print(f\"Double: {n}\")\nexcept ValueError:\n    print(\"Not a number\")",
+        "answers": [
+          "7"
+        ]
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "code": "try:\n    with open(\"settings.txt\") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print(\"Using defaults\")"
+      }
+    ],
+    "bad": [
+      {
+        "code": "print(\"Using defaults\")"
+      },
+      {
+        "code": "try:\n    with open(\"settings.txt\") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print(\"Defaults\")"
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "code": "data = [\"10\", \"x\", \"20\", \"abc\", \"30\"]\ntotal = 0\ngood = 0\nskipped = 0\nfor s in data:\n    try:\n        total = total + int(s)\n        good = good + 1\n    except ValueError:\n        skipped = skipped + 1\n\nprint(f\"Total: {total}\")\nprint(f\"Skipped: {skipped}\")\nprint(f\"Average: {total / good}\")"
+      }
+    ],
+    "bad": [
+      {
+        "code": "data = [\"10\", \"x\", \"20\", \"abc\", \"30\"]\ntotal = 0\nskipped = 0\nfor s in data:\n    try:\n        total = total + int(s)\n    except ValueError:\n        skipped = skipped + 1\n\nprint(f\"Total: {total}\")\nprint(f\"Skipped: {skipped}\")\nprint(f\"Average: {total / len(data)}\")"
+      },
+      {
+        "code": "data = [\"10\", \"x\", \"20\", \"abc\", \"30\"]\ntotal = 0\ngood = 0\nskipped = 0\nfor s in data:\n    try:\n        total = total + int(s)\n        good = good + 1\n    except ValueError:\n        skipped = 0\n\nprint(f\"Total: {total}\")\nprint(f\"Skipped: {skipped}\")\nprint(f\"Average: {total / good}\")"
+      }
+    ]
+  }
+],
+  project3: [
+  {
+    "ok": [
+      {
+        "code": "with open(\"todo.txt\", \"w\") as f:\n    f.write(\"milk\\ngym\\n\")\n\ndef load_tasks(filename):\n    tasks = []\n    with open(filename) as f:\n        for line in f:\n            tasks.append(line.strip())\n    return tasks\n\ntasks = load_tasks(\"todo.txt\")\nprint(f\"Tasks: {len(tasks)}\")"
+      }
+    ],
+    "bad": [
+      {
+        "code": "with open(\"todo.txt\", \"w\") as f:\n    f.write(\"milk\\ngym\\n\")\n\ndef load_tasks(filename):\n    tasks = []\n    with open(filename) as f:\n        for line in f:\n            tasks.append(line.strip())\n    print(tasks)\n    return tasks\n\ntasks = load_tasks(\"todo.txt\")\nprint(f\"Tasks: {len(tasks)}\")"
+      },
+      {
+        "code": "print(\"Tasks: 2\")"
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "code": "def save_tasks(filename, tasks):\n    with open(filename, \"w\") as f:\n        for t in tasks:\n            f.write(t + \"\\n\")\n\n\nsave_tasks(\"todo.txt\", [\"milk\", \"gym\", \"read\"])\n\nprint(open(\"todo.txt\").read())"
+      }
+    ],
+    "bad": [
+      {
+        "code": "def save_tasks(filename, tasks):\n    with open(filename, \"w\") as f:\n        for t in tasks:\n            f.write(t)\n\n\nsave_tasks(\"todo.txt\", [\"milk\", \"gym\", \"read\"])\n\nprint(open(\"todo.txt\").read())"
+      },
+      {
+        "code": "def save_tasks(filename, tasks):\n    with open(filename, \"w\") as f:\n        f.write(\"milk\\ngym\\n\")\n\n\nsave_tasks(\"todo.txt\", [\"milk\", \"gym\", \"read\"])\n\nprint(open(\"todo.txt\").read())"
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "code": "with open(\"todo.txt\", \"w\") as f:\n    f.write(\"milk\\ngym\\n\")\n\ndef load_tasks(filename):\n    tasks = []\n    try:\n        with open(filename) as f:\n            for line in f:\n                tasks.append(line.strip())\n    except FileNotFoundError:\n        return []\n    return tasks\n\n\nprint(load_tasks(\"todo.txt\"))\nprint(load_tasks(\"nothing.txt\"))"
+      }
+    ],
+    "bad": [
+      {
+        "code": "with open(\"todo.txt\", \"w\") as f:\n    f.write(\"milk\\ngym\\n\")\n\ndef load_tasks(filename):\n    tasks = []\n    try:\n        with open(filename) as f:\n            for line in f:\n                tasks.append(line)\n    except FileNotFoundError:\n        return []\n    return tasks\n\n\nprint(load_tasks(\"todo.txt\"))\nprint(load_tasks(\"nothing.txt\"))"
+      },
+      {
+        "code": "with open(\"todo.txt\", \"w\") as f:\n    f.write(\"milk\\ngym\\n\")\n\ndef load_tasks(filename):\n    tasks = []\n    try:\n        with open(filename) as f:\n            for line in f:\n                tasks.append(line.strip())\n    except FileNotFoundError:\n        print([])\n    return tasks\n\n\nprint(load_tasks(\"todo.txt\"))\nprint(load_tasks(\"nothing.txt\"))"
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "code": "def show(tasks):\n    n = 1\n    for t in tasks:\n        print(f\"{n}. {t}\")\n        n = n + 1\n\n\nshow([\"milk\", \"gym\", \"read\"])"
+      }
+    ],
+    "bad": [
+      {
+        "code": "def show(tasks):\n    n = 0\n    for t in tasks:\n        print(f\"{n}. {t}\")\n        n = n + 1\n\n\nshow([\"milk\", \"gym\", \"read\"])"
+      },
+      {
+        "code": "def show(tasks):\n    for t in tasks:\n        n = 1\n        print(f\"{n}. {t}\")\n        n = n + 1\n\n\nshow([\"milk\", \"gym\", \"read\"])"
+      }
+    ]
+  },
+  {
+    "ok": [
+      {
+        "code": "def load_tasks(filename):\n    tasks = []\n    try:\n        with open(filename) as f:\n            for line in f:\n                tasks.append(line.strip())\n    except FileNotFoundError:\n        return []\n    return tasks\n\ndef save_tasks(filename, tasks):\n    with open(filename, \"w\") as f:\n        for t in tasks:\n            f.write(t + \"\\n\")\n\ndef show(tasks):\n    n = 1\n    for t in tasks:\n        print(f\"{n}. {t}\")\n        n = n + 1\n\ntasks = load_tasks(\"mytodo.txt\")\n\ntask = input(\"Task? \")\nwhile task != \"done\":\n    tasks.append(task)\n    task = input(\"Task? \")\n\nsave_tasks(\"mytodo.txt\", tasks)\nshow(tasks)\nprint(f\"Saved {len(tasks)} tasks\")",
+        "answers": [
+          "milk",
+          "gym",
+          "read",
+          "done"
+        ]
+      },
+      {
+        "code": "def load_tasks(filename):\n    tasks = []\n    try:\n        with open(filename) as f:\n            for line in f:\n                tasks.append(line.strip())\n    except FileNotFoundError:\n        return []\n    return tasks\n\ndef save_tasks(filename, tasks):\n    with open(filename, \"w\") as f:\n        for t in tasks:\n            f.write(t + \"\\n\")\n\ndef show(tasks):\n    n = 1\n    for t in tasks:\n        print(f\"{n}. {t}\")\n        n = n + 1\n\ntasks = load_tasks(\"mytodo.txt\")\n\ntask = input(\"Task? \")\nwhile task != \"done\":\n    tasks.append(task)\n    task = input(\"Task? \")\n\nsave_tasks(\"mytodo.txt\", tasks)\nshow(tasks)\nprint(f\"Saved {len(tasks)} tasks\")",
+        "answers": [
+          "call mom",
+          "done"
+        ]
+      }
+    ],
+    "bad": [
+      {
+        "code": "def load_tasks(filename):\n    tasks = []\n    try:\n        with open(filename) as f:\n            for line in f:\n                tasks.append(line.strip())\n    except FileNotFoundError:\n        return []\n    return tasks\n\ndef save_tasks(filename, tasks):\n    with open(filename, \"w\") as f:\n        for t in tasks:\n            f.write(t + \"\\n\")\n\ndef show(tasks):\n    n = 1\n    for t in tasks:\n        print(f\"{n}. {t}\")\n        n = n + 1\n\ntasks = load_tasks(\"mytodo.txt\")\n\ntask = \"\"\nwhile task != \"done\":\n    task = input(\"Task? \")\n    tasks.append(task)\n\nsave_tasks(\"mytodo.txt\", tasks)\nshow(tasks)\nprint(f\"Saved {len(tasks)} tasks\")",
+        "answers": [
+          "milk",
+          "done"
+        ]
+      },
+      {
+        "code": "def load_tasks(filename):\n    tasks = []\n    try:\n        with open(filename) as f:\n            for line in f:\n                tasks.append(line.strip())\n    except FileNotFoundError:\n        return []\n    return tasks\n\ndef save_tasks(filename, tasks):\n    with open(filename, \"w\") as f:\n        for t in tasks:\n            f.write(t + \"\\n\")\n\ndef show(tasks):\n    n = 1\n    for t in tasks:\n        print(f\"{n}. {t}\")\n        n = n + 1\n\ntasks = []\n\ntask = input(\"Task? \")\nwhile task != \"done\":\n    tasks.append(task)\n    task = input(\"Task? \")\n\nshow(tasks)\nprint(\"Saved 3 tasks\")",
+        "answers": [
+          "milk",
+          "done"
+        ]
+      }
+    ]
+  }
+],
 };
 
 const log = document.getElementById("log");

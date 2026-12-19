@@ -1650,6 +1650,1062 @@ print(paid)</pre>
           return { ok: true, msg: "🏆 התוכנית המלאה עובדת! בפעם הבאה במסעדה, אתם על החשבון." };
         } }
     ]
+  },
+  // ===================== פרק 2: קבצים, ספריות ועוד (נבנה 19.12.2026) =====================
+  {
+    id: "strings",
+    chapter: 2,
+    title: "פרק 2, שיעור 1: עבודה עם טקסט",
+    minutes: 15,
+    explain: [
+      {
+        title: "ברוכים הבאים לפרק 2 🚀",
+        html: `<p>ביסודות למדתם לתת לתוכנית לחשוב: משתנים, תנאים, לולאות ופונקציות. בפרק הזה התוכניות יהיו <b>שימושיות באמת</b>: הן יעבדו עם טקסט, יזכרו דברים בקבצים, וישתמשו בקוד מוכן.</p>
+               <p>מתחילים בטקסט. ב-Python טקסט נקרא <b>מחרוזת</b> (string, בקיצור <code>str</code>): שרשרת של תווים, כלומר אותיות, ספרות, רווחים וסימנים.</p>
+               <p><b>f-string</b> היא הדרך הנוחה לשלב משתנים בתוך טקסט. כותבים <code>f</code> לפני המירכאות, ושמים כל משתנה בתוך סוגריים מסולסלים <code>{ }</code>:</p>
+<pre>name = "Dana"
+age = 30
+print(f"{name} is {age} years old")  <span class="res"># Dana is 30 years old</span>
+print(f"Next year: {age + 1}")       <span class="res"># Next year: 31</span></pre>
+               <p>בתוך הסוגריים אפשר גם לחשב, כמו <code>{age + 1}</code>.</p>
+               <p>⚠️ בלי ה-<code>f</code> בהתחלה, Python מדפיס את הסוגריים כמו שהם: <code>print("Age: {age}")</code> מציג <code>Age: {age}</code>.</p>`
+      },
+      {
+        title: "פעולות של טקסט: הנקודה",
+        html: `<p>לכל מחרוזת יש <b>פעולות</b> (method, פעולה ששייכת לערך מסוים). קוראים להן עם נקודה אחרי הטקסט:</p>
+<pre>word = "Hello"
+print(word.upper())   <span class="res"># HELLO  (הכול באותיות גדולות)</span>
+print(word.lower())   <span class="res"># hello  (הכול באותיות קטנות)</span>
+print("  hi  ".strip())  <span class="res"># hi  (מוריד רווחים מההתחלה ומהסוף)</span></pre>
+               <p><b>חשוב:</b> הפעולות האלה <b>מחזירות טקסט חדש</b> (כמו return!), והן לא משנות את המשתנה עצמו. שיטת ההחלפה עובדת גם כאן:</p>
+<table class="trace">
+  <tr><th>הקוד</th><th>מה קורה</th><th>מה יש ב-word</th></tr>
+  <tr><td><code>word = "hi"</code></td><td>שמים "hi"</td><td>hi</td></tr>
+  <tr><td><code>word.upper()</code></td><td>חוזר "HI", אבל אף אחד לא שומר אותו</td><td>hi</td></tr>
+  <tr><td><code>word = word.upper()</code></td><td>"HI" חוזר ונשמר בחזרה ב-word</td><td>HI</td></tr>
+</table>`
+      },
+      {
+        title: "טקסט הוא קצת כמו רשימה",
+        html: `<p>הרבה דברים שלמדתם על רשימות עובדים גם על טקסט:</p>
+<pre>text = "Python"
+print(len(text))   <span class="res"># 6  (כמה תווים)</span>
+print(text[0])     <span class="res"># P  (התו הראשון)</span>
+print(text[-1])    <span class="res"># n  (התו האחרון)</span></pre>
+               <p>גם רווח הוא תו: <code>len("hi you")</code> הוא 6.</p>
+               <p><b>split</b> מפרקת טקסט לרשימה של מילים. בלי כלום בסוגריים היא חותכת ברווחים, ועם סימן היא חותכת בו:</p>
+<pre>words = "I love pizza".split()
+print(words)        <span class="res"># ['I', 'love', 'pizza']</span>
+print(len(words))   <span class="res"># 3</span>
+
+parts = "milk,bread,eggs".split(",")
+print(parts[1])     <span class="res"># bread</span></pre>
+               <p>ואחרי split אפשר לעבור על המילים עם for, בדיוק כמו בכל רשימה.</p>`
+      }
+    ],
+    quiz: [
+      { q: `חזרה: מה יודפס?<pre>def double(n):\n    return n * 2\n\nx = double(3)\nprint(x + 1)</pre>`, tag: "print מול return",
+        opts: ["7", "6", "None", "4"], a: 0,
+        why: "במקום double(3) בא 6, והוא נשמר ב-x. ואז 6 + 1 = 7.",
+        alts: [
+          { q: `חזרה: מה יודפס (כל השורות)?<pre>def double(n):\n    print(n * 2)\n\nx = double(3)\nprint(x)</pre>`,
+            opts: ["6 None", "6 6", "6", "None"], a: 0,
+            why: "הקריאה מציגה 6. אין return, אז במקום הקריאה בא None, והוא נשמר ב-x." },
+          { q: `חזרה: מה יודפס?<pre>def half(n):\n    return n / 2\n\nprint(half(10) + 1)</pre>`,
+            opts: ["6.0", "6", "5.0", "None"], a: 0,
+            why: "במקום half(10) בא 5.0 (חילוק תמיד נותן נקודה). 5.0 + 1 = 6.0." }
+        ] },
+      { q: `מה יודפס?<pre>age = 30\nprint(f"Age: {age + 1}")</pre>`, tag: "f-string",
+        opts: ["Age: 31", "Age: {age + 1}", "Age: 30 + 1", "Age: 301"], a: 0,
+        why: "בתוך f-string, מה שבסוגריים מחושב: 30 + 1 = 31.",
+        alts: [
+          { q: `מה יודפס?<pre>age = 30\nprint("Age: {age}")</pre>`,
+            opts: ["Age: {age}", "Age: 30", "Age: age", "הודעת שגיאה"], a: 0,
+            why: "אין f לפני המירכאות, אז הסוגריים מודפסים כמו שהם." },
+          { q: `מה יודפס?<pre>item = "pen"\nprice = 4\nprint(f"{item} costs {price * 2}")</pre>`,
+            opts: ["pen costs 8", "pen costs 4", "item costs 8", "pen costs price * 2"], a: 0,
+            why: "item מוחלף ב-pen, ו-price * 2 מחושב ל-8." }
+        ] },
+      { q: `מה יודפס?<pre>name = "dana"\nprint(name.upper())</pre>`, tag: "פעולות של טקסט",
+        opts: ["DANA", "dana", "Dana", "name.upper()"], a: 0,
+        why: "upper מחזירה את הטקסט באותיות גדולות.",
+        alts: [
+          { q: `מה יודפס?<pre>word = "  yes  "\nprint(len(word.strip()))</pre>`,
+            opts: ["3", "7", "5", "2"], a: 0,
+            why: "strip מוריד את הרווחים מהצדדים ומחזיר \"yes\", שיש בו 3 תווים." }
+        ] },
+      { q: `מה יודפס?<pre>name = "dana"\nname.upper()\nprint(name)</pre>`, tag: "הפעולה מחזירה טקסט חדש",
+        opts: ["dana", "DANA", "None", "הודעת שגיאה"], a: 0,
+        why: "upper מחזירה טקסט חדש, אבל אף אחד לא שמר אותו. name נשאר כמו שהיה.",
+        alts: [
+          { q: `מה יודפס?<pre>name = "dana"\nname = name.upper()\nprint(name)</pre>`,
+            opts: ["DANA", "dana", "None", "name"], a: 0,
+            why: "הפעם מה שחזר (\"DANA\") נשמר בחזרה ב-name." },
+          { q: `מה יודפס?<pre>city = "PARIS"\nsmall = city.lower()\nprint(city, small)</pre>`,
+            opts: ["PARIS paris", "paris paris", "PARIS PARIS", "paris PARIS"], a: 0,
+            why: "lower החזירה טקסט חדש שנשמר ב-small. city עצמו לא השתנה." }
+        ] },
+      { q: `מה יודפס?<pre>print(len("hello world"))</pre>`, tag: "len של טקסט",
+        opts: ["11", "10", "2", "5"], a: 0,
+        why: "5 אותיות, רווח אחד, ועוד 5 אותיות: 11. גם רווח הוא תו.",
+        alts: [
+          { q: `מה יודפס?<pre>print(len("Hi!"))</pre>`,
+            opts: ["3", "2", "1", "4"], a: 0,
+            why: "H, i ו-! הם 3 תווים. גם סימן הוא תו." }
+        ] },
+      { q: `מה יודפס?<pre>text = "Python"\nprint(text[0], text[-1])</pre>`, tag: "מקום בטקסט",
+        opts: ["P n", "P o", "y n", "Python Python"], a: 0,
+        why: "[0] הוא התו הראשון, ו-[-1] הוא האחרון. בדיוק כמו ברשימה.",
+        alts: [
+          { q: `מה יודפס?<pre>code = "AB12"\nprint(code[1])</pre>`,
+            opts: ["B", "A", "1", "AB"], a: 0,
+            why: "מתחילים לספור מ-0: A במקום 0, ו-B במקום 1." }
+        ] },
+      { q: `מה יודפס?<pre>words = "red green blue".split()\nprint(len(words))</pre>`, tag: "split",
+        opts: ["3", "14", "1", "2"], a: 0,
+        why: "split חותכת ברווחים ומחזירה רשימה של 3 מילים.",
+        alts: [
+          { q: `מה יודפס?<pre>parts = "a,b,c".split(",")\nprint(parts[1])</pre>`,
+            opts: ["b", "a", ",", "a,b"], a: 0,
+            why: "החיתוך בפסיקים נותן ['a', 'b', 'c'], ובמקום 1 נמצא b." }
+        ] },
+      { q: `טבלת מעקב: מה יודפס?<pre>for w in "I love my cat".split():\n    if len(w) > 2:\n        print(w.toUpperCase())</pre>`, tag: "לולאה על מילים",
+        opts: ["LOVE CAT", "I LOVE MY CAT", "LOVE", "I MY"], a: 0,
+        why: "I (1) ו-my (2) קצרות מדי. love (4) ו-cat (3) ארוכות מ-2, ולכן הן מודפסות באותיות גדולות.",
+        alts: [
+          { q: `טבלת מעקב: מה יודפס?<pre>count = 0\nfor w in "to be or not to be".split():\n    if w == "be":\n        count = count + 1\nprint(count)</pre>`,
+            opts: ["2", "1", "6", "0"], a: 0,
+            why: "יש 6 מילים, ו-be מופיעה בהן פעמיים." }
+        ] }
+    ],
+    exercises: [
+      { title: "כרטיס ביקור עם f-string",
+        task: "המשתנים name ו-age כבר כאן. השתמשו ב-f-string כדי להדפיס שתי שורות:\nMaya is 12 years old\nNext year: 13\nאת 13 חשבו בתוך הסוגריים, ולא כתבו אותו בעצמכם.",
+        starter: 'name = "Maya"\nage = 12\n',
+        nudge: "כותבים f לפני המירכאות, ושמים כל משתנה בתוך { }. בשורה השנייה אפשר לחשב בתוך הסוגריים: { age + 1 }.",
+        hint: 'name = "Maya"\nage = 12\nprint(f"{name} is {age} years old")\nprint(f"Next year: {age + 1}")',
+        check: (lines, code) => {
+          if (!has(code, /\bf["']/)) return { ok: false, msg: 'השתמשו ב-f-string: f לפני המירכאות, למשל f"{name}".' };
+          if (has(code, /\b13\b/)) return { ok: false, msg: "אל תכתבו 13 בעצמכם. חשבו אותו בתוך הסוגריים: {age + 1}." };
+          if (!has(code, /\{\s*name\s*\}/) || !has(code, /\{\s*age\s*\}/)) return { ok: false, msg: "שימו את name ואת age בתוך סוגריים מסולסלים בשורה הראשונה." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.some(s => s.includes("{"))) return { ok: false, msg: "הודפסו סוגריים מסולסלים. אולי שכחתם את ה-f לפני המירכאות?" };
+          const d = diffLines(lines, ["Maya is 12 years old", "Next year: 13"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "יפה! f-string חוסכת הרבה פסיקים ומירכאות. ✨" };
+        } },
+      { title: "לצעוק!",
+        task: 'שאלו את המשתמש: "Word? ". הדפיסו את המילה באותיות גדולות, עם סימן קריאה בסוף.\nלמשל, אם הקלידו hello, יודפס:\nHELLO!',
+        starter: "",
+        nudge: "שמרו את מה ש-input החזיר במשתנה. אחר כך upper מחזירה גרסה גדולה, ואפשר להדביק אליה \"!\" עם + או עם f-string.",
+        hint: 'word = input("Word? ")\nprint(word.upper() + "!")',
+        check: (lines, code, typed) => {
+          if (!has(code, /\binput\s*\(/)) return { ok: false, msg: 'שאלו את המשתמש עם input("Word? ").' };
+          if (!has(code, /\.upper\s*\(\s*\)/)) return { ok: false, msg: "השתמשו בפעולה upper() כדי להפוך לאותיות גדולות." };
+          const w = String(typed[0] || "");
+          if (!/[a-z]/.test(w)) return { ok: false, msg: "כדי לבדוק, הקלידו בתיבה מילה באנגלית עם אותיות קטנות, למשל hello." };
+          const out = lines.map(s => s.trim()).filter(Boolean), last = out[out.length - 1] || "";
+          if (last === w.toUpperCase()) return { ok: false, msg: "כמעט! חסר סימן קריאה בסוף." };
+          if (last === w + "!") return { ok: false, msg: "הסימן במקום, אבל המילה לא באותיות גדולות. אולי upper() לא נשמר?" };
+          return last === w.toUpperCase() + "!" ? { ok: true, msg: `${w.toUpperCase()}! 📣 עבדתם עם הטקסט שהמשתמש הקליד.` }
+            : { ok: false, msg: `ציפיתי שהשורה האחרונה תהיה ${w.toUpperCase()}!, אבל הודפס "${last}"` };
+        } },
+      { title: "אתגר: המילה הכי ארוכה",
+        task: "המשפט כבר כאן. הדפיסו כמה מילים יש בו, ואת המילה הכי ארוכה:\nWords: 6\nLongest: python\nצריך לעבור על המילים בלולאה, ולא לכתוב python בעצמכם.",
+        starter: 'sentence = "I like to learn python today"\n',
+        nudge: "split נותנת רשימת מילים, ו-len שלה הוא מספר המילים. למילה הארוכה: מתחילים עם longest = \"\" ועוברים בלולאה. אם len של המילה גדול מ-len(longest), שומרים אותה.",
+        hint: 'sentence = "I like to learn python today"\nwords = sentence.split()\nprint(f"Words: {len(words)}")\n\nlongest = ""\nfor w in words:\n    if len(w) > len(longest):\n        longest = w\nprint(f"Longest: {longest}")',
+        check: (lines, code) => {
+          if (!has(code, /\.split\s*\(/)) return { ok: false, msg: "פרקו את המשפט למילים עם split()." };
+          if (!has(code, /\bfor\b/)) return { ok: false, msg: "עברו על המילים עם for כדי למצוא את הארוכה." };
+          if (has(code, /\bpython["']/)) return { ok: false, msg: "אל תכתבו python בעצמכם. תנו ללולאה למצוא אותה." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out[0] === "Words: 28") return { ok: false, msg: "28 זה מספר התווים במשפט. צריך את len של רשימת המילים (אחרי split)." };
+          if (out[1] === "Longest: today" || out[1] === "Longest: learn") return { ok: false, msg: `נמצאה ${out[1].split(" ")[1]}, שהיא לא הארוכה ביותר. בדקו שאתם משווים את len של המילה ל-len של longest.` };
+          const d = diffLines(lines, ["Words: 6", "Longest: python"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "🏆 מצוין! split, לולאה והשוואה, והכול על טקסט." };
+        } }
+    ]
+  },
+  {
+    id: "dicts",
+    chapter: 2,
+    title: "פרק 2, שיעור 2: מילונים",
+    minutes: 15,
+    explain: [
+      {
+        title: "מילון: לכל שם יש ערך",
+        html: `<p>ברשימה, מוצאים ערך לפי <b>מקום</b> (0, 1, 2...). אבל לפעמים נוח יותר למצוא לפי <b>שם</b>. בשביל זה יש <b>מילון</b> (dictionary, בקיצור <code>dict</code>).</p>
+               <p>מילון הוא אוסף של זוגות. כל זוג הוא <b>מפתח</b> (key, השם שמחפשים לפיו) ו<b>ערך</b> (value, מה ששמור תחתיו). כמו ספר טלפונים: לכל שם יש מספר.</p>
+<pre>prices = {"apple": 5, "bread": 12}
+print(prices["bread"])   <span class="res"># 12</span></pre>
+               <ul>
+                 <li>מילון נכתב בסוגריים מסולסלים <code>{ }</code>.</li>
+                 <li>בכל זוג: מפתח, נקודתיים <code>:</code>, ערך. בין זוג לזוג יש פסיק.</li>
+                 <li>כדי לקרוא ערך, כותבים את המפתח בסוגריים מרובעים: <code>prices["bread"]</code>.</li>
+               </ul>`
+      },
+      {
+        title: "להוסיף, לשנות ולבדוק",
+        html: `<p>מוסיפים זוג חדש, או משנים ערך קיים, באותה דרך בדיוק:</p>
+<pre>prices = {"apple": 5}
+prices["milk"] = 7     <span class="res"># מפתח חדש: נוסף זוג</span>
+prices["apple"] = 6    <span class="res"># מפתח קיים: הערך מתחלף</span>
+print(prices)          <span class="res"># {'apple': 6, 'milk': 7}</span>
+print(len(prices))     <span class="res"># 2 (כמה זוגות)</span></pre>
+               <p>לכל מפתח יש ערך אחד בלבד. לכן הוספה למפתח קיים מחליפה את הערך הישן.</p>
+               <p><b>in</b> בודק אם יש <b>מפתח</b> כזה (ולא ערך):</p>
+<pre>if "milk" in prices:
+    print("We have milk")</pre>
+               <p>⚠️ אם מבקשים מפתח שלא קיים, למשל <code>prices["cake"]</code>, מתקבלת שגיאה בשם <code>KeyError</code>. לכן כדאי לבדוק עם in קודם.</p>`
+      },
+      {
+        title: "לעבור על מילון בלולאה",
+        html: `<p>for על מילון עובר על <b>המפתחות</b>, לפי הסדר שבו הם נוספו. את הערך מקבלים עם המפתח:</p>
+<pre>stock = {"pens": 3, "cups": 0, "bags": 5}
+for item in stock:
+    print(item, stock[item])</pre>
+<table class="trace">
+  <tr><th>סיבוב</th><th>item</th><th>stock[item]</th><th>מודפס</th></tr>
+  <tr><td>1</td><td>pens</td><td>3</td><td><code>pens 3</code></td></tr>
+  <tr><td>2</td><td>cups</td><td>0</td><td><code>cups 0</code></td></tr>
+  <tr><td>3</td><td>bags</td><td>5</td><td><code>bags 5</code></td></tr>
+</table>
+               <p><b>ספירה עם מילון:</b> רוצים לדעת כמה פעמים הופיעה כל מילה? אם המילה כבר במילון, מוסיפים לה 1. אם לא, מתחילים אותה ב-1:</p>
+<pre>counts = {}
+for w in ["a", "b", "a"]:
+    if w in counts:
+        counts[w] = counts[w] + 1
+    else:
+        counts[w] = 1
+print(counts)   <span class="res"># {'a': 2, 'b': 1}</span></pre>`
+      }
+    ],
+    quiz: [
+      { q: `חזרה: מה יודפס?<pre>name = "avi"\nprint(name.upper(), len(name))</pre>`, tag: "פעולות של טקסט",
+        opts: ["AVI 3", "avi 3", "AVI 4", "AVI AVI"], a: 0,
+        why: "upper מחזירה AVI, ו-len סופר 3 תווים.",
+        alts: [
+          { q: `חזרה: מה יודפס?<pre>word = "hey"\nword.upper()\nprint(word)</pre>`,
+            opts: ["hey", "HEY", "None", "Hey"], a: 0,
+            why: "upper מחזירה טקסט חדש, אבל הוא לא נשמר. word לא השתנה." },
+          { q: `חזרה: מה יודפס?<pre>parts = "10,20,30".split(",")\nprint(len(parts), parts[0])</pre>`,
+            opts: ["3 10", "8 10", "3 1", "1 10,20,30"], a: 0,
+            why: "split בפסיקים נותנת ['10', '20', '30']: שלושה חלקים, והראשון הוא 10." }
+        ] },
+      { q: `מה יודפס?<pre>prices = {"apple": 5, "bread": 12}\nprint(prices["bread"])</pre>`, tag: "לקרוא ממילון",
+        opts: ["12", "bread", "5", "1"], a: 0,
+        why: "מחפשים לפי המפתח bread, והערך שלו הוא 12.",
+        alts: [
+          { q: `מה יודפס?<pre>ages = {"Dana": 30, "Avi": 25}\nprint(ages["Avi"] + 1)</pre>`,
+            opts: ["26", "25", "31", "Avi1"], a: 0,
+            why: "ages[\"Avi\"] הוא 25, ועוד 1 זה 26." }
+        ] },
+      { q: `מה יודפס?<pre>p = {"a": 1}\np["b"] = 2\np["a"] = 10\nprint(p)</pre>`, tag: "להוסיף ולשנות",
+        opts: ["{'a': 10, 'b': 2}", "{'a': 1, 'b': 2}", "{'a': 1, 'b': 2, 'a': 10}", "{'a': 11, 'b': 2}"], a: 0,
+        why: "b הוא מפתח חדש, אז הוא נוסף. a כבר קיים, אז הערך שלו מתחלף ל-10.",
+        alts: [
+          { q: `מה יודפס?<pre>d = {"x": 1, "y": 2}\nd["x"] = 5\nd["z"] = 3\nprint(len(d))</pre>`,
+            opts: ["3", "4", "2", "5"], a: 0,
+            why: "x כבר היה, אז רק הערך שלו השתנה. z חדש. יש 3 מפתחות: x, y, z." }
+        ] },
+      { q: `מה יודפס?<pre>ages = {"Dana": 30}\nprint("Dana" in ages, 30 in ages)</pre>`, tag: "in במילון",
+        opts: ["True False", "True True", "False True", "False False"], a: 0,
+        why: "in בודק מפתחות. Dana הוא מפתח, ו-30 הוא ערך ולא מפתח." },
+      { q: `מה יקרה?<pre>ages = {"Dana": 30}\nprint(ages["Avi"])</pre>`, tag: "מפתח שלא קיים",
+        opts: ["הודעת שגיאה (KeyError)", "None", "0", "Avi"], a: 0,
+        why: "אין מפתח Avi במילון, ולכן Python עוצר עם KeyError. כדאי לבדוק קודם עם in." },
+      { q: `טבלת מעקב: מה יודפס?<pre>stock = {"pens": 3, "cups": 0, "bags": 5}\nfor k in stock:\n    if stock[k] == 0:\n        print(k)</pre>`, tag: "לולאה על מילון",
+        opts: ["cups", "0", "pens cups bags", "cups 0"], a: 0,
+        why: "k עובר על המפתחות. רק אצל cups הערך הוא 0, ומודפס k עצמו, כלומר המפתח.",
+        alts: [
+          { q: `טבלת מעקב: מה יודפס?<pre>stock = {"pens": 3, "cups": 0, "bags": 5}\nfor k in stock:\n    if stock[k] > 2:\n        print(stock[k])</pre>`,
+            opts: ["3 5", "pens bags", "3 0 5", "5"], a: 0,
+            why: "הערכים 3 ו-5 גדולים מ-2, ומודפסים הערכים עצמם." }
+        ] },
+      { q: `טבלת מעקב: מה יודפס?<pre>prices = {"a": 5, "b": 7}\ntotal = 0\nfor k in prices:\n    total = total + prices[k]\nprint(total)</pre>`, tag: "לולאה על מילון",
+        opts: ["12", "ab", "0", "7"], a: 0,
+        why: "סיבוב 1: total = 0 + 5 = 5. סיבוב 2: total = 5 + 7 = 12.",
+        alts: [
+          { q: `מה יודפס?<pre>def price_of(item):\n    prices = {"tea": 8, "cake": 15}\n    return prices[item]\n\nprint(price_of("cake") * 2)</pre>`,
+            opts: ["30", "15", "cakecake", "None"], a: 0,
+            why: "במקום price_of(\"cake\") בא 15, ו-15 * 2 = 30." }
+        ] },
+      { q: `טבלת מעקב: מה יודפס?<pre>counts = {}\nfor w in ["x", "y", "x", "x"]:\n    if w in counts:\n        counts[w] = counts[w] + 1\n    else:\n        counts[w] = 1\nprint(counts["x"])</pre>`, tag: "ספירה עם מילון",
+        opts: ["3", "1", "4", "2"], a: 0,
+        why: "בפעם הראשונה x מתחיל ב-1, ואחר כך עוד שתי פעמים 1: סך הכול 3." }
+    ],
+    exercises: [
+      { title: "ספר טלפונים",
+        task: 'צרו מילון בשם phones עם שני זוגות: "Dana" עם "050-1111", ו-"Avi" עם "052-2222".\nהדפיסו את הטלפון של Avi.\nאחר כך הוסיפו את "Noa" עם "054-3333", והדפיסו כמה זוגות יש במילון. צריך להתקבל:\n052-2222\n3',
+        starter: "",
+        nudge: "מילון נכתב בסוגריים מסולסלים, עם מפתח : ערך. קוראים ערך עם phones[\"Avi\"], ומוסיפים זוג עם phones[\"Noa\"] = ... . מספר הזוגות: len.",
+        hint: 'phones = {"Dana": "050-1111", "Avi": "052-2222"}\nprint(phones["Avi"])\nphones["Noa"] = "054-3333"\nprint(len(phones))',
+        check: (lines, code) => {
+          if (!has(code, /phones\s*=\s*\{/)) return { ok: false, msg: "צרו מילון: phones = { ... } עם סוגריים מסולסלים." };
+          if (!has(code, /phones\s*\[\s*["']Avi["']\s*\]/)) return { ok: false, msg: 'קראו את הטלפון של Avi מהמילון: phones["Avi"].' };
+          if (!has(code, /phones\s*\[\s*["']Noa["']\s*\]\s*=/)) return { ok: false, msg: 'הוסיפו את Noa אחרי יצירת המילון: phones["Noa"] = "054-3333".' };
+          if (!has(code, /\blen\s*\(/)) return { ok: false, msg: "את מספר הזוגות מקבלים עם len(phones)." };
+          const d = diffLines(lines, ["052-2222", "3"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "המילון הראשון שלכם! 📒" };
+        } },
+      { title: "חיפוש בספר הטלפונים",
+        task: 'ספר הטלפונים כבר כאן. שאלו "Name? ".\nאם השם נמצא במילון, הדפיסו את הטלפון שלו. אם לא, הדפיסו:\nNot found\nנסו להריץ פעם עם Dana, ופעם עם שם שלא קיים.',
+        starter: 'phones = {"Dana": "050-1111", "Avi": "052-2222", "Noa": "054-3333"}\n',
+        nudge: "בודקים עם if name in phones. אם כן, מדפיסים את phones[name]. אחרת (else) מדפיסים Not found.",
+        hint: 'phones = {"Dana": "050-1111", "Avi": "052-2222", "Noa": "054-3333"}\nname = input("Name? ")\nif name in phones:\n    print(phones[name])\nelse:\n    print("Not found")',
+        check: (lines, code, typed) => {
+          if (!has(code, /\binput\s*\(/)) return { ok: false, msg: 'שאלו את השם עם input("Name? ").' };
+          if (!has(code, /\bin\s+phones\b/)) return { ok: false, msg: "בדקו קודם אם השם קיים: if name in phones:" };
+          if (!has(code, /\belse\b/)) return { ok: false, msg: "חסר else בשביל שם שלא נמצא." };
+          const phones = { Dana: "050-1111", Avi: "052-2222", Noa: "054-3333" };
+          const n = String(typed[0] || "").trim(), want = phones[n] || "Not found";
+          const out = lines.map(s => s.trim()).filter(Boolean), last = out[out.length - 1] || "";
+          if (last !== want) return { ok: false, msg: `הקלדתם ${n}, אז ציפיתי ל-${want}. הודפס: "${last}"` };
+          return { ok: true, msg: phones[n] ? "נמצא! ✔ נסו עכשיו גם שם שלא קיים, כדי לראות את Not found." : "Not found, ובלי KeyError. 👏 נסו גם שם שקיים." };
+        } },
+      { title: "אתגר: סופרים מילים",
+        task: 'המשפט כבר כאן. ספרו כמה פעמים מופיעה כל מילה, בעזרת מילון, והדפיסו את התוצאות לפי סדר ההופעה:\nred: 3\nblue: 2\ngreen: 1',
+        starter: 'text = "red blue red green blue red"\n',
+        nudge: "מתחילים במילון ריק: counts = {}. עוברים על text.split(): אם המילה כבר ב-counts מוסיפים לה 1, אחרת שמים בה 1. בסוף לולאה נוספת על counts, ומדפיסים עם f-string.",
+        hint: 'text = "red blue red green blue red"\ncounts = {}\nfor w in text.split():\n    if w in counts:\n        counts[w] = counts[w] + 1\n    else:\n        counts[w] = 1\n\nfor w in counts:\n    print(f"{w}: {counts[w]}")',
+        check: (lines, code) => {
+          if (!has(code, /\{\s*\}/)) return { ok: false, msg: "התחילו מילון ריק: counts = {}" };
+          if (!has(code, /\.split\s*\(/)) return { ok: false, msg: "פרקו את המשפט למילים עם split()." };
+          if (!has(code, /\bfor\b/)) return { ok: false, msg: "עברו על המילים עם for." };
+          if (has(code, /:\s*3\b/) && !has(code, /\+\s*1/)) return { ok: false, msg: "אל תכתבו את המספרים בעצמכם. תנו ללולאה לספור." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.some(s => /: 1$/.test(s)) && out.length === 6) return { ok: false, msg: "כל מילה הודפסה כמה פעמים. את ההדפסה עושים בלולאה נפרדת, אחרי שסיימתם לספור." };
+          const d = diffLines(lines, ["red: 3", "blue: 2", "green: 1"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "🏆 ספירה עם מילון! זה בדיוק מה שתוכנות אמיתיות עושות כדי לנתח טקסט." };
+        } }
+    ]
+  },
+  {
+    id: "write",
+    chapter: 2,
+    title: "פרק 2, שיעור 3: לכתוב לקובץ",
+    minutes: 15,
+    explain: [
+      {
+        title: "למה צריך קבצים?",
+        html: `<p>עד עכשיו, כל מה שהתוכנית ידעה נעלם כשהיא הסתיימה. משתנים חיים רק בזמן שהתוכנית רצה.</p>
+               <p><b>קובץ</b> (file) הוא מקום ששומר מידע גם אחרי שהתוכנית נגמרת. ככה רשימת קניות, ציונים או יומן יכולים לחכות לפעם הבאה.</p>
+               <p>בשיעור הזה כותבים לקובץ, ובשיעור הבא קוראים ממנו.</p>
+               <p>📱 <b>באפליקציה:</b> Python רץ כאן בתוך הדפדפן, על "מחשב קטן" משלו. קובץ שתיצרו נשאר כל עוד הדף פתוח, גם בין הרצות ובין תרגילים. במחשב אמיתי, הקובץ נשאר בדיסק לתמיד.</p>`
+      },
+      {
+        title: "פותחים, כותבים, סוגרים",
+        html: `<p>הדרך המומלצת לכתוב לקובץ:</p>
+<pre>with open("notes.txt", "w") as f:
+    f.write("Hello\\n")
+    f.write("Second line\\n")</pre>
+               <ul>
+                 <li><code>open("notes.txt", "w")</code> פותח קובץ בשם notes.txt לכתיבה. <code>"w"</code> הוא קיצור של write.</li>
+                 <li><code>with ... as f:</code> נותן לקובץ הפתוח את השם <code>f</code>, וסוגר אותו לבד כשהשורות המוזחות נגמרות.</li>
+                 <li><code>f.write(...)</code> כותב טקסט לקובץ.</li>
+                 <li><code>\\n</code> הוא סימן ל<b>שורה חדשה</b>. בניגוד ל-print, write לא יורד שורה לבד.</li>
+               </ul>
+               <p>⚠️ write מקבל רק טקסט. מספר הופכים לטקסט עם <code>str(5)</code>, או עם f-string: <code>f.write(f"{score}\\n")</code>.</p>`
+      },
+      {
+        title: "\"w\" מוחק, \"a\" מוסיף",
+        html: `<table class="trace">
+  <tr><th>מצב</th><th>אם הקובץ לא קיים</th><th>אם הקובץ כבר קיים</th></tr>
+  <tr><td><code>"w"</code> (write)</td><td>יוצר אותו</td><td><b>מוחק</b> את כל מה שהיה, ומתחיל מחדש</td></tr>
+  <tr><td><code>"a"</code> (append, להוסיף)</td><td>יוצר אותו</td><td>ממשיך לכתוב <b>בסוף</b>, ושומר את מה שהיה</td></tr>
+</table>
+               <p>לכן מריצים תוכנית עם <code>"w"</code> פעמיים, ובקובץ יש תוכן של הרצה אחת. עם <code>"a"</code>, התוכן מצטבר בכל הרצה.</p>
+               <p>🔍 <b>הצצה לקובץ:</b> בתרגילים תמצאו בסוף את השורה הזו, שמדפיסה את כל מה שיש בקובץ. בשיעור הבא נבין איך היא עובדת:</p>
+<pre>print(open("notes.txt").read())</pre>`
+      }
+    ],
+    quiz: [
+      { q: `חזרה: מה יודפס?<pre>d = {"a": 2, "b": 3}\nd["a"] = d["a"] + d["b"]\nprint(d["a"])</pre>`, tag: "מילונים",
+        opts: ["5", "2", "3", "23"], a: 0,
+        why: "d[\"a\"] + d[\"b\"] הוא 2 + 3 = 5, והוא נשמר בחזרה תחת a.",
+        alts: [
+          { q: `חזרה: מה יודפס?<pre>ages = {"Dana": 30}\nprint("Avi" in ages)</pre>`,
+            opts: ["False", "True", "הודעת שגיאה", "None"], a: 0,
+            why: "in בודק אם יש מפתח כזה. אין Avi, ולכן False, בלי שגיאה." },
+          { q: `חזרה: מה יודפס?<pre>p = {"x": 1}\np["x"] = 7\nprint(len(p), p["x"])</pre>`,
+            opts: ["1 7", "2 7", "1 1", "2 1"], a: 0,
+            why: "x כבר קיים, אז הערך שלו מתחלף ל-7, ולא נוסף זוג חדש." }
+        ] },
+      { q: `מה קורה כשפותחים עם "w" קובץ שכבר יש בו תוכן?`, tag: "w מול a",
+        opts: ["התוכן הישן נמחק, וכותבים מההתחלה", "ממשיכים לכתוב בסוף", "מתקבלת שגיאה", "הקובץ נפתח רק לקריאה"], a: 0,
+        why: "\"w\" מתחיל תמיד מקובץ ריק. כדי להוסיף בסוף משתמשים ב-\"a\"." },
+      { q: `תוכנית אחת רצה <b>פעמיים</b>. מה יש בקובץ בסוף?<pre>with open("log.txt", "a") as f:\n    f.write("Hi\\n")</pre>`, tag: "w מול a",
+        opts: ["Hi פעמיים, בשתי שורות", "Hi פעם אחת", "הקובץ ריק", "HiHi באותה שורה"], a: 0,
+        why: "\"a\" מוסיף בסוף. כל הרצה כותבת Hi ועוד ירידת שורה, אז יש שתי שורות.",
+        alts: [
+          { q: `תוכנית אחת רצה <b>פעמיים</b>. מה יש בקובץ בסוף?<pre>with open("log.txt", "w") as f:\n    f.write("Hi\\n")</pre>`,
+            opts: ["Hi פעם אחת", "Hi פעמיים, בשתי שורות", "הקובץ ריק", "HiHi באותה שורה"], a: 0,
+            why: "\"w\" מוחק את מה שהיה בכל הרצה, אז נשאר רק Hi אחד." }
+        ] },
+      { q: `מה יודפס?<pre>with open("t.txt", "w") as f:\n    f.write("A")\n    f.write("B")\n\nprint(open("t.txt").read())</pre>`, tag: "שורה חדשה",
+        opts: ["AB", "A ואז B בשורה נפרדת", "B", "A"], a: 0,
+        why: "write לא יורד שורה לבד. בלי \\n, האותיות נכתבות צמודות.",
+        alts: [
+          { q: `מה יודפס?<pre>with open("t.txt", "w") as f:\n    f.write("A\\n")\n    f.write("B\\n")\n\nprint(open("t.txt").read())</pre>`,
+            opts: ["A ואז B בשורה נפרדת", "AB", "A\\nB\\n", "B"], a: 0,
+            why: "\\n הוא ירידת שורה, ולכן כל אות נמצאת בשורה משלה." }
+        ] },
+      { q: `מה יקרה?<pre>with open("t.txt", "w") as f:\n    f.write(5)</pre>`, tag: "write מקבל טקסט",
+        opts: ["הודעת שגיאה (TypeError)", "בקובץ ייכתב 5", "בקובץ ייכתב 5 ושורה חדשה", "הקובץ יימחק"], a: 0,
+        why: "write מקבל רק טקסט. צריך לכתוב f.write(str(5)), או להשתמש ב-f-string.",
+        alts: [
+          { q: `מה ייכתב בקובץ?<pre>score = 90\nwith open("t.txt", "w") as f:\n    f.write(f"Score: {score}")</pre>`,
+            opts: ["Score: 90", "Score: {score}", "הודעת שגיאה", "90"], a: 0,
+            why: "f-string הופכת את score לטקסט בתוך המחרוזת, ולכן אין שגיאה." }
+        ] },
+      { q: `טבלת מעקב: מה יודפס?<pre>with open("n.txt", "w") as f:\n    for i in range(3):\n        f.write(str(i) + "\\n")\n\nprint(open("n.txt").read())</pre>`, tag: "לכתוב בלולאה",
+        opts: ["0 1 2, כל מספר בשורה", "1 2 3, כל מספר בשורה", "012", "2"], a: 0,
+        why: "range(3) נותן 0, 1, 2. כל סיבוב כותב מספר ואחריו ירידת שורה.",
+        alts: [
+          { q: `מה יודפס?<pre>with open("n.txt", "w") as f:\n    for w in ["hi", "yo"]:\n        f.write(w.upper())\n\nprint(open("n.txt").read())</pre>`,
+            opts: ["HIYO", "HI ואז YO בשורה נפרדת", "hiyo", "YO"], a: 0,
+            why: "כל מילה נכתבת באותיות גדולות, אבל בלי \\n, ולכן הן צמודות." }
+        ] },
+      { q: `מה עושה <code>with</code> בשורה <code>with open("a.txt", "w") as f:</code>?`, tag: "with",
+        opts: ["נותן לקובץ את השם f, וסוגר אותו לבד בסוף", "מוחק את הקובץ בסוף", "מדפיס את הקובץ", "בודק אם הקובץ קיים"], a: 0,
+        why: "with פותח את הקובץ, נותן לו את השם f, וסוגר אותו כשהשורות המוזחות נגמרות." }
+    ],
+    exercises: [
+      { title: "רשימת קניות בקובץ",
+        task: "כתבו לקובץ shop.txt שלוש שורות: milk, bread, eggs (כל מילה בשורה משלה).\nהשתמשו ב-with open ובמצב \"w\".\nהשורה האחרונה, שכבר כתובה, מציצה לקובץ. צריך להתקבל:\nmilk\nbread\neggs",
+        starter: '# write the file here\n\n\n# peek at the file\nprint(open("shop.txt").read())\n',
+        nudge: "פותחים עם with open(\"shop.txt\", \"w\") as f: ובשורות המוזחות כותבים f.write לכל מילה. אל תשכחו \\n בסוף כל מילה.",
+        hint: 'with open("shop.txt", "w") as f:\n    f.write("milk\\n")\n    f.write("bread\\n")\n    f.write("eggs\\n")\n\n# peek at the file\nprint(open("shop.txt").read())',
+        check: (lines, code) => {
+          if (!has(code, /open\s*\(\s*["']shop\.txt["']\s*,\s*["']w["']\s*\)/)) return { ok: false, msg: 'פתחו את הקובץ לכתיבה: open("shop.txt", "w")' };
+          if (!has(code, /\.write\s*\(/)) return { ok: false, msg: "כתבו לקובץ עם f.write(...)." };
+          if (has(code, /print\s*\(\s*["'](milk|bread|eggs)/)) return { ok: false, msg: "את המילים כותבים לקובץ עם write, ולא מדפיסים עם print." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.length === 1 && /milk.*bread/.test(out[0])) return { ok: false, msg: "כל המילים יצאו באותה שורה. הוסיפו \\n בסוף כל מילה." };
+          const d = diffLines(lines, ["milk", "bread", "eggs"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "הקובץ הראשון שלכם! 📄 המילים שמורות בו, ולא רק על המסך." };
+        } },
+      { title: "יומן שמתארך",
+        task: 'החלק הראשון כבר יוצר יומן עם שורה אחת. הוסיפו לו שורה, בלי למחוק את הראשונה:\nשאלו "Today? ", וכתבו לסוף הקובץ שורה בצורה:\nDay 2: <מה שהוקלד>\nלמשל, אם הקלידו swim, ההצצה תראה:\nDay 1: started\nDay 2: swim',
+        starter: 'with open("diary.txt", "w") as f:\n    f.write("Day 1: started\\n")\n\n# add a line here\n\n\n# peek at the file\nprint(open("diary.txt").read())\n',
+        nudge: "פותחים את הקובץ שוב, הפעם במצב \"a\", כדי להוסיף בסוף. את השורה בונים עם f-string, ומסיימים ב-\\n.",
+        hint: 'with open("diary.txt", "w") as f:\n    f.write("Day 1: started\\n")\n\nentry = input("Today? ")\nwith open("diary.txt", "a") as f:\n    f.write(f"Day 2: {entry}\\n")\n\n# peek at the file\nprint(open("diary.txt").read())',
+        check: (lines, code, typed) => {
+          if (!has(code, /\binput\s*\(/)) return { ok: false, msg: 'שאלו עם input("Today? ").' };
+          if (!has(code, /open\s*\(\s*["']diary\.txt["']\s*,\s*["']a["']\s*\)/)) return { ok: false, msg: 'כדי להוסיף בלי למחוק, פתחו את הקובץ במצב "a": open("diary.txt", "a")' };
+          const e = String(typed[0] || "").trim();
+          const out = lines.map(s => s.trim()).filter(Boolean).filter(s => !s.startsWith("Today?"));
+          if (out.length === 1 && out[0].startsWith("Day 2")) return { ok: false, msg: "השורה הראשונה נמחקה. אולי פתחתם את הקובץ השני עם \"w\" במקום \"a\"?" };
+          const d = diffLines(out, ["Day 1: started", `Day 2: ${e}`]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "היומן גדל, ושום דבר לא נמחק. 📔 ככה עובד \"a\"." };
+        } },
+      { title: "אתגר: לשמור ציונים",
+        task: "המילון scores כבר כאן. כתבו כל זוג לקובץ scores.txt בשורה משלו, עם פסיק בין השם לציון:\nDana,90\nAvi,75\nNoa,82\nהשתמשו בלולאה על המילון, ולא כתבו את השמות בעצמכם.",
+        starter: 'scores = {"Dana": 90, "Avi": 75, "Noa": 82}\n\n# write the file here\n\n\n# peek at the file\nprint(open("scores.txt").read())\n',
+        nudge: "פותחים את הקובץ עם \"w\". בתוך ה-with, עוברים בלולאה על scores. בכל סיבוב כותבים f-string עם השם, פסיק, הציון (scores[name]) ו-\\n.",
+        hint: 'scores = {"Dana": 90, "Avi": 75, "Noa": 82}\n\nwith open("scores.txt", "w") as f:\n    for name in scores:\n        f.write(f"{name},{scores[name]}\\n")\n\n# peek at the file\nprint(open("scores.txt").read())',
+        check: (lines, code) => {
+          if (!has(code, /open\s*\(\s*["']scores\.txt["']\s*,\s*["']w["']\s*\)/)) return { ok: false, msg: 'פתחו את הקובץ לכתיבה: open("scores.txt", "w")' };
+          if (!has(code, /\bfor\b/)) return { ok: false, msg: "עברו על המילון עם for." };
+          if (has(code, /write\s*\(\s*f?["'](Dana|Avi|Noa)/)) return { ok: false, msg: "אל תכתבו את השמות בעצמכם. קחו אותם מהלולאה." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.length === 1 && out[0].includes("Avi")) return { ok: false, msg: "הכול יצא באותה שורה. הוסיפו \\n בסוף כל שורה." };
+          if (out[0] === "Dana90" || out[0] === "Dana 90") return { ok: false, msg: "חסר פסיק בין השם לציון: Dana,90" };
+          const d = diffLines(lines, ["Dana,90", "Avi,75", "Noa,82"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "🏆 שמרתם מילון שלם בקובץ. בשיעור הבא נטען אותו בחזרה." };
+        } }
+    ]
+  },
+  {
+    id: "read",
+    chapter: 2,
+    title: "פרק 2, שיעור 4: לקרוא מקובץ",
+    minutes: 15,
+    explain: [
+      {
+        title: "לקרוא את כל הקובץ",
+        html: `<p>כדי לקרוא, פותחים את הקובץ בלי <code>"w"</code> (ברירת המחדל היא קריאה), ומשתמשים ב-<code>read()</code>, שמחזירה את כל הטקסט:</p>
+<pre>with open("notes.txt") as f:
+    text = f.read()
+print(text)</pre>
+               <p>זו בדיוק שורת ההצצה מהשיעור הקודם: <code>open("notes.txt").read()</code> פותחת וקוראת בבת אחת.</p>
+               <p>⚠️ אם הקובץ לא קיים, מתקבלת שגיאה בשם <code>FileNotFoundError</code>. נלמד לטפל בזה בשיעור 6.</p>`
+      },
+      {
+        title: "לקרוא שורה אחרי שורה",
+        html: `<p>for על קובץ פתוח עובר על <b>השורות</b> שלו, אחת בכל סיבוב:</p>
+<pre>with open("shop.txt") as f:
+    for line in f:
+        print("-", line.strip())</pre>
+               <p>כל שורה מגיעה <b>עם</b> ה-<code>\\n</code> שבסופה. בלי strip, print מוסיף ירידת שורה משלו, ומקבלים שורות ריקות באמצע:</p>
+<table class="trace">
+  <tr><th>סיבוב</th><th>line</th><th>line.strip()</th></tr>
+  <tr><td>1</td><td><code>"milk\\n"</code> (5 תווים)</td><td><code>"milk"</code> (4 תווים)</td></tr>
+  <tr><td>2</td><td><code>"bread\\n"</code></td><td><code>"bread"</code></td></tr>
+</table>
+               <p>לכן כמעט תמיד כותבים <code>line.strip()</code>.</p>`
+      },
+      {
+        title: "מטקסט בחזרה לנתונים",
+        html: `<p>בקובץ הכול טקסט. גם 90 נקרא כ-<code>"90"</code>. כדי לחשב, הופכים אותו למספר עם <code>int()</code>, כמו עם input:</p>
+<pre>line = "Dana,90\\n"
+parts = line.strip().split(",")   <span class="res"># ['Dana', '90']</span>
+name = parts[0]                    <span class="res"># 'Dana'</span>
+score = int(parts[1])              <span class="res"># 90 (מספר)</span>
+print(score + 5)                   <span class="res"># 95</span></pre>
+               <p>ככה, עם strip, split ו-int, טוענים חזרה את מה ששמרתם. זה כל הסוד של תוכנות ש"זוכרות": <b>כותבים לקובץ בסוף, וקוראים ממנו בהתחלה.</b></p>`
+      }
+    ],
+    quiz: [
+      { q: `חזרה: מה יודפס?<pre>with open("a.txt", "w") as f:\n    f.write("1\\n")\nwith open("a.txt", "a") as f:\n    f.write("2\\n")\n\nprint(open("a.txt").read())</pre>`, tag: "w מול a",
+        opts: ["1 ואז 2 בשורה נפרדת", "2", "1", "12"], a: 0,
+        why: "\"w\" כותב 1, ואז \"a\" מוסיף את 2 בסוף, בשורה חדשה.",
+        alts: [
+          { q: `חזרה: מה יודפס?<pre>with open("a.txt", "w") as f:\n    f.write("1\\n")\nwith open("a.txt", "w") as f:\n    f.write("2\\n")\n\nprint(open("a.txt").read())</pre>`,
+            opts: ["2", "1 ואז 2 בשורה נפרדת", "1", "12"], a: 0,
+            why: "ה-\"w\" השני מחק את 1, ונשאר רק 2." }
+        ] },
+      { q: `בקובץ c.txt יש 3 שורות: A, B, C. מה יודפס?<pre>count = 0\nwith open("c.txt") as f:\n    for line in f:\n        count = count + 1\nprint(count)</pre>`, tag: "לולאה על קובץ",
+        opts: ["3", "6", "1", "0"], a: 0,
+        why: "for על קובץ עובר על השורות. יש 3 שורות, אז 3 סיבובים." },
+      { q: `מה יודפס?<pre>line = "Hi\\n"\nprint(len(line), len(line.strip()))</pre>`, tag: "strip",
+        opts: ["3 2", "2 2", "3 3", "4 2"], a: 0,
+        why: "\\n הוא תו אחד, אז ב-line יש 3 תווים. strip מוריד אותו, ונשארים 2." },
+      { q: `מה יודפס?<pre>parts = "Avi,75".split(",")\nprint(int(parts[1]) + 5)</pre>`, tag: "split ו-int",
+        opts: ["80", "755", "Avi80", "הודעת שגיאה"], a: 0,
+        why: "parts[1] הוא \"75\". int הופך אותו למספר 75, ועוד 5 זה 80.",
+        alts: [
+          { q: `מה יודפס?<pre>parts = "Avi,75".split(",")\nprint(parts[1] + "5")</pre>`,
+            opts: ["755", "80", "75 5", "הודעת שגיאה"], a: 0,
+            why: "בלי int, \"75\" הוא טקסט, ו-+ בין טקסטים מדביק אותם: 755." },
+          { q: `מה יקרה?<pre>parts = "Avi,75".split(",")\nprint(parts[1] + 5)</pre>`,
+            opts: ["הודעת שגיאה (TypeError)", "80", "755", "Avi80"], a: 0,
+            why: "אי אפשר לחבר טקסט (\"75\") ומספר (5). צריך int(parts[1])." }
+        ] },
+      { q: `מה יקרה אם אין קובץ בשם nope.txt?<pre>with open("nope.txt") as f:\n    print(f.read())</pre>`, tag: "קובץ שלא קיים",
+        opts: ["הודעת שגיאה (FileNotFoundError)", "יודפס טקסט ריק", "ייווצר קובץ חדש", "None"], a: 0,
+        why: "קריאה מקובץ שלא קיים היא שגיאה. רק \"w\" ו-\"a\" יוצרים קובץ חדש." },
+      { q: `בקובץ nums.txt יש 3 שורות: 5, 10, 20. מה יודפס?<pre>total = 0\nwith open("nums.txt") as f:\n    for line in f:\n        total = total + int(line)\nprint(total)</pre>`, tag: "לחשב מקובץ",
+        opts: ["35", "51020", "3", "הודעת שגיאה"], a: 0,
+        why: "int הופך כל שורה למספר (הוא מתעלם מה-\\n בסוף). 5 + 10 + 20 = 35.",
+        alts: [
+          { q: `בקובץ nums.txt יש 3 שורות: 5, 10, 20. מה יודפס?<pre>count = 0\nwith open("nums.txt") as f:\n    for line in f:\n        if int(line) > 8:\n            count = count + 1\nprint(count)</pre>`,
+            opts: ["2", "3", "1", "30"], a: 0,
+            why: "רק 10 ו-20 גדולים מ-8, אז count מגיע ל-2." }
+        ] },
+      { q: `בקובץ s.txt יש 2 שורות: Dana,90 ו-Avi,75. מה יודפס?<pre>with open("s.txt") as f:\n    for line in f:\n        name = line.strip().split(",")[0]\n        print(name)</pre>`, tag: "split ו-int",
+        opts: ["Dana Avi", "90 75", "Dana,90 Avi,75", "Dana"], a: 0,
+        why: "כל שורה נחתכת בפסיק, ו-[0] הוא החלק הראשון: השם." },
+      { q: `טבלת מעקב: בקובץ s.txt יש 2 שורות: Dana,90 ו-Avi,75. מה יודפס?<pre>scores = {}\nwith open("s.txt") as f:\n    for line in f:\n        parts = line.strip().split(",")\n        scores[parts[0]] = int(parts[1])\nprint(scores["Avi"] - scores["Dana"])</pre>`, tag: "לטעון למילון",
+        opts: ["-15", "15", "Avi75", "הודעת שגיאה"], a: 0,
+        why: "המילון נבנה: {'Dana': 90, 'Avi': 75}. ו-75 - 90 = -15." }
+    ],
+    exercises: [
+      { title: "לקרוא את רשימת הקניות",
+        task: "החלק הראשון כותב את הקובץ shop.txt. קראו אותו שורה אחרי שורה, והדפיסו כל פריט עם \"- \" לפניו:\n- milk\n- bread\n- eggs\nבלי שורות ריקות באמצע.",
+        starter: 'with open("shop.txt", "w") as f:\n    f.write("milk\\nbread\\neggs\\n")\n\n# read the file here\n',
+        nudge: "with open(\"shop.txt\") as f: ובתוכו for line in f:. כל line מגיע עם \\n בסוף, אז מדפיסים את line.strip().",
+        hint: 'with open("shop.txt", "w") as f:\n    f.write("milk\\nbread\\neggs\\n")\n\nwith open("shop.txt") as f:\n    for line in f:\n        print("- " + line.strip())',
+        check: (lines, code) => {
+          if ((code.match(/\bopen\s*\(/g) || []).length < 2) return { ok: false, msg: 'פתחו את הקובץ לקריאה: with open("shop.txt") as f:' };
+          if (!has(code, /\bfor\b/)) return { ok: false, msg: "עברו על השורות עם for line in f:" };
+          if (has(code, /print\s*\(\s*["']-\s*(milk|bread|eggs)/)) return { ok: false, msg: "אל תכתבו את המילים בעצמכם. קראו אותן מהקובץ." };
+          if (lines.some(s => s.trim() === "") || lines.some(s => /\n\s*$/.test(s))) return { ok: false, msg: "יש שורות ריקות באמצע. זה ה-\\n שבסוף כל שורה: השתמשו ב-line.strip()." };
+          const d = diffLines(lines, ["- milk", "- bread", "- eggs"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "קראתם קובץ! 📖 ועם strip, בלי שורות ריקות." };
+        } },
+      { title: "חשבון מקובץ",
+        task: "החלק הראשון כותב קובץ עם מספרים, אחד בכל שורה. קראו אותו, והדפיסו את הסכום ואת הממוצע:\nTotal: 50\nAverage: 12.5",
+        starter: 'with open("nums.txt", "w") as f:\n    f.write("12\\n7\\n30\\n1\\n")\n\n# read and calculate here\n',
+        nudge: "צריך שני מונים: total (סכום) ו-count (כמה מספרים). בכל שורה: total = total + int(line), ו-count גדל ב-1. בסוף, הממוצע הוא total / count.",
+        hint: 'with open("nums.txt", "w") as f:\n    f.write("12\\n7\\n30\\n1\\n")\n\ntotal = 0\ncount = 0\nwith open("nums.txt") as f:\n    for line in f:\n        total = total + int(line)\n        count = count + 1\n\nprint(f"Total: {total}")\nprint(f"Average: {total / count}")',
+        check: (lines, code) => {
+          if ((code.match(/\bopen\s*\(/g) || []).length < 2) return { ok: false, msg: 'פתחו את הקובץ לקריאה: with open("nums.txt") as f:' };
+          if (!has(code, /\bint\s*\(/)) return { ok: false, msg: "השורות בקובץ הן טקסט. הפכו כל אחת למספר עם int()." };
+          if (has(code, /\b50\b|12\.5/)) return { ok: false, msg: "אל תכתבו את התוצאה בעצמכם. חשבו אותה מהקובץ." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out[0] === "Total: 127301") return { ok: false, msg: "המספרים הודבקו כטקסט. הפכו כל שורה למספר עם int() לפני החיבור." };
+          if (out[1] === "Average: 12") return { ok: false, msg: "הממוצע עוגל. חלקו עם / (חילוק רגיל)." };
+          const d = diffLines(lines, ["Total: 50", "Average: 12.5"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "מצוין! 🧮 נתונים מקובץ, int, ממוצע עם חילוק. הכול ביחד." };
+        } },
+      { title: "אתגר: לטעון את הציונים",
+        task: "החלק הראשון כותב את scores.txt (כמו שכתבתם בשיעור הקודם). קראו אותו, והדפיסו לכל אחד pass אם הציון 80 ומעלה, או fail אם פחות. בסוף הדפיסו מי קיבל הכי הרבה:\nDana: pass\nAvi: fail\nNoa: pass\nBest: Dana",
+        starter: 'with open("scores.txt", "w") as f:\n    f.write("Dana,90\\nAvi,75\\nNoa,82\\n")\n\n# read the file here\n',
+        nudge: "בכל שורה: strip, split(\",\"), השם הוא parts[0] והציון הוא int(parts[1]). בשביל Best, שמרו best_name ו-best_score, והחליפו אותם כשמוצאים ציון גבוה יותר (כמו המילה הארוכה בשיעור 1).",
+        hint: 'with open("scores.txt", "w") as f:\n    f.write("Dana,90\\nAvi,75\\nNoa,82\\n")\n\nbest_name = ""\nbest_score = 0\nwith open("scores.txt") as f:\n    for line in f:\n        parts = line.strip().split(",")\n        name = parts[0]\n        score = int(parts[1])\n        if score >= 80:\n            print(f"{name}: pass")\n        else:\n            print(f"{name}: fail")\n        if score > best_score:\n            best_score = score\n            best_name = name\n\nprint(f"Best: {best_name}")',
+        check: (lines, code) => {
+          if ((code.match(/\bopen\s*\(/g) || []).length < 2) return { ok: false, msg: 'פתחו את הקובץ לקריאה: with open("scores.txt") as f:' };
+          if (!has(code, /\.split\s*\(/) || !has(code, /\bint\s*\(/)) return { ok: false, msg: "בכל שורה: split(\",\") כדי להפריד, ו-int() כדי שהציון יהיה מספר." };
+          if (has(code, /print\s*\(\s*f?["'](Dana|Avi|Noa|Best: Dana)/)) return { ok: false, msg: "אל תכתבו את השמות בעצמכם. קחו אותם מהקובץ." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out[1] === "Avi: pass") return { ok: false, msg: "Avi קיבל 75 וסומן pass. בדקו את התנאי: 80 ומעלה." };
+          if (out[3] === "Best: Noa") return { ok: false, msg: "נמצא Noa, שהוא האחרון ולא הגבוה ביותר. משנים את best רק כשהציון גבוה יותר." };
+          const d = diffLines(lines, ["Dana: pass", "Avi: fail", "Noa: pass", "Best: Dana"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "🏆 שמרתם בשיעור הקודם, וטענתם עכשיו. זה כל הסוד של תוכנה ש\"זוכרת\"." };
+        } }
+    ]
+  },
+  {
+    id: "modules",
+    chapter: 2,
+    title: "פרק 2, שיעור 5: ספריות, קוד מוכן",
+    minutes: 15,
+    explain: [
+      {
+        title: "import: להביא קוד מוכן",
+        html: `<p><b>ספרייה</b> (library, או module) היא אוסף של פונקציות שמישהו כבר כתב בשבילכם. Python מגיע עם הרבה ספריות מובנות. כדי להשתמש בספרייה, מביאים אותה עם <code>import</code> בתחילת הקוד:</p>
+<pre>import random
+
+roll = random.randint(1, 6)
+print(roll)   <span class="res"># מספר אקראי מ-1 עד 6</span></pre>
+               <ul>
+                 <li><code>random</code> היא ספרייה של אקראיות: קוביות, הגרלות, משחקים.</li>
+                 <li><code>random.randint(1, 6)</code>: הנקודה אומרת "הפונקציה randint שנמצאת בתוך random". היא מחזירה מספר שלם אקראי, <b>כולל</b> 1 וכולל 6.</li>
+                 <li>בכל הרצה התוצאה יכולה להיות שונה.</li>
+               </ul>
+               <p>⚠️ בלי השורה <code>import random</code>, Python לא מכיר את random, ומתקבלת שגיאה בשם <code>NameError</code>.</p>`
+      },
+      {
+        title: "עוד דברים ש-random יודעת",
+        html: `<pre>import random
+
+foods = ["pizza", "sushi", "salad"]
+print(random.choice(foods))   <span class="res"># אחד מהם, באקראי</span></pre>
+               <p><code>random.choice(list)</code> בוחרת פריט אקראי מרשימה. ככה בונים הגרלה, "מה נאכל הערב", או שאלה אקראית בחידון.</p>
+               <p>והכי חשוב: את מה ש-randint ו-choice מחזירות שומרים במשתנה, ואז משתמשים בו כמה פעמים שרוצים:</p>
+<pre>a = random.randint(1, 6)
+b = random.randint(1, 6)
+print(f"Dice: {a} and {b}")
+print(f"Sum: {a + b}")</pre>`
+      },
+      {
+        title: "תאריכים: from ... import",
+        html: `<p>הספרייה <code>datetime</code> יודעת לעבוד עם תאריכים. מה שצריך ממנה הוא <code>date</code>, אז מביאים רק אותו:</p>
+<pre>from datetime import date
+
+trip = date(2027, 4, 1)     <span class="res"># שנה, חודש, יום</span>
+print(trip.year, trip.month)   <span class="res"># 2027 4</span></pre>
+               <p>עם <code>from datetime import date</code> כותבים פשוט <code>date(...)</code>, בלי <code>datetime.</code> לפני.</p>
+               <p><b>חיסור תאריכים</b> נותן את המרחק ביניהם, ו-<code>.days</code> אומר כמה ימים זה:</p>
+<pre>start = date(2027, 1, 1)
+end = date(2027, 1, 10)
+print((end - start).days)   <span class="res"># 9</span></pre>
+               <p>ו-<code>date.today()</code> מחזיר את התאריך של היום, לפי השעון של המחשב.</p>`
+      }
+    ],
+    quiz: [
+      { q: `חזרה: מה יודפס?<pre>line = "Avi,75\\n"\nparts = line.strip().split(",")\nprint(int(parts[1]) * 2)</pre>`, tag: "split ו-int",
+        opts: ["150", "7575", "Avi150", "הודעת שגיאה"], a: 0,
+        why: "parts הוא ['Avi', '75']. int הופך את \"75\" ל-75, ו-75 * 2 = 150.",
+        alts: [
+          { q: `חזרה: מה יודפס?<pre>line = "Hi\\n"\nprint(len(line.strip()))</pre>`,
+            opts: ["2", "3", "4", "1"], a: 0,
+            why: "strip מוריד את ה-\\n, ונשארים 2 תווים." }
+        ] },
+      { q: `אילו מספרים <code>random.randint(1, 6)</code> יכולה להחזיר?`, tag: "random",
+        opts: ["כל מספר שלם מ-1 עד 6, כולל 6", "מ-1 עד 5 בלבד", "מ-0 עד 6", "תמיד 6"], a: 0,
+        why: "randint כוללת את שני הקצוות: 1, 2, 3, 4, 5 או 6." },
+      { q: `מה יודפס?<pre>import random\nx = random.randint(5, 5)\nprint(x * 2)</pre>`, tag: "random",
+        opts: ["10", "מספר אקראי", "55", "הודעת שגיאה"], a: 0,
+        why: "מ-5 עד 5 יש רק אפשרות אחת: 5. ו-5 * 2 = 10.",
+        alts: [
+          { q: `מה יודפס?<pre>import random\nprint(random.choice(["hi"]))</pre>`,
+            opts: ["hi", "['hi']", "מילה אקראית", "הודעת שגיאה"], a: 0,
+            why: "ברשימה יש פריט אחד, אז choice תמיד בוחרת אותו." }
+        ] },
+      { q: `מה יקרה?<pre>roll = random.randint(1, 6)\nprint(roll)</pre>`, tag: "import",
+        opts: ["הודעת שגיאה (NameError)", "יודפס מספר מ-1 עד 6", "יודפס 1", "יודפס None"], a: 0,
+        why: "שכחו את import random בהתחלה, אז Python לא מכיר את השם random." },
+      { q: `למה כותבים <code>random.</code> לפני <code>randint</code>?`, tag: "import",
+        opts: ["כי randint היא פונקציה שנמצאת בתוך הספרייה random", "כי randint מחזירה טקסט", "כי זה מגריל את המספר פעמיים", "אין סיבה, זה לא חובה"], a: 0,
+        why: "הנקודה אומרת \"מתוך\": הפונקציה randint שנמצאת בתוך random." },
+      { q: `מה יודפס?<pre>from datetime import date\nd = date(2026, 12, 19)\nprint(d.year, d.month)</pre>`, tag: "תאריכים",
+        opts: ["2026 12", "2026 19", "12 19", "2026-12-19"], a: 0,
+        why: "סדר הפרמטרים הוא שנה, חודש, יום. year הוא 2026, ו-month הוא 12." },
+      { q: `מה יודפס?<pre>from datetime import date\nstart = date(2027, 1, 1)\nend = date(2027, 1, 10)\nprint((end - start).days)</pre>`, tag: "תאריכים",
+        opts: ["9", "10", "11", "-9"], a: 0,
+        why: "מה-1 בחודש עד ה-10 בחודש יש 9 ימים.",
+        alts: [
+          { q: `מה יודפס?<pre>from datetime import date\na = date(2027, 3, 1)\nb = date(2027, 2, 1)\nprint((a - b).days)</pre>`,
+            opts: ["28", "30", "31", "1"], a: 0,
+            why: "בפברואר 2027 יש 28 ימים, ולכן מ-1 בפברואר עד 1 במרץ יש 28 ימים." }
+        ] },
+      { q: `טבלת מעקב: מה יודפס?<pre>import random\nnums = [4, 4, 4]\ntotal = 0\nfor i in range(3):\n    total = total + random.choice(nums)\nprint(total)</pre>`, tag: "random בלולאה",
+        opts: ["12", "4", "מספר אקראי", "הודעת שגיאה"], a: 0,
+        why: "כל הפריטים ברשימה הם 4, אז choice תמיד מחזירה 4. שלושה סיבובים: 12." }
+    ],
+    exercises: [
+      { title: "זוג קוביות",
+        task: "הגרילו שתי קוביות (כל אחת מ-1 עד 6), והדפיסו:\nDice: 3 and 5\nSum: 8\n(המספרים יהיו אחרים אצלכם, כי הם אקראיים.)",
+        starter: "",
+        nudge: "מתחילים ב-import random. הגרילו כל קובייה למשתנה משלה עם random.randint(1, 6), ואז הדפיסו את שתיהן ואת הסכום עם f-string.",
+        hint: 'import random\n\na = random.randint(1, 6)\nb = random.randint(1, 6)\nprint(f"Dice: {a} and {b}")\nprint(f"Sum: {a + b}")',
+        check: (lines, code) => {
+          if (!has(code, /^\s*import\s+random\b/m)) return { ok: false, msg: "התחילו בשורה import random." };
+          if ((code.match(/randint\s*\(\s*1\s*,\s*6\s*\)/g) || []).length < 2) return { ok: false, msg: "הגרילו שתי קוביות: random.randint(1, 6) פעמיים, כל אחת למשתנה משלה." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          const m = (out[0] || "").match(/^Dice: (\d+) and (\d+)$/), s = (out[1] || "").match(/^Sum: (\d+)$/);
+          if (!m) return { ok: false, msg: `השורה הראשונה צריכה להיות בצורה Dice: 3 and 5. הודפס: "${out[0] || ""}"` };
+          if (!s) return { ok: false, msg: `השורה השנייה צריכה להיות בצורה Sum: 8. הודפס: "${out[1] || ""}"` };
+          const a = +m[1], b = +m[2];
+          if (a < 1 || a > 6 || b < 1 || b > 6) return { ok: false, msg: "קובייה יכולה להיות רק מ-1 עד 6." };
+          if (+s[1] !== a + b) return { ok: false, msg: `${a} + ${b} זה ${a + b}, אבל הודפס Sum: ${s[1]}. אולי הגרלתם שוב בשביל הסכום? השתמשו באותם משתנים.` };
+          if (out.length !== 2) return { ok: false, msg: "ציפיתי לשתי שורות בדיוק." };
+          return { ok: true, msg: `🎲 יצא ${a} ו-${b}! הריצו שוב ותקבלו מספרים אחרים.` };
+        } },
+      { title: "כמה ימים נשארו?",
+        task: "נניח שהיום הוא 19.12.2026, והטיול מתוכנן ל-1.4.2027. חשבו כמה ימים נשארו, והדפיסו:\nDays left: 103\nהשתמשו ב-date ובחיסור תאריכים, ולא כתבו 103 בעצמכם.",
+        starter: "from datetime import date\n\n",
+        nudge: "צרו שני תאריכים: date(2026, 12, 19) ו-date(2027, 4, 1). מחסרים את המוקדם מהמאוחר, ומ-התוצאה לוקחים .days.",
+        hint: 'from datetime import date\n\ntoday = date(2026, 12, 19)\ntrip = date(2027, 4, 1)\nprint(f"Days left: {(trip - today).days}")',
+        check: (lines, code) => {
+          if (!has(code, /from\s+datetime\s+import\s+date/)) return { ok: false, msg: "השאירו את השורה from datetime import date." };
+          if (has(code, /\b103\b/)) return { ok: false, msg: "אל תכתבו 103 בעצמכם. תנו ל-Python לחשב." };
+          if (!has(code, /\.days\b/)) return { ok: false, msg: "את מספר הימים מקבלים עם .days על התוצאה של החיסור." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out[0] === "Days left: -103") return { ok: false, msg: "יצא מספר שלילי: חיסרתם בסדר הפוך. מחסרים את התאריך המוקדם מהמאוחר." };
+          const d = diffLines(lines, ["Days left: 103"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "103 ימים לטיול! ✈️ ו-Python ספר בשבילכם גם את פברואר הקצר." };
+        } },
+      { title: "אתגר: משחק ניחוש",
+        task: 'המחשב בוחר מספר סודי מ-1 עד 10. שאלו שוב ושוב "Guess? ", עד שמנחשים נכון.\nאחרי כל ניחוש הדפיסו Too low (נמוך מדי) או Too high (גבוה מדי), וכשמנחשים נכון הדפיסו:\nCorrect!\nלבדיקה, כתבו בתיבה את כל המספרים לפי הסדר: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10',
+        starter: "import random\n\nsecret = random.randint(1, 10)\n",
+        nudge: "מתחילים עם guess = 0, ולולאה while guess != secret:. בתוכה: guess = int(input(\"Guess? \")), ואז if/elif/else: קטן מ-secret, גדול מ-secret, או שווה.",
+        hint: 'import random\n\nsecret = random.randint(1, 10)\nguess = 0\nwhile guess != secret:\n    guess = int(input("Guess? "))\n    if guess < secret:\n        print("Too low")\n    elif guess > secret:\n        print("Too high")\n    else:\n        print("Correct!")',
+        check: (lines, code, typed) => {
+          if (!has(code, /randint\s*\(\s*1\s*,\s*10\s*\)/)) return { ok: false, msg: "השאירו את המספר הסודי: random.randint(1, 10)." };
+          if (!has(code, /\bwhile\b/)) return { ok: false, msg: "שואלים שוב ושוב עם לולאת while, עד שמנחשים נכון." };
+          if (!has(code, /\bint\s*\(\s*input/)) return { ok: false, msg: "הניחוש מגיע כטקסט. עטפו אותו ב-int(input(...))." };
+          const out = lines.map(s => s.trim()).filter(Boolean).filter(s => !s.startsWith("Guess?"));
+          const t = typed.map(s => Number(String(s).trim()));
+          const win = out.indexOf("Correct!");
+          if (win < 0) return { ok: false, msg: "לא הודפס Correct!. כתבו בתיבה את כל המספרים מ-1 עד 10, ובדקו שיש else שמדפיס Correct!" };
+          if (out.length !== t.length || win !== out.length - 1) return { ok: false, msg: "צריכה להיות שורה אחת אחרי כל ניחוש, והמשחק צריך להיגמר מיד אחרי Correct!" };
+          const secret = t[win];
+          for (let i = 0; i < win; i++) {
+            const want = t[i] < secret ? "Too low" : t[i] > secret ? "Too high" : "Correct!";
+            if (out[i] !== want) return { ok: false, msg: `הניחוש ${t[i]} קיבל "${out[i]}", אבל המספר הסודי היה ${secret}, אז ציפיתי ל-${want}.` };
+          }
+          return { ok: true, msg: `🏆 המספר הסודי היה ${secret}, ונמצא אחרי ${win + 1} ניחושים. יש לכם משחק אמיתי!` };
+        } }
+    ]
+  },
+  {
+    id: "errors",
+    chapter: 2,
+    title: "פרק 2, שיעור 6: כשמשהו משתבש",
+    minutes: 15,
+    explain: [
+      {
+        title: "שגיאה עוצרת הכול",
+        html: `<p>מה קורה כשמשתמש מקליד <code>abc</code> במקום מספר?</p>
+<pre>age = int(input("Age? "))   <span class="res"># הקלידו abc</span>
+print("Thanks")</pre>
+               <p><code>int("abc")</code> לא יכול לעבוד, ו-Python עוצר את כל התוכנית עם <code>ValueError</code>. השורה Thanks לא רצה בכלל.</p>
+               <p>בתוכנית אמיתית זה לא נעים: משתמש אחד מקליד טעות, והכול קורס. במקום זה, אפשר <b>לתפוס</b> את השגיאה ולהגיד משהו מועיל.</p>`
+      },
+      {
+        title: "try ו-except",
+        html: `<pre>try:
+    age = int(input("Age? "))
+    print(f"Next year: {age + 1}")
+except ValueError:
+    print("Numbers only, please")
+print("Bye")</pre>
+               <ul>
+                 <li><code>try:</code> אומר "נסה להריץ את השורות האלה".</li>
+                 <li>אם באחת מהן קורית שגיאה מהסוג <code>ValueError</code>, Python <b>קופץ מיד</b> ל-<code>except ValueError:</code>. השורות שנשארו ב-try לא רצות.</li>
+                 <li>אם אין שגיאה, ה-except פשוט לא רץ.</li>
+                 <li>בשני המקרים, התוכנית ממשיכה אחרי זה, ו-Bye מודפס.</li>
+               </ul>
+<table class="trace">
+  <tr><th>מקלידים</th><th>מה רץ</th><th>מודפס</th></tr>
+  <tr><td><code>30</code></td><td>כל ה-try, בלי except</td><td>Next year: 31, Bye</td></tr>
+  <tr><td><code>abc</code></td><td>int נכשל, קופצים ל-except</td><td>Numbers only, please, Bye</td></tr>
+</table>
+               <p>⚠️ except תופס רק את <b>סוג</b> השגיאה שכתוב אחריו. <code>except ValueError</code> לא יתפוס חילוק באפס (<code>ZeroDivisionError</code>).</p>`
+      },
+      {
+        title: "קובץ שעוד לא קיים",
+        html: `<p>זוכרים ש-open לקריאה נכשל אם הקובץ לא קיים? בפעם הראשונה שתוכנית רצה, עוד אין לה קובץ. זה בדיוק המקום ל-try:</p>
+<pre>try:
+    with open("todo.txt") as f:
+        text = f.read()
+    print("Loaded")
+except FileNotFoundError:
+    print("No file yet, starting fresh")</pre>
+               <p>בפעם הראשונה מודפס No file yet. אחרי שהתוכנית שומרת קובץ, בפעם הבאה מודפס Loaded. ככה עובדת כל אפליקציה ש"זוכרת": אם יש נתונים, טוענים. אם אין, מתחילים מאפס.</p>
+               <p>💡 <b>כלל:</b> שמים ב-try רק את השורות שיכולות להיכשל, ולא את כל התוכנית.</p>`
+      }
+    ],
+    quiz: [
+      { q: `חזרה: מה יודפס?<pre>from datetime import date\nprint((date(2027, 1, 5) - date(2027, 1, 1)).days)</pre>`, tag: "תאריכים",
+        opts: ["4", "5", "6", "-4"], a: 0,
+        why: "מה-1 עד ה-5 בחודש יש 4 ימים.",
+        alts: [
+          { q: `חזרה: מה יקרה?<pre>print(random.randint(1, 3))</pre>`,
+            opts: ["הודעת שגיאה (NameError)", "יודפס 1, 2 או 3", "יודפס 3", "יודפס None"], a: 0,
+            why: "אין import random, אז Python לא מכיר את השם random." }
+        ] },
+      { q: `מה יודפס?<pre>try:\n    x = int("5")\n    print(x + 1)\nexcept ValueError:\n    print("Bad")</pre>`, tag: "try ו-except",
+        opts: ["6", "Bad", "6 Bad", "51"], a: 0,
+        why: "int(\"5\") עובד, אין שגיאה, אז ה-except לא רץ בכלל.",
+        alts: [
+          { q: `מה יודפס?<pre>try:\n    x = int("hi")\n    print(x + 1)\nexcept ValueError:\n    print("Bad")</pre>`,
+            opts: ["Bad", "hi1", "Bad hi", "הודעת שגיאה ו-Python עוצר"], a: 0,
+            why: "int(\"hi\") נכשל, אז קופצים ישר ל-except ומודפס Bad." }
+        ] },
+      { q: `מה יודפס (כל השורות)?<pre>try:\n    print("A")\n    int("x")\n    print("B")\nexcept ValueError:\n    print("C")\nprint("D")</pre>`, tag: "מה רץ אחרי שגיאה",
+        opts: ["A C D", "A B C D", "C D", "A B D"], a: 0,
+        why: "A מודפס. int(\"x\") נכשל, ולכן B מדולג וקופצים ל-C. אחרי ה-except, D רץ תמיד." },
+      { q: `מה יקרה?<pre>try:\n    print(10 / 0)\nexcept ValueError:\n    print("Bad")</pre>`, tag: "סוג השגיאה",
+        opts: ["הודעת שגיאה (ZeroDivisionError)", "Bad", "0", "None"], a: 0,
+        why: "חילוק באפס הוא ZeroDivisionError, וה-except תופס רק ValueError, אז השגיאה לא נתפסת." },
+      { q: `אין קובץ בשם nope.txt. מה יודפס?<pre>try:\n    with open("nope.txt") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print("No file")</pre>`, tag: "קובץ שלא קיים",
+        opts: ["No file", "הודעת שגיאה", "טקסט ריק", "None"], a: 0,
+        why: "open נכשל עם FileNotFoundError, וה-except תופס בדיוק את הסוג הזה." },
+      { q: `טבלת מעקב: מה יודפס?<pre>total = 0\nfor s in ["4", "x", "6"]:\n    try:\n        total = total + int(s)\n    except ValueError:\n        print("skip")\nprint(total)</pre>`, tag: "try בלולאה",
+        opts: ["skip 10", "10", "skip 4", "הודעת שגיאה"], a: 0,
+        why: "4 נוסף. x נכשל, מודפס skip והלולאה ממשיכה. 6 נוסף. בסוף total = 10.",
+        alts: [
+          { q: `טבלת מעקב: מה יודפס?<pre>count = 0\nfor s in ["1", "a", "b", "2"]:\n    try:\n        int(s)\n        count = count + 1\n    except ValueError:\n        count = count + 0\nprint(count)</pre>`,
+            opts: ["2", "4", "0", "1"], a: 0,
+            why: "רק \"1\" ו-\"2\" הם מספרים. אצל a ו-b, int נכשל, ולכן השורה count + 1 מדולגת." }
+        ] },
+      { q: `מה יודפס?<pre>def safe_int(s):\n    try:\n        return int(s)\n    except ValueError:\n        return 0\n\nprint(safe_int("7") + safe_int("oops"))</pre>`, tag: "try בפונקציה",
+        opts: ["7", "0", "7oops", "הודעת שגיאה"], a: 0,
+        why: "safe_int(\"7\") מחזירה 7. safe_int(\"oops\") נכשלת ב-int ומחזירה 0. 7 + 0 = 7." },
+      { q: `איפה כדאי לשים את try?`, tag: "try ו-except",
+        opts: ["רק סביב השורות שיכולות להיכשל", "סביב כל התוכנית, ליתר ביטחון", "רק בסוף התוכנית", "אחרי except"], a: 0,
+        why: "try קטן מראה בדיוק מה עלול להיכשל, ולא מסתיר טעויות אחרות בקוד." }
+    ],
+    exercises: [
+      { title: "מספר בטוח",
+        task: 'שאלו "Number? ". אם הקלידו מספר שלם, הדפיסו את הכפול שלו, למשל:\nDouble: 14\nאם הקלידו משהו אחר, הדפיסו:\nNot a number\nנסו פעם עם 7, ופעם עם abc.',
+        starter: "",
+        nudge: "את int(input(...)) והדפסת הכפול שמים בתוך try:. מתחת, except ValueError: מדפיס Not a number.",
+        hint: 'try:\n    n = int(input("Number? "))\n    print(f"Double: {n * 2}")\nexcept ValueError:\n    print("Not a number")',
+        check: (lines, code, typed) => {
+          if (!has(code, /\btry\s*:/) || !has(code, /\bexcept\s+ValueError\s*:/)) return { ok: false, msg: "השתמשו ב-try: וב-except ValueError:" };
+          if (!has(code, /\bint\s*\(/)) return { ok: false, msg: "הפכו את הקלט למספר עם int()." };
+          const v = String(typed[0] || "").trim(), isNum = /^-?\d+$/.test(v);
+          const out = lines.map(s => s.trim()).filter(Boolean).filter(s => !s.startsWith("Number?"));
+          const want = isNum ? `Double: ${Number(v) * 2}` : "Not a number";
+          const d = diffLines(out, [want]);
+          if (d) return { ok: false, msg: `הקלדתם ${v}, אז ציפיתי ל-${want}. ${d}` };
+          return { ok: true, msg: isNum ? "עובד עם מספר ✔ עכשיו נסו להקליד abc, ותראו שהתוכנית לא קורסת." : "התוכנית לא קרסה! 🛡️ נסו גם מספר." };
+        } },
+      { title: "הגדרות שאולי לא קיימות",
+        task: 'נסו לקרוא את הקובץ settings.txt (הוא לא קיים). אם הקריאה הצליחה, הדפיסו את התוכן. אם הקובץ לא קיים, הדפיסו:\nUsing defaults\nהתוכנית לא אמורה לקרוס.',
+        starter: "",
+        nudge: "את ה-with open(\"settings.txt\") as f: ואת ה-print(f.read()) שמים בתוך try:. אחר כך except FileNotFoundError:.",
+        hint: 'try:\n    with open("settings.txt") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print("Using defaults")',
+        check: (lines, code) => {
+          if (!has(code, /open\s*\(\s*["']settings\.txt["']/)) return { ok: false, msg: 'נסו לפתוח את הקובץ: open("settings.txt")' };
+          if (has(code, /open\s*\(\s*["']settings\.txt["']\s*,\s*["'][wa]["']/)) return { ok: false, msg: 'פתחו את הקובץ לקריאה, בלי "w" או "a", אחרת הוא ייווצר.' };
+          if (!has(code, /\btry\s*:/) || !has(code, /\bexcept\s+FileNotFoundError\s*:/)) return { ok: false, msg: "השתמשו ב-try: וב-except FileNotFoundError:" };
+          const d = diffLines(lines, ["Using defaults"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "אין קובץ, ואין קריסה. 🙂 בדיוק מה שתוכנית צריכה בפעם הראשונה שהיא רצה." };
+        } },
+      { title: "אתגר: נתונים מלוכלכים",
+        task: "ברשימה data יש מספרים, אבל גם כמה ערכים שבורים. חברו רק את המספרים, וספרו כמה דולגו. הדפיסו:\nTotal: 60\nSkipped: 2\nAverage: 20.0\n(הממוצע הוא רק של המספרים התקינים.)",
+        starter: 'data = ["10", "x", "20", "abc", "30"]\n',
+        nudge: "שלושה מונים: total, good (כמה תקינים), skipped. בלולאה: try מוסיף את int(s) ל-total ומגדיל את good. except ValueError מגדיל את skipped. הממוצע: total / good.",
+        hint: 'data = ["10", "x", "20", "abc", "30"]\ntotal = 0\ngood = 0\nskipped = 0\nfor s in data:\n    try:\n        total = total + int(s)\n        good = good + 1\n    except ValueError:\n        skipped = skipped + 1\n\nprint(f"Total: {total}")\nprint(f"Skipped: {skipped}")\nprint(f"Average: {total / good}")',
+        check: (lines, code) => {
+          if (!has(code, /\btry\s*:/) || !has(code, /\bexcept\s+ValueError\s*:/)) return { ok: false, msg: "השתמשו ב-try ו-except ValueError בתוך הלולאה." };
+          if (!has(code, /\bfor\b/)) return { ok: false, msg: "עברו על data עם for." };
+          if (has(code, /\b60\b|20\.0/)) return { ok: false, msg: "אל תכתבו את התוצאות בעצמכם. חשבו אותן." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out[2] === "Average: 12.0") return { ok: false, msg: "חילקתם ב-5, כלומר גם בערכים השבורים. הממוצע הוא רק של 3 המספרים התקינים." };
+          const d = diffLines(lines, ["Total: 60", "Skipped: 2", "Average: 20.0"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "🏆 נתונים אמיתיים תמיד קצת מלוכלכים, והתוכנית שלכם יודעת להתמודד." };
+        } }
+    ]
+  },
+  {
+    id: "project3",
+    chapter: 2,
+    title: "📝 פרויקט פרק 2: רשימת משימות שנשמרת",
+    minutes: 30,
+    explain: [
+      {
+        title: "מה בונים?",
+        html: `<p>רשימת משימות (to-do list) שזוכרת. מריצים פעם ראשונה ומוסיפים משימות. מריצים שוב, והמשימות הקודמות עדיין שם, כי הן נשמרו בקובץ:</p>
+<pre>Task? milk
+Task? call mom
+Task? done
+1. milk
+2. call mom
+Saved 2 tasks</pre>
+               <p>ובהרצה הבאה:</p>
+<pre>Task? gym
+Task? done
+1. milk
+2. call mom
+3. gym
+Saved 3 tasks</pre>
+               <p>הפרויקט מחבר את כל פרק 2: טקסט, קבצים, try, ופונקציות עם return. בונים ב-5 שלבים, ושוב <b>רמזים בשני שלבים</b>: קודם כיוון, ורק בלחיצה שנייה הפתרון.</p>`
+      },
+      {
+        title: "התוכנית: שלוש פונקציות",
+        html: `<table class="trace">
+  <tr><th>פונקציה</th><th>מה היא עושה</th><th>מה היא מחזירה</th></tr>
+  <tr><td><code>load_tasks(filename)</code></td><td>קוראת את הקובץ לרשימה. אם אין קובץ, רשימה ריקה</td><td>רשימה (return)</td></tr>
+  <tr><td><code>save_tasks(filename, tasks)</code></td><td>כותבת כל משימה בשורה משלה</td><td>כלום</td></tr>
+  <tr><td><code>show(tasks)</code></td><td>מדפיסה רשימה ממוספרת</td><td>כלום (רק print)</td></tr>
+</table>
+               <p>🔁 <b>print מול return, שוב:</b> load_tasks חייבת <b>return</b>, כי את הרשימה שהיא מחזירה ממשיכים להשתמש בה: מוסיפים לה ושומרים אותה. show רק מציגה, ולכן מספיק לה print.</p>
+               <p>שיטת ההחלפה: <code>tasks = load_tasks("todo.txt")</code> הופך ל-<code>tasks = ['milk', 'call mom']</code>. אם אין return, הוא הופך ל-<code>tasks = None</code>, ואז <code>tasks.append(...)</code> נכשל.</p>`
+      },
+      {
+        title: "מספור ולולאה עד done",
+        html: `<p><b>מספור:</b> מונה שמתחיל ב-1 וגדל בכל סיבוב:</p>
+<pre>n = 1
+for t in ["milk", "gym"]:
+    print(f"{n}. {t}")
+    n = n + 1</pre>
+               <p><b>לשאול עד done:</b> כמו ב-while שלמדתם, שואלים לפני הלולאה, ושוב בסוף כל סיבוב:</p>
+<pre>task = input("Task? ")
+while task != "done":
+    tasks.append(task)
+    task = input("Task? ")</pre>
+               <p>באפליקציה כותבים את כל התשובות בתיבה אחת, עם פסיקים, ו-done בסוף: <code>milk, gym, done</code></p>
+               <p>📱 הקובץ נשמר כל עוד הדף פתוח. הריצו את האתגר פעמיים, ותראו את המשימות מההרצה הקודמת.</p>`
+      }
+    ],
+    quiz: [
+      { q: `חזרה: מה יודפס?<pre>try:\n    print("A")\n    x = int("7")\n    print("B")\nexcept ValueError:\n    print("C")</pre>`, tag: "try ו-except",
+        opts: ["A B", "A C", "A B C", "C"], a: 0,
+        why: "int(\"7\") עובד, אין שגיאה, ולכן ה-except לא רץ.",
+        alts: [
+          { q: `חזרה: מה יודפס?<pre>try:\n    print("A")\n    x = int("seven")\n    print("B")\nexcept ValueError:\n    print("C")</pre>`,
+            opts: ["A C", "A B C", "C", "A B"], a: 0,
+            why: "A מודפס, int נכשל, B מדולג, וקופצים ל-C." }
+        ] },
+      { q: `מה יודפס (כל השורות)?<pre>def load():\n    print(["milk"])\n\ntasks = load()\nprint(tasks)</pre>`, tag: "print מול return",
+        opts: ["['milk'] None", "['milk'] ['milk']", "['milk']", "None"], a: 0,
+        why: "load מציגה את הרשימה, אבל לא מחזירה אותה. במקום הקריאה בא None, והוא נשמר ב-tasks.",
+        alts: [
+          { q: `מה יודפס?<pre>def load():\n    return ["milk"]\n\ntasks = load()\ntasks.append("gym")\nprint(len(tasks))</pre>`,
+            opts: ["2", "1", "None", "הודעת שגיאה"], a: 0,
+            why: "load מחזירה רשימה, היא נשמרת ב-tasks, ו-append מוסיף לה. 2 משימות." },
+          { q: `מה יקרה?<pre>def load():\n    print(["milk"])\n\ntasks = load()\ntasks.append("gym")</pre>`,
+            opts: ["הודעת שגיאה, כי tasks הוא None", "tasks יהיה ['milk', 'gym']", "יודפס gym", "כלום"], a: 0,
+            why: "אין return, אז tasks הוא None, ול-None אין append. זה AttributeError." }
+        ] },
+      { q: `מה יודפס?<pre>tasks = ["milk", "gym"]\nn = 1\nfor t in tasks:\n    print(f"{n}. {t}")\n    n = n + 1</pre>`, tag: "מספור",
+        opts: ["1. milk 2. gym", "0. milk 1. gym", "1. milk 1. gym", "n. milk n. gym"], a: 0,
+        why: "n מתחיל ב-1 וגדל בסוף כל סיבוב, אז gym מקבל 2." },
+      { q: `מה יודפס?<pre>print("milk\\n".strip() == "milk")</pre>`, tag: "strip",
+        opts: ["True", "False", "milk", "הודעת שגיאה"], a: 0,
+        why: "strip מוריד את ה-\\n, ונשאר בדיוק \"milk\"." },
+      { q: `תוכנית אחת רצה <b>פעמיים</b>. כמה שורות יהיו בקובץ?<pre>tasks = ["milk", "gym"]\nwith open("todo.txt", "w") as f:\n    for t in tasks:\n        f.write(t + "\\n")</pre>`, tag: "w מול a",
+        opts: ["2", "4", "0", "1"], a: 0,
+        why: "\"w\" מוחק בכל הרצה ומתחיל מחדש. בכל פעם נכתבות 2 שורות, ונשארות רק 2.",
+        alts: [
+          { q: `תוכנית אחת רצה <b>פעמיים</b>. כמה שורות יהיו בקובץ (שלא היה קיים קודם)?<pre>tasks = ["milk", "gym"]\nwith open("todo.txt", "a") as f:\n    for t in tasks:\n        f.write(t + "\\n")</pre>`,
+            opts: ["4", "2", "0", "1"], a: 0,
+            why: "\"a\" מוסיף בסוף, אז כל הרצה מוסיפה 2 שורות: 4." }
+        ] },
+      { q: `טבלת מעקב: התשובות ל-input הן gym, read, done. מה יודפס?<pre>tasks = []\ntask = input("Task? ")\nwhile task != "done":\n    tasks.append(task)\n    task = input("Task? ")\nprint(len(tasks))</pre>`, tag: "לולאה עד done",
+        opts: ["2", "3", "1", "0"], a: 0,
+        why: "gym ו-read נוספים. כשמגיע done, התנאי לא מתקיים והלולאה נגמרת לפני ש-done נוסף." },
+      { q: `אין קובץ בשם x.txt. מה יודפס?<pre>def load(name):\n    try:\n        with open(name) as f:\n            return f.read().split()\n    except FileNotFoundError:\n        return []\n\nprint(len(load("x.txt")))</pre>`, tag: "try בפונקציה",
+        opts: ["0", "הודעת שגיאה", "None", "1"], a: 0,
+        why: "open נכשל, ה-except מחזיר רשימה ריקה, ו-len שלה הוא 0." },
+      { q: `מה יודפס?<pre>counts = {"done": 3, "open": 2}\nprint(f"Open: {counts['open']} of {counts['done'] + counts['open']}")</pre>`, tag: "מילונים",
+        opts: ["Open: 2 of 5", "Open: 3 of 5", "Open: 2 of 32", "Open: {counts['open']} of 5"], a: 0,
+        why: "counts['open'] הוא 2, ו-3 + 2 = 5. בתוך f-string אפשר להשתמש גם במילון." },
+      { q: `מה יודפס?<pre>line = "buy milk,urgent"\nparts = line.split(",")\nprint(parts[0].upper())</pre>`, tag: "פעולות של טקסט",
+        opts: ["BUY MILK", "buy milk", "URGENT", "BUY"], a: 0,
+        why: "split בפסיק נותן ['buy milk', 'urgent']. החלק הראשון באותיות גדולות: BUY MILK." }
+    ],
+    exercises: [
+      { title: "שלב 1: לתקן את הטעינה",
+        task: "הקוד כאן שבור. קודם הריצו אותו כמו שהוא, וראו מה קורה.\nאחר כך תקנו את load_tasks, כך שיודפס רק:\nTasks: 2",
+        starter: 'with open("todo.txt", "w") as f:\n    f.write("milk\\ngym\\n")\n\ndef load_tasks(filename):\n    tasks = []\n    with open(filename) as f:\n        for line in f:\n            tasks.append(line.strip())\n    print(tasks)\n\ntasks = load_tasks("todo.txt")\nprint(f"Tasks: {len(tasks)}")\n',
+        nudge: "מה בא במקום הקריאה load_tasks(\"todo.txt\")? הפונקציה מציגה את הרשימה, אבל לא מחזירה אותה, ולכן tasks הוא None. איזו מילה מחזירה ערך לקוד?",
+        hint: 'with open("todo.txt", "w") as f:\n    f.write("milk\\ngym\\n")\n\ndef load_tasks(filename):\n    tasks = []\n    with open(filename) as f:\n        for line in f:\n            tasks.append(line.strip())\n    return tasks\n\ntasks = load_tasks("todo.txt")\nprint(f"Tasks: {len(tasks)}")',
+        check: (lines, code) => {
+          if (!has(code, /def\s+load_tasks\s*\(/)) return { ok: false, msg: "השאירו את הפונקציה load_tasks, ותקנו אותה." };
+          if (!has(code, /\breturn\b/)) return { ok: false, msg: "load_tasks עדיין לא מחזירה את הרשימה. צריך בה return." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out[0] && out[0].startsWith("[")) return { ok: false, msg: "התיקון עובד! אבל הרשימה עדיין מודפסת מתוך הפונקציה. מחקו את ה-print, והשאירו רק return." };
+          const d = diffLines(lines, ["Tasks: 2"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "תיקנתם! עכשיו הרשימה חוזרת לקוד, ואפשר להמשיך לעבוד איתה. 🔧" };
+        } },
+      { title: "שלב 2: לשמור",
+        task: "הגדירו פונקציה save_tasks עם הפרמטרים filename ו-tasks, שכותבת כל משימה לקובץ בשורה משלה (ומוחקת את מה שהיה).\nהקריאה וההצצה כבר כתובות. צריך להתקבל:\nmilk\ngym\nread",
+        starter: '# define save_tasks here\n\n\nsave_tasks("todo.txt", ["milk", "gym", "read"])\n\n# peek at the file\nprint(open("todo.txt").read())\n',
+        nudge: "בתוך הפונקציה: with open(filename, \"w\") as f:, ובתוכו for על tasks. כל משימה נכתבת עם \\n בסוף.",
+        hint: 'def save_tasks(filename, tasks):\n    with open(filename, "w") as f:\n        for t in tasks:\n            f.write(t + "\\n")\n\n\nsave_tasks("todo.txt", ["milk", "gym", "read"])\n\n# peek at the file\nprint(open("todo.txt").read())',
+        check: (lines, code) => {
+          if (!has(code, /def\s+save_tasks\s*\(\s*\w+\s*,\s*\w+\s*\)\s*:/)) return { ok: false, msg: "הגדירו: def save_tasks(filename, tasks):" };
+          if (!has(code, /open\s*\(\s*filename\s*,\s*["']w["']\s*\)/)) return { ok: false, msg: 'בתוך הפונקציה, פתחו את הקובץ שקיבלתם: open(filename, "w")' };
+          if (!has(code, /\bfor\b/)) return { ok: false, msg: "עברו על המשימות עם for, וכתבו כל אחת." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.length === 1 && out[0].includes("milkgym")) return { ok: false, msg: "המשימות נכתבו צמודות. הוסיפו \\n אחרי כל אחת." };
+          const d = diffLines(lines, ["milk", "gym", "read"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "נשמר! 💾 פונקציה אחת שיודעת לשמור כל רשימה לכל קובץ." };
+        } },
+      { title: "שלב 3: לטעון, גם כשאין קובץ",
+        task: "כתבו את load_tasks מחדש: היא מחזירה רשימה של המשימות שבקובץ, ואם הקובץ לא קיים, היא מחזירה רשימה ריקה.\nהקריאות כבר כתובות. צריך להתקבל:\n['milk', 'gym']\n[]",
+        starter: 'with open("todo.txt", "w") as f:\n    f.write("milk\\ngym\\n")\n\n# define load_tasks here\n\n\nprint(load_tasks("todo.txt"))\nprint(load_tasks("nothing.txt"))\n',
+        nudge: "בתוך הפונקציה: try: סביב ה-with open והלולאה שאוספת את השורות (עם strip). אחרי הלולאה return tasks. ב-except FileNotFoundError: מחזירים [].",
+        hint: 'with open("todo.txt", "w") as f:\n    f.write("milk\\ngym\\n")\n\ndef load_tasks(filename):\n    tasks = []\n    try:\n        with open(filename) as f:\n            for line in f:\n                tasks.append(line.strip())\n    except FileNotFoundError:\n        return []\n    return tasks\n\n\nprint(load_tasks("todo.txt"))\nprint(load_tasks("nothing.txt"))',
+        check: (lines, code) => {
+          if (!has(code, /def\s+load_tasks\s*\(\s*\w+\s*\)\s*:/)) return { ok: false, msg: "הגדירו: def load_tasks(filename):" };
+          if (!has(code, /\btry\s*:/) || !has(code, /\bexcept\s+FileNotFoundError\s*:/)) return { ok: false, msg: "השתמשו ב-try וב-except FileNotFoundError, בשביל קובץ שלא קיים." };
+          if (!has(code, /\breturn\b/)) return { ok: false, msg: "הפונקציה צריכה להחזיר את הרשימה עם return." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out[0] === "['milk\\n', 'gym\\n']") return { ok: false, msg: "ברשימה נשארו ה-\\n. הוסיפו strip() לכל שורה." };
+          if (out.includes("None")) return { ok: false, msg: "הודפס None: באחד המקרים הפונקציה לא החזירה כלום. בדקו שיש return גם בהצלחה וגם ב-except." };
+          const d = diffLines(lines, ["['milk', 'gym']", "[]"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "מושלם! 📂 יש קובץ? טוענים. אין? מתחילים מאפס. בלי קריסות." };
+        } },
+      { title: "שלב 4: להציג ממוספר",
+        task: "הגדירו פונקציה show עם הפרמטר tasks, שמדפיסה כל משימה עם מספר:\n1. milk\n2. gym\n3. read",
+        starter: '# define show here\n\n\nshow(["milk", "gym", "read"])\n',
+        nudge: "מונה n שמתחיל ב-1 לפני הלולאה. בכל סיבוב מדפיסים f\"{n}. {t}\" ומגדילים את n ב-1.",
+        hint: 'def show(tasks):\n    n = 1\n    for t in tasks:\n        print(f"{n}. {t}")\n        n = n + 1\n\n\nshow(["milk", "gym", "read"])',
+        check: (lines, code) => {
+          if (!has(code, /def\s+show\s*\(\s*\w+\s*\)\s*:/)) return { ok: false, msg: "הגדירו: def show(tasks):" };
+          if (!has(code, /\bfor\b/)) return { ok: false, msg: "עברו על המשימות עם for." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out[0] === "0. milk") return { ok: false, msg: "המספור מתחיל ב-0. התחילו את n ב-1." };
+          if (out[1] === "1. gym") return { ok: false, msg: "כל המשימות קיבלו 1. הגדילו את n בכל סיבוב (בתוך הלולאה), ואתחלו אותו לפני הלולאה." };
+          const d = diffLines(lines, ["1. milk", "2. gym", "3. read"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "רשימה מסודרת! 🗒️ נשאר רק לחבר הכול." };
+        } },
+      { title: "אתגר: התוכנית המלאה",
+        task: 'חברו הכול. שלוש הפונקציות כבר כאן.\n1. טענו את המשימות מ-mytodo.txt.\n2. שאלו "Task? " שוב ושוב, והוסיפו כל משימה, עד שמקלידים done.\n3. שמרו את הרשימה לקובץ, הציגו אותה ממוספרת, ובסוף הדפיסו:\nSaved 3 tasks\n(עם מספר המשימות האמיתי.)\nלבדיקה כתבו בתיבה: milk, gym, read, done\nואז הריצו שוב עם: call mom, done. המשימות מההרצה הקודמת אמורות להופיע!',
+        starter: 'def load_tasks(filename):\n    tasks = []\n    try:\n        with open(filename) as f:\n            for line in f:\n                tasks.append(line.strip())\n    except FileNotFoundError:\n        return []\n    return tasks\n\ndef save_tasks(filename, tasks):\n    with open(filename, "w") as f:\n        for t in tasks:\n            f.write(t + "\\n")\n\ndef show(tasks):\n    n = 1\n    for t in tasks:\n        print(f"{n}. {t}")\n        n = n + 1\n\n# 1. load\n\n# 2. ask until done\n\n# 3. save, show, and print the summary\n',
+        nudge: "tasks = load_tasks(\"mytodo.txt\"). אחר כך task = input(\"Task? \") ולולאת while task != \"done\": שמוסיפה ושואלת שוב. בסוף: save_tasks, show, ו-f-string עם len(tasks).",
+        hint: 'def load_tasks(filename):\n    tasks = []\n    try:\n        with open(filename) as f:\n            for line in f:\n                tasks.append(line.strip())\n    except FileNotFoundError:\n        return []\n    return tasks\n\ndef save_tasks(filename, tasks):\n    with open(filename, "w") as f:\n        for t in tasks:\n            f.write(t + "\\n")\n\ndef show(tasks):\n    n = 1\n    for t in tasks:\n        print(f"{n}. {t}")\n        n = n + 1\n\ntasks = load_tasks("mytodo.txt")\n\ntask = input("Task? ")\nwhile task != "done":\n    tasks.append(task)\n    task = input("Task? ")\n\nsave_tasks("mytodo.txt", tasks)\nshow(tasks)\nprint(f"Saved {len(tasks)} tasks")',
+        check: (lines, code, typed) => {
+          for (const f of ["load_tasks", "save_tasks", "show"])
+            if ((code.match(new RegExp(`\\b${f}\\s*\\(`, "g")) || []).length < 2) return { ok: false, msg: `צריך להשתמש בפונקציה ${f}: להשאיר את ההגדרה, וגם לקרוא לה.` };
+          if (!has(code, /["']mytodo\.txt["']/)) return { ok: false, msg: 'השתמשו בקובץ "mytodo.txt" גם בטעינה וגם בשמירה.' };
+          if (!has(code, /\bwhile\b/)) return { ok: false, msg: "שאלו שוב ושוב עם while, עד done." };
+          const t = typed.map(s => String(s).trim());
+          if (!t.length || t[t.length - 1] !== "done") return { ok: false, msg: "התשובה האחרונה בתיבה צריכה להיות done, כדי שהלולאה תיגמר." };
+          const added = t.slice(0, -1);
+          if (added.includes("done")) return { ok: false, msg: "כתבו done רק פעם אחת, בסוף." };
+          const out = lines.map(s => s.trim()).filter(Boolean).filter(s => !s.startsWith("Task?"));
+          const m = (out[out.length - 1] || "").match(/^Saved (\d+) tasks$/);
+          if (!m) return { ok: false, msg: `השורה האחרונה צריכה להיות בצורה Saved 3 tasks. הודפס: "${out[out.length - 1] || ""}"` };
+          const list = out.slice(0, -1), n = +m[1];
+          if (list.some(s => /^\d+\. done$/.test(s))) return { ok: false, msg: "done נוסף לרשימה. בדקו שהשאלה החוזרת נמצאת בסוף הלולאה, אחרי append." };
+          if (list.length !== n) return { ok: false, msg: `הוצגו ${list.length} משימות, אבל כתוב Saved ${n} tasks. השתמשו ב-len(tasks).` };
+          for (let i = 0; i < list.length; i++) if (!list[i].startsWith(`${i + 1}. `)) return { ok: false, msg: `ציפיתי שהשורה ה-${i + 1} ברשימה תתחיל ב-"${i + 1}. ", אבל הודפס "${list[i]}"` };
+          const tail = list.slice(list.length - added.length).map(s => s.replace(/^\d+\. /, ""));
+          if (added.length && tail.join("|") !== added.join("|")) return { ok: false, msg: "המשימות שהקלדתם צריכות להופיע בסוף הרשימה, לפי הסדר." };
+          const old = n - added.length;
+          return { ok: true, msg: old > 0 ? `🏆 ${old} משימות נטענו מהקובץ, ו-${added.length} נוספו עכשיו. התוכנית זוכרת! סיימתם את פרק 2.` : "🏆 הרשימה נשמרה! עכשיו הריצו שוב עם call mom, done, ותראו שהמשימות הישנות עדיין שם." };
+        } }
+    ]
   }
 ];
 
@@ -1737,7 +2793,9 @@ const ERR_HE = {
   InfiniteLoopError: "התוכנית רצה יותר מדי זמן, וכנראה יש לולאה שלא נגמרת. בדקו שהמשתנה שבתנאי של while משתנה בתוך הלולאה.",
   NoMoreInputError: "התוכנית ביקשה קלט (input) יותר פעמים ממה שיש תשובות בתיבות.",
   UnboundLocalError: "משתמשים במשתנה בתוך פונקציה לפני שנתנו לו ערך שם.",
-  RecursionError: "פונקציה קוראת לעצמה בלי סוף. בדקו את הקריאות לפונקציה."
+  RecursionError: "פונקציה קוראת לעצמה בלי סוף. בדקו את הקריאות לפונקציה.",
+  KeyError: "ביקשתם ממילון מפתח שלא קיים בו. בדקו כתיב (אותיות גדולות וקטנות), או בדקו קודם עם in.",
+  FileNotFoundError: "הקובץ לא קיים. בדקו את השם שלו, או שכתבתם אותו קודם (עם \"w\"). אפשר גם לתפוס את המקרה הזה עם try ו-except FileNotFoundError."
 };
 async function runCode(code) {
   const py = await getPy();
@@ -1788,8 +2846,13 @@ function isUnlocked(i) { return i === 0 || isMastered(LESSONS[gateOf(i)]); }
 
 function home() {
   const items = LESSONS.map((l, i) => {
+    const chap = l.chapter && (!LESSONS[i - 1] || LESSONS[i - 1].chapter !== l.chapter)
+      ? `<h2 style="margin:28px 0 12px">🚀 פרק ${l.chapter}: קבצים, ספריות ועוד</h2>` : "";
+    return chap + lessonCard(l, i);
+  }).join("");
+  function lessonCard(l, i) {
     if (!isUnlocked(i)) {
-      return `<div class="card lesson-item"><div class="spacer"><b>${esc(l.title)}</b><div class="status">נפתח אחרי שליטה בשיעור ${gateOf(i) + 1}</div></div>
+      return `<div class="card lesson-item"><div class="spacer"><b>${esc(l.title)}</b><div class="status">נפתח אחרי שליטה ב: ${esc(LESSONS[gateOf(i)].title)}</div></div>
         <span class="badge lock">נעול 🔒</span></div>`;
     }
     const s = score(l);
@@ -1799,11 +2862,10 @@ function home() {
       : `<span class="badge none">חדש</span>`;
     return `<div class="card lesson-item"><div class="spacer"><b>${esc(l.title)}</b><div class="status">כ-${l.minutes} דקות</div></div>${badge}
       <button class="primary" onclick="startLesson(${i})">${L(l.id).done ? "לעשות שוב" : "להתחיל"}</button></div>`;
-  }).join("");
+  }
   const allDone = LESSONS.every(l => l.optional || isMastered(l));
   app.innerHTML = `<h1>מורה פרטי 🧑‍🏫</h1><p class="sub">לומדים Python מאפס, צעד קטן בכל פעם.</p>${items}
-    <div class="card lesson-item"><div class="spacer"><b>🚀 פרק 2: קבצים, ספריות ועוד</b><div class="status">${allDone ? "סיימתם את היסודות! ספרו ל-Claude אם רוצים להמשיך לפרק 2" : "נפתח אחרי הפרויקט"}</div></div>
-      <span class="badge ${allDone ? "ok" : "lock"}">${allDone ? "מוכן 🎉" : "נעול 🔒"}</span></div>`;
+    ${allDone ? `<div class="card lesson-item"><div class="spacer"><b>🎉 סיימתם את פרק 2!</b><div class="status">ספרו ל-Claude, ונחליט יחד מה לומדים עכשיו</div></div><span class="badge ok">מוכן</span></div>` : ""}`;
 }
 
 let cur = null; // { li, steps, i }
