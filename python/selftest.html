@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בדיקת שיעורים</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; max-width: 860px; margin: 0 auto; padding: 20px 16px; background: #f6f7fb; color: #1d2433; }
+  h1 { margin: 0 0 6px; } .sub { color: #5b6477; margin: 0 0 16px; }
+  .sum { font-size: 1.2rem; font-weight: 600; padding: 12px 16px; border-radius: 10px; margin-bottom: 14px; }
+  .sum.ok { background: #e6f6ea; } .sum.bad { background: #fdecec; } .sum.run { background: #e7ecff; }
+  h2 { font-size: 1.05rem; margin: 18px 0 6px; }
+  .r { padding: 4px 10px; border-radius: 6px; margin: 2px 0; font-size: .92rem; }
+  .pass { color: #2b8a3e; } .fail { color: #c92a2a; background: #fdecec; } .warn { color: #8a5a00; background: #fff6e0; }
+  code { direction: ltr; unicode-bidi: embed; font-family: Consolas, monospace; }
+  iframe { display: none; }
+</style>
+</head>
+<body>
+<h1>🧪 בדיקת שיעורים</h1>
+<p class="sub">הדף הזה מריץ את כל השיעורים שב-index.html ובודק אותם: מבנה, חידון, ושכל תרגיל מקבל פתרון נכון ודוחה טעויות נפוצות. צריך לפתוח אותו דרך השרת המקומי (http://localhost:8765/selftest.html).</p>
+<div id="sum" class="sum run">מריץ בדיקות... (טעינת Python לוקחת כמה שניות)</div>
+<div id="log"></div>
+<iframe id="app" src="index.html"></iframe>
+
+<script>
+// ===== פתרונות מופת לכל תרגיל =====
+// ok = פתרון שחייב לעבור. bad = טעויות נפוצות שחייבות להיכשל (בלי שהבדיקה תקרוס).
+// answers = מה "המשתמש" מקליד בתיבות של input.
+// כל שיעור חדש ב-index.html חייב לקבל כאן רשומה, אחרת הבדיקה נכשלת.
+const SOLUTIONS = {
+  print: [
+    { ok: [{ code: 'print("Lali")' }, { code: 'print("נועה")' }],
+      bad: [{ code: 'print()' }, { code: 'print(Lali)' }] },
+    { ok: [{ code: 'print(7 * 6)' }, { code: 'print(7*6)' }],
+      bad: [{ code: 'print(42)' }, { code: 'print("7 * 6")' }, { code: 'print(7 + 6)' }] },
+    { ok: [{ code: 'print("Python")\nprint(10 - 3)' }],
+      bad: [{ code: 'print("Python")' }, { code: 'print("Python")\nprint(7)' }, { code: 'print("python")\nprint(10 - 3)' }] }
+  ],
+  variables: [
+    { ok: [{ code: 'name = "Lali"\nprint(name)' }],
+      bad: [{ code: 'name = "Lali"\nprint("name")' }, { code: 'print("Lali")' }] },
+    { ok: [{ code: 'width = 8\nheight = 5\nprint(width * height)' }, { code: 'width = 8\nheight = 5\nprint(height * width)' }],
+      bad: [{ code: 'width = 8\nheight = 5\nprint(40)' }, { code: 'width = 8\nheight = 5\nprint(width + height)' }] },
+    { ok: [{ code: 'points = 0\npoints = points + 10\npoints = points + 10\nprint("ניקוד:", points)' }],
+      bad: [{ code: 'points = 0\npoints = points + 10\nprint("ניקוד:", points)' },
+            { code: 'points = 0\npoints = points + 10\npoints = points + 10\nprint("ניקוד: points")' },
+            { code: 'print("ניקוד: 20")' }] }
+  ],
+  input: [
+    { ok: [{ code: 'name = input("What is your name? ")\nprint("Hello", name)', answers: ["Lali"] },
+           { code: 'name = input("What is your name?")\nprint("Hello" , name)', answers: ["Dana"] }],
+      bad: [{ code: 'name = input("Name? ")\nprint("Hello", "name")', answers: ["Lali"] },
+            { code: 'print("Hello Lali")' }] },
+    { ok: [{ code: 'n = int(input("Number? "))\nprint(n * 2)', answers: ["7"] },
+           { code: 'n = input("Number? ")\nprint(int(n) * 2)', answers: ["12"] }],
+      bad: [{ code: 'n = input("Number? ")\nprint(n * 2)', answers: ["7"] },
+            { code: 'n = int(input("Number? "))\nprint(n * 2)', answers: ["abc"] },
+            { code: 'n = input("Number? ")\nprint(n + 1)', answers: ["7"] }] },
+    { ok: [{ code: 'name = input("Name? ")\nage = int(input("Age? "))\nprint(name, "will be", age + 1, "next year")', answers: ["Dana", "30"] }],
+      bad: [{ code: 'name = input("Name? ")\nage = input("Age? ")\nprint(name, "will be", age + "1", "next year")', answers: ["Dana", "30"] },
+            { code: 'name = input("Name? ")\nprint(name, "will be 31 next year")', answers: ["Dana"] }] }
+  ],
+  if: [
+    { ok: [{ code: 'age = int(input("Age? "))\nif age >= 18:\n    print("Adult")\nelse:\n    print("Child")', answers: ["30"] },
+           { code: 'age = int(input("Age? "))\nif age >= 18:\n    print("Adult")\nelse:\n    print("Child")', answers: ["18"] },
+           { code: 'age = int(input("Age? "))\nif age >= 18:\n    print("Adult")\nelse:\n    print("Child")', answers: ["9"] }],
+      bad: [{ code: 'age = int(input("Age? "))\nif age > 18:\n    print("Adult")\nelse:\n    print("Child")', answers: ["18"] },
+            { code: 'age = input("Age? ")\nif age >= 18:\n    print("Adult")\nelse:\n    print("Child")', answers: ["30"] },
+            { code: 'age = int(input("Age? "))\nif age >= 18:\n    print("Adult")', answers: ["30"] },
+            { code: 'age = int(input("Age? "))\nif age >= 18\n    print("Adult")\nelse:\n    print("Child")', answers: ["30"] }] },
+    { ok: [{ code: 'password = input("Password? ")\nif password == "python123":\n    print("Welcome")\nelse:\n    print("Wrong password")', answers: ["python123"] },
+           { code: 'password = input("Password? ")\nif password == "python123":\n    print("Welcome")\nelse:\n    print("Wrong password")', answers: ["1234"] }],
+      bad: [{ code: 'password = input("Password? ")\nif password != "python123":\n    print("Welcome")\nelse:\n    print("Wrong password")', answers: ["python123"] },
+            { code: 'password = input("Password? ")\nif password = "python123":\n    print("Welcome")\nelse:\n    print("Wrong password")', answers: ["python123"] }] },
+    { ok: [{ code: 'price = int(input("Price? "))\nif price >= 100:\n    price = price - 20\nprint("Final price:", price)', answers: ["150"] },
+           { code: 'price = int(input("Price? "))\nif price >= 100:\n    price = price - 20\nprint("Final price:", price)', answers: ["60"] },
+           { code: 'price = int(input("Price? "))\nif price >= 100:\n    price = price - 20\nprint("Final price:", price)', answers: ["100"] }],
+      bad: [{ code: 'price = int(input("Price? "))\nif price >= 100:\n    price = price - 20\n    print("Final price:", price)', answers: ["60"] },
+            { code: 'price = int(input("Price? "))\nif price > 100:\n    price = price - 20\nprint("Final price:", price)', answers: ["100"] }] }
+  ],
+  for: [
+    { ok: [{ code: 'for i in range(5):\n    print("Python is fun")' }],
+      bad: [{ code: 'for i in range(4):\n    print("Python is fun")' },
+            { code: 'print("Python is fun")\nprint("Python is fun")\nprint("Python is fun")\nprint("Python is fun")\nprint("Python is fun")' }] },
+    { ok: [{ code: 'for i in range(1, 11):\n    print(i)' }],
+      bad: [{ code: 'for i in range(10):\n    print(i)' }, { code: 'for i in range(1, 10):\n    print(i)' }] },
+    { ok: [{ code: 'for i in range(1, 11):\n    if i != 5:\n        print(i)' }],
+      bad: [{ code: 'for i in range(1, 11):\n    if i == 5:\n        print(i)' },
+            { code: 'for i in range(1, 11):\n    if i != 5:\n        print(i)\n    print(i)' },
+            { code: 'for i in range(1, 11):\n    print(i)' },
+            { code: 'for i in range(1, 11):\n    if i > 5 or i < 5:\n        print(i)' }] },
+    { ok: [{ code: 'n = int(input("Number? "))\nfor i in range(1, 11):\n    print(n, "x", i, "=", n * i)', answers: ["7"] }],
+      bad: [{ code: 'n = int(input("Number? "))\nfor i in range(10):\n    print(n, "x", i, "=", n * i)', answers: ["7"] },
+            { code: 'n = input("Number? ")\nfor i in range(1, 11):\n    print(n, "x", i, "=", n * i)', answers: ["7"] }] }
+  ],
+  while: [
+    { ok: [{ code: 'count = 5\nwhile count > 0:\n    print(count)\n    count = count - 1\nprint("Go!")' }],
+      bad: [{ code: 'count = 5\nwhile count > 0:\n    print(count)\n    count = count - 1\n    print("Go!")' },
+            { code: 'count = 5\nwhile count > 0:\n    print(count)\nprint("Go!")' }] },
+    { ok: [{ code: 'n = 1\nwhile n < 100:\n    print(n)\n    n = n * 2' }],
+      bad: [{ code: 'n = 1\nwhile n < 100:\n    n = n * 2\n    print(n)' }] },
+    { ok: [{ code: 'money = 0\nmonths = 0\nwhile money < 1000:\n    money = money + 250\n    months = months + 1\nprint("Months:", months)' }],
+      bad: [{ code: 'money = 0\nmonths = 0\nwhile money <= 1000:\n    money = money + 250\n    months = months + 1\nprint("Months:", months)' },
+            { code: 'money = 0\nmonths = 0\nwhile money < 1000:\n    money = money + 250\n    months = months + 1\n    print("Months:", months)' }] }
+  ],
+  lists: [
+    { ok: [{ code: 'colors = ["red", "green", "blue"]\nprint(colors[0])\nprint(colors[-1])' },
+           { code: 'colors = ["red", "green", "blue"]\nprint(colors[0])\nprint(colors[2])' }],
+      bad: [{ code: 'colors = ["red", "green", "blue"]\nprint(colors[1])\nprint(colors[2])' },
+            { code: 'colors = ["red", "green", "blue"]\nprint("red")\nprint("blue")' },
+            { code: 'colors = ["red", "green", "blue"]\nprint(colors[0])\nprint(colors[3])' }] },
+    { ok: [{ code: 'items = []\nitems.append("milk")\nitems.append("bread")\nitems.append("eggs")\nfor item in items:\n    print(item)\nprint("Total:", len(items))' }],
+      bad: [{ code: 'items = ["milk", "bread", "eggs"]\nfor item in items:\n    print(item)\nprint("Total:", len(items))' },
+            { code: 'items = []\nitems.append("milk")\nitems.append("bread")\nitems.append("eggs")\nfor item in items:\n    print(item)\n    print("Total:", len(items))' }] },
+    { ok: [{ code: 'grades = [90, 75, 100, 60]\ntotal = 0\nfor g in grades:\n    total = total + g\nprint("Average:", total / len(grades))' }],
+      bad: [{ code: 'grades = [90, 75, 100, 60]\ntotal = 0\nfor g in grades:\n    total = total + g\nprint("Average:", total // len(grades))' },
+            { code: 'grades = [90, 75, 100, 60]\ntotal = 0\nfor g in grades:\n    total = total + g\n    print("Average:", total / len(grades))' }] }
+  ],
+  functions: [
+    { ok: [{ code: 'def say_hi():\n    print("Hi!")\n\nsay_hi()\nsay_hi()\nsay_hi()' }],
+      bad: [{ code: 'def say_hi():\n    print("Hi!")' },
+            { code: 'def say_hi():\n    print("Hi!")\n    say_hi()' },
+            { code: 'say_hi()\ndef say_hi():\n    print("Hi!")' }] },
+    { ok: [{ code: 'def square(n):\n    return n * n\n\nprint(square(4))\nprint(square(9))' }],
+      bad: [{ code: 'def square(n):\n    print(n * n)\n\nprint(square(4))\nprint(square(9))' },
+            { code: 'def square(n):\n    return n * 2\n\nprint(square(4))\nprint(square(9))' }] },
+    { ok: [{ code: 'def result(score):\n    if score >= 60:\n        return "Pass"\n    else:\n        return "Fail"\n\nscores = [95, 40, 70, 55]\nfor s in scores:\n    print(s, result(s))' }],
+      bad: [{ code: 'def result(score):\n    if score >= 60:\n        return "Pass"\n\nscores = [95, 40, 70, 55]\nfor s in scores:\n    print(s, result(s))' },
+            { code: 'def result(score):\n    if score > 60:\n        return "Pass"\n    else:\n        return "Fail"\n\nscores = [95, 40, 70, 55, 60]\nfor s in scores:\n    print(s, result(s))' }] }
+  ],
+  project1: [
+    { ok: [{ code: 'expenses = []\nanswer = ""\nwhile answer != "done":\n    answer = input("Expense? ")\n    if answer != "done":\n        expenses.append(int(answer))\nprint(expenses)', answers: ["50", "20", "30", "done"] }],
+      bad: [{ code: 'expenses = []\nanswer = ""\nwhile answer != "done":\n    answer = input("Expense? ")\n    expenses.append(answer)\nprint(expenses)', answers: ["50", "20", "done"] },
+            { code: 'expenses = []\nanswer = ""\nwhile answer != "done":\n    answer = input("Expense? ")\n    if answer != "done":\n        expenses.append(answer)\nprint(expenses)', answers: ["50", "20", "done"] },
+            { code: 'expenses = []\nanswer = ""\nwhile answer != "done":\n    answer = input("Expense? ")\n    if answer != "done":\n        expenses.append(int(answer))', answers: ["50", "done"] }] },
+    { ok: [{ code: 'def total(expenses):\n    s = 0\n    for e in expenses:\n        s = s + e\n    return s\n\nexpenses = [50, 20, 30]\nprint(total(expenses))' }],
+      bad: [{ code: 'def total(expenses):\n    s = 0\n    for e in expenses:\n        s = s + e\n        return s\n\nexpenses = [50, 20, 30]\nprint(total(expenses))' },
+            { code: 'def total(expenses):\n    s = 0\n    for e in expenses:\n        s = s + e\n    print(s)\n\nexpenses = [50, 20, 30]\nprint(total(expenses))' }] },
+    { ok: [{ code: 'def biggest(expenses):\n    big = 0\n    for e in expenses:\n        if e > big:\n            big = e\n    return big\n\nexpenses = [50, 120, 30]\nprint(biggest(expenses))' }],
+      bad: [{ code: 'def biggest(expenses):\n    big = 1000\n    for e in expenses:\n        if e < big:\n            big = e\n    return big\n\nexpenses = [50, 120, 30]\nprint(biggest(expenses))' },
+            { code: 'def biggest(expenses):\n    big = 0\n    for e in expenses:\n        if e > big:\n            big = e\n\nexpenses = [50, 120, 30]\nprint(biggest(expenses))' }] },
+    { ok: [{ code: 'def total(expenses):\n    s = 0\n    for e in expenses:\n        s = s + e\n    return s\n\nexpenses = [40, 120, 20]\ndef average(expenses):\n    return total(expenses) / len(expenses)\n\nprint(average(expenses))' }],
+      bad: [{ code: 'def total(expenses):\n    s = 0\n    for e in expenses:\n        s = s + e\n    return s\n\nexpenses = [40, 120, 20]\ndef average(expenses):\n    return total(expenses) // len(expenses)\n\nprint(average(expenses))' },
+            { code: 'def total(expenses):\n    s = 0\n    for e in expenses:\n        s = s + e\n    return s\n\nexpenses = [40, 120, 20]\ndef average(expenses):\n    print(total(expenses) / len(expenses))\n\nprint(average(expenses))' }] },
+    { ok: [{ code: 'def total(expenses):\n    s = 0\n    for e in expenses:\n        s = s + e\n    return s\n\ndef biggest(expenses):\n    big = 0\n    for e in expenses:\n        if e > big:\n            big = e\n    return big\n\ndef average(expenses):\n    return total(expenses) / len(expenses)\n\nbudget = int(input("Budget? "))\nexpenses = []\nanswer = ""\nwhile answer != "done":\n    answer = input("Expense? ")\n    if answer != "done":\n        expenses.append(int(answer))\n\nprint("Total:", total(expenses))\nprint("Biggest:", biggest(expenses))\nprint("Average:", average(expenses))\nif total(expenses) > budget:\n    print("Over budget!")\nelse:\n    print("OK")', answers: ["300", "50", "120", "30", "done"] },
+           { code: 'def total(expenses):\n    s = 0\n    for e in expenses:\n        s = s + e\n    return s\n\ndef biggest(expenses):\n    big = 0\n    for e in expenses:\n        if e > big:\n            big = e\n    return big\n\ndef average(expenses):\n    return total(expenses) / len(expenses)\n\nbudget = int(input("Budget? "))\nexpenses = []\nanswer = ""\nwhile answer != "done":\n    answer = input("Expense? ")\n    if answer != "done":\n        expenses.append(int(answer))\n\nprint("Total:", total(expenses))\nprint("Biggest:", biggest(expenses))\nprint("Average:", average(expenses))\nif total(expenses) > budget:\n    print("Over budget!")\nelse:\n    print("OK")', answers: ["100", "40", "120", "20", "done"] }],
+      bad: [{ code: 'def total(expenses):\n    s = 0\n    for e in expenses:\n        s = s + e\n    return s\n\ndef biggest(expenses):\n    big = 0\n    for e in expenses:\n        if e > big:\n            big = e\n    return big\n\ndef average(expenses):\n    return total(expenses) / len(expenses)\n\nbudget = int(input("Budget? "))\nexpenses = []\nanswer = ""\nwhile answer != "done":\n    answer = input("Expense? ")\n    if answer != "done":\n        expenses.append(int(answer))\n\nprint("Total:", total(expenses))\nprint("Biggest:", biggest(expenses))\nprint("Average:", average(expenses))\nif total(expenses) < budget:\n    print("Over budget!")\nelse:\n    print("OK")', answers: ["300", "50", "120", "30", "done"] },
+            { code: 'def total(expenses):\n    s = 0\n    for e in expenses:\n        s = s + e\n    return s\n\ndef biggest(expenses):\n    big = 0\n    for e in expenses:\n        if e > big:\n            big = e\n    return big\n\ndef average(expenses):\n    return total(expenses) / len(expenses)\n\nbudget = int(input("Budget? "))\nexpenses = []\nanswer = ""\nwhile answer != "done":\n    answer = input("Expense? ")\n    if answer != "done":\n        expenses.append(int(answer))\n\nprint("Total:", total(expenses))\nprint("Average:", average(expenses))', answers: ["300", "50", "120", "30", "done"] }] }
+  ],
+  project2: [
+    {
+      "ok": [
+        {
+          "code": "def tip(bill):\n    return bill * 10 / 100\n\ntotal = 200 + tip(200)\nprint(\"Total:\", total)"
+        }
+      ],
+      "bad": [
+        {
+          "code": "def tip(bill):\n    print(bill * 10 / 100)\n\ntotal = 200 + tip(200)\nprint(\"Total:\", total)"
+        },
+        {
+          "code": "def tip(bill):\n    print(bill * 10 / 100)\n    return bill * 10 / 100\n\ntotal = 200 + tip(200)\nprint(\"Total:\", total)"
+        },
+        {
+          "code": "print(\"Total: 220.0\")"
+        }
+      ]
+    },
+    {
+      "ok": [
+        {
+          "code": "def add_tip(bill, percent):\n    return bill + bill * percent / 100\n\nprint(add_tip(200, 10))\nprint(add_tip(80, 25))"
+        },
+        {
+          "code": "def add_tip(bill, percent):\n    return bill * (1 + percent / 100)\n\nprint(add_tip(200, 10))\nprint(add_tip(80, 25))"
+        }
+      ],
+      "bad": [
+        {
+          "code": "def add_tip(bill, percent):\n    return bill * percent / 100\n\nprint(add_tip(200, 10))\nprint(add_tip(80, 25))"
+        },
+        {
+          "code": "def add_tip(bill, percent):\n    return bill + bill * percent / 100\n\nadd_tip(200, 10)\nadd_tip(80, 25)"
+        },
+        {
+          "code": "def add_tip(bill, percent):\n    print(bill + bill * percent / 100)\n\nprint(add_tip(200, 10))\nprint(add_tip(80, 25))"
+        }
+      ]
+    },
+    {
+      "ok": [
+        {
+          "code": "def add_tip(bill, percent):\n    return bill + bill * percent / 100\n\ndef split(total, people):\n    return total / people\n\ntotal = add_tip(200, 10)\nprint(split(total, 4))"
+        },
+        {
+          "code": "def add_tip(bill, percent):\n    return bill + bill * percent / 100\n\ndef split(total, people):\n    return total / people\n\nprint(split(add_tip(200, 10), 4))"
+        }
+      ],
+      "bad": [
+        {
+          "code": "def add_tip(bill, percent):\n    return bill + bill * percent / 100\n\ndef split(total, people):\n    return total / people\n\ntotal = add_tip(200, 10)\nprint(split(200, 4))"
+        },
+        {
+          "code": "def add_tip(bill, percent):\n    return bill + bill * percent / 100\n\ndef split(total, people):\n    print(total / people)\n\nprint(split(add_tip(200, 10), 4))"
+        }
+      ]
+    },
+    {
+      "ok": [
+        {
+          "code": "def count_missing(paid, share):\n    count = 0\n    for p in paid:\n        if p < share:\n            count = count + 1\n    return count\n\npaid = [55, 40, 60, 50]\nprint(count_missing(paid, 55))"
+        }
+      ],
+      "bad": [
+        {
+          "code": "def count_missing(paid, share):\n    count = 0\n    for p in paid:\n        if p <= share:\n            count = count + 1\n    return count\n\npaid = [55, 40, 60, 50]\nprint(count_missing(paid, 55))"
+        },
+        {
+          "code": "def count_missing(paid, share):\n    count = 0\n    for p in paid:\n        if p > share:\n            count = count + 1\n    return count\n\npaid = [55, 40, 60, 50]\nprint(count_missing(paid, 55))"
+        },
+        {
+          "code": "def count_missing(paid, share):\n    count = 0\n    for p in paid:\n        if p < share:\n            count = count + 1\n        return count\n\npaid = [55, 40, 60, 50]\nprint(count_missing(paid, 55))"
+        }
+      ]
+    },
+    {
+      "ok": [
+        {
+          "code": "def add_tip(bill, percent):\n    return bill + bill * percent / 100\n\ndef split(total, people):\n    return total / people\n\ndef count_missing(paid, share):\n    count = 0\n    for p in paid:\n        if p < share:\n            count = count + 1\n    return count\n\nbill = int(input(\"Bill? \"))\npercent = int(input(\"Tip percent? \"))\npeople = int(input(\"People? \"))\npaid = []\nfor i in range(people):\n    paid.append(int(input(\"Paid? \")))\ntotal = add_tip(bill, percent)\nshare = split(total, people)\nmissing = count_missing(paid, share)\nprint(\"Total:\", total)\nprint(\"Each:\", share)\nprint(\"Missing:\", missing)\nif missing == 0:\n    print(\"All paid\")\nelse:\n    print(\"Not finished\")",
+          "answers": [
+            "200",
+            "10",
+            "4",
+            "55",
+            "40",
+            "60",
+            "50"
+          ]
+        },
+        {
+          "code": "def add_tip(bill, percent):\n    return bill + bill * percent / 100\n\ndef split(total, people):\n    return total / people\n\ndef count_missing(paid, share):\n    count = 0\n    for p in paid:\n        if p < share:\n            count = count + 1\n    return count\n\nbill = int(input(\"Bill? \"))\npercent = int(input(\"Tip percent? \"))\npeople = int(input(\"People? \"))\npaid = []\nfor i in range(people):\n    paid.append(int(input(\"Paid? \")))\ntotal = add_tip(bill, percent)\nshare = split(total, people)\nmissing = count_missing(paid, share)\nprint(\"Total:\", total)\nprint(\"Each:\", share)\nprint(\"Missing:\", missing)\nif missing == 0:\n    print(\"All paid\")\nelse:\n    print(\"Not finished\")",
+          "answers": [
+            "100",
+            "15",
+            "3",
+            "40",
+            "40",
+            "50"
+          ]
+        },
+        {
+          "code": "def add_tip(bill, percent):\n    return bill * (1 + percent / 100)\n\ndef split(total, people):\n    return total / people\n\ndef count_missing(paid, share):\n    count = 0\n    for p in paid:\n        if p < share:\n            count = count + 1\n    return count\n\nbill = int(input(\"Bill? \"))\npercent = int(input(\"Tip percent? \"))\npeople = int(input(\"People? \"))\npaid = []\nfor i in range(people):\n    paid.append(int(input(\"Paid? \")))\ntotal = add_tip(bill, percent)\nshare = split(total, people)\nmissing = count_missing(paid, share)\nprint(\"Total:\", total)\nprint(\"Each:\", share)\nprint(\"Missing:\", missing)\nif missing == 0:\n    print(\"All paid\")\nelse:\n    print(\"Not finished\")",
+          "answers": [
+            "200",
+            "10",
+            "4",
+            "55",
+            "40",
+            "60",
+            "50"
+          ]
+        }
+      ],
+      "bad": [
+        {
+          "code": "def add_tip(bill, percent):\n    return bill + bill * percent / 100\n\ndef split(total, people):\n    return total / people\n\ndef count_missing(paid, share):\n    count = 0\n    for p in paid:\n        if p < share:\n            count = count + 1\n    return count\n\nbill = int(input(\"Bill? \"))\npercent = int(input(\"Tip percent? \"))\npeople = int(input(\"People? \"))\npaid = []\nfor i in range(people):\n    paid.append(int(input(\"Paid? \")))\ntotal = add_tip(bill, percent)\nshare = split(total, people)\nmissing = count_missing(paid, share)\nprint(\"Total:\", total)\nprint(\"Each:\", share)\nprint(\"Missing:\", missing)\nif missing > 0:\n    print(\"All paid\")\nelse:\n    print(\"Not finished\")",
+          "answers": [
+            "200",
+            "10",
+            "4",
+            "55",
+            "40",
+            "60",
+            "50"
+          ]
+        },
+        {
+          "code": "def add_tip(bill, percent):\n    return bill + bill * percent / 100\n\ndef split(total, people):\n    return total / people\n\ndef count_missing(paid, share):\n    count = 0\n    for p in paid:\n        if p < share:\n            count = count + 1\n    return count\n\nbill = int(input(\"Bill? \"))\npercent = int(input(\"Tip percent? \"))\npeople = int(input(\"People? \"))\npaid = []\nfor i in range(2):\n    paid.append(int(input(\"Paid? \")))\ntotal = add_tip(bill, percent)\nshare = split(total, people)\nmissing = count_missing(paid, share)\nprint(\"Total:\", total)\nprint(\"Each:\", share)\nprint(\"Missing:\", missing)\nif missing == 0:\n    print(\"All paid\")\nelse:\n    print(\"Not finished\")",
+          "answers": [
+            "200",
+            "10",
+            "4",
+            "55",
+            "40",
+            "60",
+            "50"
+          ]
+        },
+        {
+          "code": "def add_tip(bill, percent):\n    return bill + bill * percent / 100\n\ndef split(total, people):\n    return total / people\n\ndef count_missing(paid, share):\n    count = 0\n    for p in paid:\n        if p < share:\n            count = count + 1\n    return count\n\nbill = int(input(\"Bill? \"))\npercent = int(input(\"Tip percent? \"))\npeople = int(input(\"People? \"))\npaid = []\nfor i in range(people):\n    paid.append(int(input(\"Paid? \")))\ntotal = add_tip(bill, percent)\nprint(\"Total:\", total)",
+          "answers": [
+            "200",
+            "10",
+            "4",
+            "55",
+            "40",
+            "60",
+            "50"
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+const log = document.getElementById("log");
+let fails = 0, warns = 0, passes = 0;
+function row(kind, text) {
+  const d = document.createElement("div");
+  d.className = "r " + kind;
+  d.innerHTML = (kind === "pass" ? "✔ " : kind === "warn" ? "⚠ " : "✘ ") + text;
+  log.appendChild(d);
+  if (kind === "pass") passes++; else if (kind === "warn") warns++; else fails++;
+}
+const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const short = code => `<code>${esc(code.replace(/\n/g, " ⏎ "))}</code>`;
+
+// אותו חיפוש שהאפליקציה עושה כדי להציג תיבות input
+const countInputs = code => [...code.matchAll(/\binput\s*\(\s*(?:(["'])(.*?)\1)?/g)].length;
+// input בשורה מוזחת (בתוך לולאה) יכול לקבל כמה תשובות, ולכן שם לא משווים את המספר
+const inputInLoop = code => /^[ \t]+.*\binput\s*\(/m.test(code);
+
+async function runOne(win, lesson, xi, sol) {
+  win.tutorAnswers = sol.answers || [];
+  const r = await win.eval("runCode")(sol.code);
+  if (r.error) return { ok: false, msg: "שגיאת Python: " + r.error.raw, error: true };
+  return lesson.exercises[xi].check(r.lines, sol.code, win.tutorTyped || []);
+}
+
+async function main() {
+  const frame = document.getElementById("app");
+  await new Promise(res => frame.complete ? res() : frame.addEventListener("load", res));
+  const win = frame.contentWindow;
+  let LESSONS;
+  try { LESSONS = win.eval("LESSONS"); } catch (e) { row("fail", "לא הצלחתי לקרוא את LESSONS מ-index.html: " + esc(e)); return finish(); }
+
+  // ---- מבנה כללי ----
+  log.insertAdjacentHTML("beforeend", "<h2>מבנה כללי</h2>");
+  const ids = LESSONS.map(l => l.id);
+  if (new Set(ids).size !== ids.length) row("fail", "יש שני שיעורים עם אותו id"); else row("pass", `${LESSONS.length} שיעורים, כל ה-id שונים`);
+  for (const id of Object.keys(SOLUTIONS)) if (!ids.includes(id)) row("warn", `יש פתרונות לשיעור <code>${id}</code> שלא קיים ב-index.html`);
+
+  try { await win.eval("getPy")(); row("pass", "Python (Pyodide) נטען"); }
+  catch (e) { row("fail", "Python לא נטען. צריך חיבור לאינטרנט."); return finish(); }
+
+  // ---- מנוע ההרצה ----
+  const run = win.eval("runCode");
+  win.tutorAnswers = [];
+  let r = await run("while True:\n    pass");
+  r.error && /InfiniteLoopError/.test(r.error.raw) ? row("pass", "לולאה אינסופית נעצרת עם הודעה") : row("fail", "לולאה אינסופית לא נעצרה כמו שצריך");
+  await run("secret_value = 1");
+  r = await run("print(secret_value)");
+  r.error && /NameError/.test(r.error.raw) ? row("pass", "כל הרצה מתחילה נקייה (משתנים מהרצה קודמת לא נשארים)") : row("fail", "משתנים מהרצה קודמת נשארו");
+  r = await run('a = input("A? ")\nb = input("B? ")');
+  r.error && /NoMoreInputError/.test(r.error.raw) ? row("pass", "input בלי תשובה נותן הודעה ברורה") : row("fail", "input בלי תשובה לא טופל");
+  r = await run('for i in range(5):\n    if i > 2:\n        print(i)\n    else:\n        print("x")\nprint("end")');
+  !r.error && r.lines.join("|") === "x|x|x|3|4|end" ? row("pass", "קוד מקונן (for + if) רץ נכון") : row("fail", "קוד מקונן לא רץ נכון: " + esc(r.lines.join("|")));
+
+  // ---- נעילה ----
+  try {
+    const P = win.eval("P"), saved = JSON.stringify(P.lessons);
+    const logList = win.eval("MASTERED_BY_LOG");
+    if (!Array.isArray(logList) || logList.some(id => !LESSONS.some(l => l.id === id)))
+      row("fail", "MASTERED_BY_LOG מכיל id של שיעור שלא קיים");
+    else row("pass", `שיעורים שנשלטו לפי היומן: ${logList.length ? logList.join(", ") : "אין"}`);
+    win.eval("MASTERED_BY_LOG = []");
+    for (const k of Object.keys(P.lessons)) delete P.lessons[k];
+    const unlocked = LESSONS.map((_, i) => win.eval("isUnlocked")(i));
+    let ok = unlocked[0] && unlocked.slice(1).every(u => !u);
+    P.lessons[LESSONS[0].id] = { quiz: {}, ex: {}, confused: [], done: true, mastered: true };
+    ok = ok && win.eval("isUnlocked")(1) && (LESSONS.length < 3 || !win.eval("isUnlocked")(2));
+    Object.assign(P.lessons, JSON.parse(saved)); for (const k of Object.keys(P.lessons)) if (!(k in JSON.parse(saved))) delete P.lessons[k];
+    win.eval("MASTERED_BY_LOG = " + JSON.stringify(logList));
+    ok ? row("pass", "נעילה: רק שיעור 1 פתוח בהתחלה, ושליטה פותחת את הבא") : row("fail", "הנעילה לא עובדת כמו שצריך");
+  } catch (e) { row("fail", "בדיקת הנעילה קרסה: " + esc(e)); }
+  // ---- תרגול שאינו חובה, ורמזים בשני שלבים ----
+  try {
+    const logList = win.eval("MASTERED_BY_LOG"), saved = JSON.stringify(win.eval("P").lessons);
+    const li = LESSONS.findIndex(l => l.id === "project2"), pre = LESSONS.filter(l => !l.optional && l.id !== "project2").map(l => l.id);
+    win.eval("P").lessons = {};
+    win.eval("MASTERED_BY_LOG = " + JSON.stringify(pre));
+    win.eval("isUnlocked")(li) ? row("pass", "הפרויקט החדש נפתח גם כשתרגול לא חובה עוד לא נשלט") : row("fail", "תרגול לא חובה נועל את הפרויקט החדש");
+    win.eval("startLesson")(li);
+    win.eval("cur.i = cur.steps.findIndex(s => s.kind === 'ex'); render(); showHint()");
+    const d = win.document, sc = () => win.eval("score")(LESSONS[li]), x = LESSONS[li].exercises[0];
+    const one = d.getElementById("hint").textContent.includes(x.nudge) && sc().hints === 1 && sc().shown === 0;
+    win.eval("showHint()");
+    const two = d.getElementById("hint").textContent.includes(x.hint) && sc().hints === 1 && sc().shown === 1;
+    one && two ? row("pass", "רמז בשני שלבים: קודם כיוון, ורק אז הפתרון") : row("fail", "הרמז בשני שלבים לא עובד");
+    win.eval("P").lessons = JSON.parse(saved); win.eval("save()"); win.eval("home()");
+    win.eval("MASTERED_BY_LOG = " + JSON.stringify(logList));
+  } catch (e) { row("fail", "בדיקת הרמזים קרסה: " + esc(e)); }
+  // מכאן והלאה הבדיקות צריכות להיכנס לכל שיעור, אז פותחים את הנעילה בתוך דף הבדיקה בלבד
+  win.eval("isUnlocked = () => true");
+
+  for (const l of LESSONS) {
+    log.insertAdjacentHTML("beforeend", `<h2>${esc(l.title)} <code>(${l.id})</code></h2>`);
+
+    // ---- הסברים ----
+    if (!l.explain?.length) row("fail", "אין הסברים");
+    l.explain.forEach((e, i) => {
+      const d = document.createElement("div"); d.innerHTML = e.html;
+      if (!e.title || !d.textContent.trim()) row("fail", `הסבר ${i + 1} ריק`);
+      else if (/undefined|\$\{/.test(d.textContent)) row("fail", `הסבר ${i + 1}: נשאר בטקסט undefined או \${`);
+    });
+    row("pass", `${l.explain.length} הסברים תקינים`);
+
+    // ---- חידון ----
+    let quizOk = true, nAlts = 0;
+    l.quiz.flatMap((q0, i) => [q0, ...(q0.alts || []).map((a, k) => (nAlts++, { tag: q0.tag, ...a, _label: `${i + 1} (גרסה ${k + 2})` }))]
+      .map(q => [q, l.quiz.indexOf(q) >= 0 ? l.quiz.indexOf(q) : q._label])).forEach(([q, i]) => {
+      const problems = [];
+      if (!q.q) problems.push("חסר טקסט שאלה");
+      if (!Array.isArray(q.opts) || q.opts.length < 2) problems.push("פחות משתי אפשרויות");
+      else {
+        if (!(q.a >= 0 && q.a < q.opts.length)) problems.push(`התשובה הנכונה (a=${q.a}) מחוץ לטווח`);
+        if (new Set(q.opts).size !== q.opts.length) problems.push("יש שתי אפשרויות זהות");
+      }
+      if (!q.tag) problems.push("חסר tag (נושא לחיזוק)");
+      if (!q.why) problems.push("חסר הסבר why");
+      if (problems.length) { quizOk = false; row("fail", `שאלה ${typeof i === "number" ? i + 1 : i}: ${problems.join(", ")}`); }
+    });
+    if (quizOk) row("pass", `${l.quiz.length} שאלות חידון תקינות${nAlts ? ` (ועוד ${nAlts} גרסאות חלופיות)` : ""}`);
+    // ערבוב: מתחילים את השיעור כמה פעמים ובודקים שהתשובה הנכונה לא תמיד באותו מקום
+    try {
+      const li = LESSONS.indexOf(l), seen = l.quiz.map(() => new Set());
+      let badOrder = false;
+      for (let t = 0; t < 25; t++) {
+        win.eval("startLesson")(li);
+        const steps = win.eval("cur").steps.filter(s => s.kind === "quiz");
+        steps.forEach(s => {
+          const q = s.q || l.quiz[s.i];
+          if (!s.order || [...s.order].sort().join() !== q.opts.map((_, k) => k).join()) badOrder = true;
+          else seen[s.i].add(s.order.indexOf(q.a));
+        });
+      }
+      win.eval("home")();
+      if (badOrder) row("fail", "סדר האפשרויות בחידון לא תקין (חסרות או כפולות)");
+      else if (seen.some(s => s.size < 2)) row("fail", "התשובה הנכונה מופיעה תמיד באותו מקום. הערבוב לא עובד");
+      else row("pass", "סדר התשובות בחידון מתערבב בכל פעם");
+    } catch (e) { row("fail", "בדיקת הערבוב קרסה: " + esc(e)); }
+
+    // ---- תרגילים ----
+    const sols = SOLUTIONS[l.id];
+    if (!sols) { row("fail", `אין פתרונות מופת לשיעור הזה ב-selftest.html. צריך להוסיף לפני שמשחררים אותו`); continue; }
+    if (sols.length !== l.exercises.length) row("fail", `יש ${l.exercises.length} תרגילים אבל ${sols.length} רשומות פתרון`);
+    for (let xi = 0; xi < l.exercises.length; xi++) {
+      const x = l.exercises[xi], s = sols[xi];
+      if (!s) continue;
+      if (!x.hint) row("fail", `תרגיל ${xi + 1}: אין רמז`);
+      for (const sol of s.ok) {
+        if (!inputInLoop(sol.code) && countInputs(sol.code) !== (sol.answers || []).length)
+          row("warn", `תרגיל ${xi + 1}: מספר ה-input בקוד שונה ממספר התשובות בפתרון ${short(sol.code)}`);
+        try {
+          const c = await runOne(win, l, xi, sol);
+          c.ok ? row("pass", `תרגיל ${xi + 1}: פתרון נכון עבר ${short(sol.code)}`)
+               : row("fail", `תרגיל ${xi + 1}: פתרון נכון נדחה! ${short(sol.code)} → ${esc(c.msg)}`);
+        } catch (e) { row("fail", `תרגיל ${xi + 1}: הבדיקה קרסה על ${short(sol.code)}: ${esc(e)}`); }
+      }
+      for (const sol of s.bad) {
+        try {
+          const c = await runOne(win, l, xi, sol);
+          if (c.ok) row("fail", `תרגיל ${xi + 1}: טעות התקבלה כנכונה! ${short(sol.code)}`);
+          else if (!c.msg) row("fail", `תרגיל ${xi + 1}: טעות נדחתה בלי הסבר ${short(sol.code)}`);
+          else row("pass", `תרגיל ${xi + 1}: טעות נדחתה ${short(sol.code)} → ${esc(c.msg)}`);
+        } catch (e) { row("fail", `תרגיל ${xi + 1}: הבדיקה קרסה על ${short(sol.code)}: ${esc(e)}`); }
+      }
+    }
+  }
+  finish();
+}
+function finish() {
+  const s = document.getElementById("sum");
+  s.className = "sum " + (fails ? "bad" : "ok");
+  s.textContent = fails ? `✘ ${fails} בעיות, ${warns} אזהרות, ${passes} בדיקות עברו` : `✔ הכול תקין: ${passes} בדיקות עברו${warns ? `, ${warns} אזהרות` : ""}`;
+  window.SELFTEST = { fails, warns, passes };
+}
+main();
+</script>
+</body>
+</html>
