@@ -1,0 +1,2057 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מורה פרטי</title>
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #ffffff; --text: #1d2433; --muted: #5b6477;
+    --accent: #3b5bdb; --accent-soft: #e7ecff; --ok: #2b8a3e; --ok-soft: #e6f6ea;
+    --bad: #c92a2a; --bad-soft: #fdecec; --warn: #b7791f; --warn-soft: #fff6e0;
+    --border: #dfe3ec; --code-bg: #1e2230; --code-text: #e8ecf5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151d; --card: #1b2030; --text: #e7eaf2; --muted: #9aa3b8;
+      --accent: #7b93ff; --accent-soft: #252d4a; --ok: #69db7c; --ok-soft: #1d3324;
+      --bad: #ff8787; --bad-soft: #3a1f22; --warn: #ffd43b; --warn-soft: #3a3220;
+      --border: #2c3348; --code-bg: #0d1017; --code-text: #e8ecf5;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif; font-size: 18px; line-height: 1.65; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.3rem; margin: 0 0 12px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px; margin-bottom: 16px; }
+  .bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
+  .bar > div { height: 100%; background: var(--accent); transition: width .3s; }
+  .kind { display: inline-block; font-size: .8rem; font-weight: 600; color: var(--accent);
+    background: var(--accent-soft); padding: 2px 10px; border-radius: 99px; margin-bottom: 10px; }
+  code, pre, textarea, .out { font-family: Consolas, "Courier New", monospace; }
+  code { background: var(--accent-soft); padding: 1px 6px; border-radius: 5px; direction: ltr; unicode-bidi: embed; }
+  pre { background: var(--code-bg); color: var(--code-text); padding: 12px 14px; border-radius: 10px;
+    direction: ltr; text-align: left; overflow-x: auto; margin: 10px 0; font-size: .95rem; }
+  pre .res { color: #8ce99a; }
+  button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); padding: 8px 16px; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: default; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+  .spacer { flex: 1; }
+  .ghost { background: transparent; color: var(--muted); font-size: .9rem; }
+  .opts { display: grid; gap: 8px; margin-top: 10px; }
+  .opt { text-align: right; padding: 10px 14px; }
+  .opt.ok { background: var(--ok-soft); border-color: var(--ok); }
+  .opt.bad { background: var(--bad-soft); border-color: var(--bad); }
+  .fb { margin-top: 12px; padding: 10px 14px; border-radius: 10px; }
+  .fb.ok { background: var(--ok-soft); } .fb.bad { background: var(--bad-soft); } .fb.warn { background: var(--warn-soft); }
+  textarea { width: 100%; min-height: 120px; direction: ltr; text-align: left; font-size: 1rem;
+    background: var(--code-bg); color: var(--code-text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px; resize: vertical; }
+  .out { direction: ltr; text-align: left; white-space: pre-wrap; background: var(--bg);
+    border: 1px dashed var(--border); border-radius: 10px; padding: 10px 12px; min-height: 44px; margin-top: 10px; }
+  .out .err { color: var(--bad); }
+  .status { font-size: .85rem; color: var(--muted); }
+  .task, .hintbox { white-space: pre-line; }
+  .trace { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: .95rem; }
+  .trace th, .trace td { border: 1px solid var(--border); padding: 6px 8px; text-align: center; }
+  .trace th { background: var(--accent-soft); }
+  .trace td code { background: none; padding: 0; }
+  .trace tr.exit td { background: var(--warn-soft); font-weight: 600; }
+  .inrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; direction: ltr; }
+  .inq { font-family: Consolas, "Courier New", monospace; }
+  .inrow input { font: inherit; flex: 1; min-width: 140px; padding: 6px 10px; border-radius: 8px;
+    border: 1px solid var(--accent); background: var(--card); color: var(--text); }
+  .lesson-item { display: flex; align-items: center; gap: 12px; }
+  .badge { font-size: .8rem; padding: 2px 10px; border-radius: 99px; }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .badge.none { background: var(--accent-soft); color: var(--accent); }
+  .badge.lock { background: var(--border); color: var(--muted); }
+  .big { font-size: 2.2rem; margin: 0; }
+  ul { padding-right: 22px; }
+  .copybox { width: 100%; min-height: 110px; font-family: inherit; direction: rtl; text-align: right;
+    background: var(--bg); color: var(--text); }
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script>
+// ===================== תוכן השיעורים =====================
+// כל שיעור: שלבי הסבר, שאלות חידון, תרגילים. שיעורים חדשים מוסיפים למערך הזה.
+const LESSONS = [
+  {
+    id: "print",
+    title: "שיעור 1: להציג דברים על המסך עם print",
+    minutes: 15,
+    explain: [
+      {
+        title: "מה זה בכלל תוכנית?",
+        html: `<p>תוכנית היא רשימת הוראות שהמחשב מבצע אחת אחרי השנייה, מלמעלה למטה.</p>
+               <p>הפקודה הראשונה שלומדים ב-Python היא <code>print</code>. היא <b>מציגה</b> משהו על המסך.</p>
+<pre>print("שלום")
+<span class="res"># על המסך יופיע:  שלום</span></pre>`
+      },
+      {
+        title: "טקסט תמיד בתוך מירכאות",
+        html: `<p>כשרוצים להציג <b>טקסט</b>, שמים אותו בתוך מירכאות <code>" "</code>. המירכאות אומרות ל-Python: "זה טקסט, תציג אותו כמו שהוא".</p>
+<pre>print("Hello, World!")
+<span class="res"># Hello, World!</span></pre>
+               <p>המירכאות עצמן <b>לא</b> מופיעות על המסך. הן רק מסמנות איפה הטקסט מתחיל ונגמר.</p>`
+      },
+      {
+        title: "מספרים וחישובים: בלי מירכאות",
+        html: `<p>מספרים כותבים <b>בלי</b> מירכאות, ואז Python יודע לחשב איתם:</p>
+<pre>print(2 + 3)      <span class="res"># 5</span>
+print(10 * 4)     <span class="res"># 40</span>
+print(9 - 1)      <span class="res"># 8</span></pre>
+               <p>אבל שימו לב להבדל: אם שמים את החישוב בתוך מירכאות, הוא הופך לטקסט רגיל ולא מחושב!</p>
+<pre>print("2 + 3")    <span class="res"># 2 + 3</span></pre>
+               <p>סימני חשבון: <code>+</code> חיבור, <code>-</code> חיסור, <code>*</code> כפל, <code>/</code> חילוק.</p>`
+      },
+      {
+        title: "כמה שורות, וטעויות נפוצות",
+        html: `<p>כל <code>print</code> מדפיס שורה חדשה:</p>
+<pre>print("שורה ראשונה")
+print("שורה שנייה")</pre>
+               <p>טעויות שכולם עושים בהתחלה (וזה בסדר!):</p>
+               <ul>
+                 <li><code>print(שלום)</code> → שכחנו מירכאות. Python חושב ש"שלום" זה שם של משהו, ומתלונן.</li>
+                 <li><code>Print("שלום")</code> → אות גדולה. ב-Python <code>print</code> נכתב באותיות קטנות בלבד.</li>
+                 <li><code>print "שלום"</code> → שכחנו סוגריים. הדבר שמדפיסים תמיד בתוך <code>( )</code>.</li>
+               </ul>`
+      }
+    ],
+    quiz: [
+      { q: `מה יופיע על המסך?<pre>print("שלום")</pre>`, tag: "טקסט במירכאות",
+        opts: ["שלום", "\"שלום\" (עם המירכאות)", "print שלום", "הודעת שגיאה"], a: 0,
+        why: "המירכאות רק מסמנות שזה טקסט. על המסך מופיע הטקסט עצמו, בלי המירכאות." },
+      { q: `מה יופיע על המסך?<pre>print(4 + 4)</pre>`, tag: "מספרים וחישובים",
+        opts: ["4 + 4", "8", "44", "הודעת שגיאה"], a: 1,
+        why: "בלי מירכאות Python מתייחס לזה כחישוב, ומדפיס את התוצאה: 8." },
+      { q: `מה יופיע על המסך?<pre>print("4 + 4")</pre>`, tag: "מספרים וחישובים",
+        opts: ["8", "4 + 4", "\"8\"", "הודעת שגיאה"], a: 1,
+        why: "בגלל המירכאות זה טקסט, לא חישוב. Python מדפיס אותו בדיוק כמו שהוא: 4 + 4." },
+      { q: "איזו שורה כתובה נכון?", tag: "כתיב נכון של print",
+        opts: ['Print("Hi")', 'print(Hi)', 'print("Hi")', 'print "Hi"'], a: 2,
+        why: "צריך print באותיות קטנות, סוגריים, ומירכאות סביב הטקסט." },
+      { q: `למה השורה הזו גורמת לשגיאה?<pre>print(Python)</pre>`, tag: "טקסט במירכאות",
+        opts: ["כי אסור לכתוב את המילה Python", "כי חסרות מירכאות סביב הטקסט", "כי צריך נקודה בסוף", "היא לא גורמת לשגיאה"], a: 1,
+        why: "בלי מירכאות, Python מחפש משהו שנקרא Python, לא מוצא, ומתלונן. עם מירכאות: print(\"Python\")." }
+    ],
+    exercises: [
+      { title: "הדפיסו את השם שלכם",
+        task: "כתבו שורה אחת שמדפיסה את השם שלכם. (אפשר בעברית או באנגלית)",
+        starter: "",
+        hint: 'זה נראה כך: print("השם שלי") — רק עם השם שלכם בתוך המירכאות.',
+        check: (lines, code) => {
+          if (!lines.join("").trim()) return { ok: false, msg: "התוכנית רצה, אבל לא הודפס כלום. הוסיפו print עם השם בתוך מירכאות." };
+          return { ok: true, msg: "מעולה! הדפסתם את התוכנית הראשונה שלכם. 🎉" };
+        } },
+      { title: "תנו ל-Python לחשב",
+        task: "הדפיסו את התוצאה של 7 כפול 6. אל תחשבו בראש: תנו ל-Python לעשות את החישוב.",
+        starter: "",
+        hint: "כפל ב-Python זה כוכבית: 7 * 6. ובלי מירכאות, כדי שזה יחושב.",
+        check: (lines, code) => {
+          const out = lines.map(s => s.trim());
+          if (out.includes("7 * 6") || out.includes("7*6")) return { ok: false, msg: "הודפס החישוב כטקסט ולא התוצאה. הורידו את המירכאות." };
+          if (!out.includes("42")) return { ok: false, msg: "התוצאה שהודפסה היא לא 42. בדקו את סימן הכפל: *" };
+          if (!code.includes("*")) return { ok: false, msg: "התוצאה נכונה! אבל כתבתם 42 בעצמכם. נסו לתת ל-Python לחשב: print(7 * 6)" };
+          return { ok: true, msg: "בדיוק! Python חישב בשבילכם. 💪" };
+        } },
+      { title: "שתי שורות",
+        task: "כתבו תוכנית שמדפיסה שתי שורות: בשורה הראשונה את המילה Python, ובשורה השנייה את התוצאה של 10 פחות 3.",
+        starter: "",
+        hint: "צריך שתי פקודות print, אחת בכל שורה. הראשונה עם מירכאות (טקסט), השנייה בלי (חישוב).",
+        check: (lines, code) => {
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.length < 2) return { ok: false, msg: "הודפסה רק שורה אחת. כל print מדפיס שורה, אז צריך שניים." };
+          if (out[0] !== "Python") return { ok: false, msg: `השורה הראשונה צריכה להיות Python, אבל הודפס: ${out[0]}` };
+          if (out[1] !== "7") return { ok: false, msg: `השורה השנייה צריכה להיות 7, אבל הודפס: ${out[1]}` };
+          if (!code.includes("-")) return { ok: false, msg: "כמעט! תנו ל-Python לחשב את 10 - 3 במקום לכתוב 7." };
+          return { ok: true, msg: "מושלם! שילבתם טקסט וחישוב באותה תוכנית. 🌟" };
+        } }
+    ]
+  },
+  {
+    id: "variables",
+    title: "שיעור 2: משתנים, קופסאות עם שם",
+    minutes: 15,
+    explain: [
+      {
+        title: "מה זה משתנה?",
+        html: `<p><b>משתנה</b> הוא כמו קופסה עם מדבקת שם. שמים בתוכה ערך, ואחר כך אפשר להשתמש בו לפי השם.</p>
+<pre>name = "Dana"
+print(name)
+<span class="res"># Dana</span></pre>
+               <p>הסימן <code>=</code> כאן <b>לא</b> אומר "שווה" כמו בחשבון. הוא אומר: <b>"שים את הערך שמימין בתוך הקופסה שמשמאל"</b>.</p>
+               <p>אפשר גם להדפיס כמה דברים ביחד, עם פסיק ביניהם. Python שם רווח ביניהם:</p>
+<pre>print("שלום", name)
+<span class="res"># שלום Dana</span></pre>`
+      },
+      {
+        title: "משתנים עם מספרים",
+        html: `<p>משתנה יכול להחזיק גם מספר, ואז אפשר לחשב איתו:</p>
+<pre>price = 20
+count = 3
+print(price * count)
+<span class="res"># 60</span></pre>
+               <p>היתרון: אם המחיר משתנה, מעדכנים רק במקום אחד (<code>price = 25</code>), וכל החישובים מתעדכנים.</p>`
+      },
+      {
+        title: "לשנות את הערך",
+        html: `<p>אפשר לשים ערך חדש בקופסה. הערך הישן נמחק:</p>
+<pre>score = 10
+score = score + 5
+print(score)
+<span class="res"># 15</span></pre>
+               <p>איך קוראים את השורה השנייה? מימין לשמאל: <b>קח את הערך הנוכחי של score (10), הוסף 5, ושים את התוצאה (15) בחזרה ב-score</b>.</p>
+               <p>Python קורא את הקוד מלמעלה למטה, אז תמיד משתמשים בערך האחרון שנשמר.</p>`
+      },
+      {
+        title: "שם של משתנה מול טקסט, וחוקי שמות",
+        html: `<p>זהירות מהמירכאות! עם מירכאות זה טקסט. בלי מירכאות זה שם של משתנה:</p>
+<pre>city = "Haifa"
+print(city)      <span class="res"># Haifa</span>
+print("city")    <span class="res"># city</span></pre>
+               <p>חוקים לשמות משתנים:</p>
+               <ul>
+                 <li>אותיות באנגלית, מספרים וקו תחתון <code>_</code>. למשל <code>my_age</code>.</li>
+                 <li>בלי רווחים: <code>my age</code> לא עובד.</li>
+                 <li>לא מתחילים במספר: <code>2age</code> לא עובד.</li>
+                 <li>אותיות גדולות וקטנות שונות: <code>Age</code> ו-<code>age</code> הם שני משתנים שונים.</li>
+               </ul>`
+      }
+    ],
+    quiz: [
+      { q: `מה יופיע על המסך?<pre>x = 5\nprint(x)</pre>`, tag: "יצירת משתנה",
+        opts: ["x", "5", "x = 5", "הודעת שגיאה"], a: 1,
+        why: "x היא קופסה שיש בה 5. print(x) מדפיס את מה שבתוך הקופסה." },
+      { q: `מה יופיע על המסך?<pre>city = "Haifa"\nprint("city")</pre>`, tag: "שם משתנה מול טקסט",
+        opts: ["Haifa", "city", "\"Haifa\"", "הודעת שגיאה"], a: 1,
+        why: "בגלל המירכאות, \"city\" הוא טקסט רגיל ולא שם המשתנה. לכן מודפסת המילה city." },
+      { q: `מה יופיע על המסך?<pre>a = 4\nb = 3\nprint(a * b)</pre>`, tag: "חישובים עם משתנים",
+        opts: ["a * b", "7", "12", "43"], a: 2,
+        why: "Python מחליף כל שם בערך שלו: 4 * 3 = 12." },
+      { q: `מה יופיע על המסך?<pre>n = 2\nn = n + 10\nprint(n)</pre>`, tag: "שינוי ערך",
+        opts: ["2", "10", "12", "n + 10"], a: 2,
+        why: "השורה השנייה לוקחת את n (2), מוסיפה 10, ושומרת 12 בחזרה ב-n." },
+      { q: "איזה שם משתנה תקין?", tag: "חוקי שמות",
+        opts: ["my age", "2age", "my_age", "my-age"], a: 2,
+        why: "בשמות אין רווחים, הם לא מתחילים במספר, ובלי מקף. קו תחתון _ מותר." },
+      { q: `מה יופיע על המסך?<pre>name = "Noa"\nprint("שלום", name)</pre>`, tag: "הדפסה עם פסיק",
+        opts: ["שלום name", "שלום Noa", "שלוםNoa", "הודעת שגיאה"], a: 1,
+        why: "פסיק בתוך print מדפיס כמה דברים ברצף, עם רווח ביניהם. name מוחלף בערך שלו: Noa." }
+    ],
+    exercises: [
+      { title: "קופסה עם השם שלכם",
+        task: "צרו משתנה בשם name ושימו בו את השם שלכם. אחר כך הדפיסו את המשתנה (לא את המילה name!).",
+        starter: "",
+        hint: 'שתי שורות: קודם name = "השם שלי", ואז print(name) בלי מירכאות.',
+        check: (lines, code) => {
+          if (!/\bname\s*=/.test(code)) return { ok: false, msg: "לא מצאתי משתנה בשם name. התחילו ב: name = \"...\"" };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.includes("name")) return { ok: false, msg: "הודפסה המילה name ולא מה שבתוך הקופסה. הורידו את המירכאות: print(name)" };
+          if (!/print\s*\(\s*name\s*\)/.test(code)) return { ok: false, msg: "השתמשו ב-print(name) כדי להדפיס את המשתנה." };
+          if (!out.length) return { ok: false, msg: "לא הודפס כלום." };
+          return { ok: true, msg: "מעולה! יצרתם את המשתנה הראשון שלכם. 📦" };
+        } },
+      { title: "שטח של מלבן",
+        task: "צרו משתנה width עם הערך 8, ומשתנה height עם הערך 5. הדפיסו את השטח: width כפול height (השתמשו בשמות, לא במספרים).",
+        starter: "",
+        hint: "שלוש שורות: width = 8, אחר כך height = 5, ובסוף print(width * height).",
+        check: (lines, code) => {
+          if (!/\bwidth\s*=\s*8\b/.test(code)) return { ok: false, msg: "חסרה השורה width = 8" };
+          if (!/\bheight\s*=\s*5\b/.test(code)) return { ok: false, msg: "חסרה השורה height = 5" };
+          const out = lines.map(s => s.trim());
+          if (!out.includes("40")) return { ok: false, msg: "השטח שהודפס הוא לא 40. בדקו את סימן הכפל *" };
+          if (!/width\s*\*\s*height|height\s*\*\s*width/.test(code)) return { ok: false, msg: "התוצאה נכונה! אבל כתבו את החישוב עם השמות: width * height" };
+          return { ok: true, msg: "בדיוק! עכשיו אם תשנו את width, השטח יחושב מחדש לבד. 📐" };
+        } },
+      { title: "אתגר: צוברים נקודות",
+        task: "צרו משתנה points עם הערך 0. הוסיפו לו 10 נקודות, ואז עוד 10 נקודות, כל פעם בשורה נפרדת שמעדכנת את points. בסוף הדפיסו בשורה אחת: ניקוד: 20 (המילה ניקוד: ואחריה המשתנה).",
+        starter: "",
+        hint: 'points = 0, אחר כך פעמיים points = points + 10, ובסוף print("ניקוד:", points)',
+        check: (lines, code) => {
+          if (!/\bpoints\s*=\s*0\b/.test(code)) return { ok: false, msg: "התחילו מ: points = 0" };
+          const adds = (code.match(/\bpoints\s*(\+=|=\s*points\s*\+)/g) || []).length;
+          if (adds < 2) return { ok: false, msg: "צריך לעדכן את points פעמיים, למשל: points = points + 10 (בשתי שורות)." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          const last = out[out.length - 1] || "";
+          if (last === "ניקוד: points" || last.includes("points")) return { ok: false, msg: "הודפסה המילה points. הוציאו אותה מהמירכאות: print(\"ניקוד:\", points)" };
+          if (last !== "ניקוד: 20") return { ok: false, msg: `השורה האחרונה צריכה להיות "ניקוד: 20", אבל הודפס: ${last || "(כלום)"}` };
+          if (!/print\s*\([^)]*,\s*points\s*\)/.test(code)) return { ok: false, msg: "כמעט! הדפיסו את המשתנה עצמו עם פסיק: print(\"ניקוד:\", points)" };
+          return { ok: true, msg: "אלופים! עדכנתם משתנה כמו במשחק אמיתי. 🏅" };
+        } }
+    ]
+  },
+  {
+    id: "input",
+    title: "שיעור 3: התוכנית שואלת שאלות עם input",
+    minutes: 15,
+    explain: [
+      {
+        title: "התוכנית מחכה לכם",
+        html: `<p>עד עכשיו התוכנית רק דיברה. עם <code>input</code> היא גם <b>מקשיבה</b>: היא עוצרת, מציגה שאלה, ומחכה שתקלידו תשובה.</p>
+<pre>name = input("What is your name? ")
+print("Hello", name)</pre>
+               <p>מה קורה כאן:</p>
+               <ul>
+                 <li>התוכנית מציגה <code>What is your name?</code> ומחכה.</li>
+                 <li>מה שתקלידו (למשל Dana) נכנס לקופסה <code>name</code>.</li>
+                 <li>השורה הבאה מדפיסה <code>Hello Dana</code>.</li>
+               </ul>
+               <p>אצלנו באפליקציה: כשמריצים קוד עם <code>input</code>, מופיעה תיבה עם השאלה של התוכנית. מקלידים בה תשובה ולוחצים שוב על הרצה.</p>`
+      },
+      {
+        title: "מלכודת: input תמיד מחזיר טקסט",
+        html: `<p>גם אם מקלידים מספר, <code>input</code> מחזיר אותו כ<b>טקסט</b>. כלומר <code>"30"</code> ולא <code>30</code>.</p>
+               <p>וטקסט ומספר לא מתחברים בחישוב:</p>
+<pre>age = input("Age? ")     <span class="res"># הקלדתם 30</span>
+print(age + 1)
+<span class="res"># TypeError: שגיאה! אי אפשר לחבר טקסט ומספר</span></pre>
+               <p>ומה קורה כשמחברים שני טקסטים? הם פשוט נדבקים זה לזה:</p>
+<pre>print("10" + "5")    <span class="res"># 105</span>
+print(10 + 5)        <span class="res"># 15</span></pre>`
+      },
+      {
+        title: "הפתרון: int הופך טקסט למספר",
+        html: `<p><code>int</code> (קיצור של integer, מספר שלם) הופך טקסט כמו <code>"30"</code> למספר <code>30</code>:</p>
+<pre>age = int(input("Age? "))   <span class="res"># הקלדתם 30</span>
+print(age + 1)
+<span class="res"># 31</span></pre>
+               <p>איך קוראים את השורה הראשונה? <b>מבפנים החוצה</b>:</p>
+               <ul>
+                 <li>קודם <code>input</code> שואל ומקבל את הטקסט <code>"30"</code>.</li>
+                 <li>אחר כך <code>int</code> הופך אותו למספר <code>30</code>.</li>
+                 <li>בסוף <code>=</code> שם את המספר בקופסה <code>age</code>.</li>
+               </ul>`
+      },
+      {
+        title: "מתי צריך int ומתי לא?",
+        html: `<p>כלל פשוט:</p>
+               <ul>
+                 <li><b>מחשבים עם התשובה?</b> (גיל, מחיר, כמות) → עוטפים ב-<code>int(...)</code>.</li>
+                 <li><b>רק מציגים אותה?</b> (שם, עיר, צבע) → <code>input</code> לבד מספיק.</li>
+               </ul>
+<pre>city = input("City? ")
+count = int(input("How many? "))
+print(city, count * 2)</pre>
+               <p>אם תקלידו משהו שהוא לא מספר (למשל <code>abc</code>) כשיש <code>int</code>, תקבלו <code>ValueError</code>. זה אומר שאי אפשר להפוך את הטקסט הזה למספר.</p>`
+      }
+    ],
+    quiz: [
+      { q: "מה עושה input?", tag: "מה עושה input",
+        opts: ["מדפיס טקסט על המסך", "עוצר ומחכה שהמשתמש יקליד משהו, ומחזיר את מה שהוקלד", "יוצר מספר חדש", "מוחק משתנה"], a: 1,
+        why: "input מציג שאלה, מחכה להקלדה, ומחזיר את מה שהוקלד, כדי שנוכל לשמור אותו במשתנה." },
+      { q: `המשתמש הקליד Dana. מה יופיע בסוף?<pre>name = input("Name? ")\nprint("Hi", name)</pre>`, tag: "שימוש בקלט",
+        opts: ["Hi name", "Hi Dana", "Name? Hi", "הודעת שגיאה"], a: 1,
+        why: "מה שהוקלד (Dana) נשמר ב-name, ו-print מחליף את name בערך שלו." },
+      { q: `המשתמש הקליד 5. מה יש בתוך x?<pre>x = input("Number? ")</pre>`, tag: "input מחזיר טקסט",
+        opts: ["המספר 5", "הטקסט \"5\"", "כלום", "הטקסט \"Number?\""], a: 1,
+        why: "input תמיד מחזיר טקסט, גם כשמקלידים ספרות. כדי לקבל מספר צריך int." },
+      { q: `מה יופיע על המסך?<pre>print("10" + "5")</pre>`, tag: "טקסט מול מספר",
+        opts: ["15", "105", "10 + 5", "הודעת שגיאה"], a: 1,
+        why: "אלה שני טקסטים (יש מירכאות), ו-+ בין טקסטים מדביק אותם: 105." },
+      { q: `המשתמש הקליד 7. מה יופיע?<pre>n = int(input("Number? "))\nprint(n * 2)</pre>`, tag: "המרה עם int",
+        opts: ["77", "14", "n * 2", "הודעת שגיאה"], a: 1,
+        why: "int הפך את \"7\" למספר 7, ולכן n * 2 = 14." },
+      { q: "איזו שורה מקבלת גיל מהמשתמש ומוסיפה לו 1 בלי שגיאה?", tag: "המרה עם int",
+        opts: ['age = input("Age? ") + 1', 'age = int(input("Age? ")) + 1', 'age = int("Age? ") + 1', 'age = input(int("Age? ")) + 1'], a: 1,
+        why: "קודם input מקבל טקסט, int הופך אותו למספר, ורק אז מוסיפים 1." }
+    ],
+    exercises: [
+      { title: "שלום אישי",
+        task: "כתבו תוכנית ששואלת את המשתמש מה השם שלו (עם input), ואז מדפיסה Hello והשם. כשתריצו, תופיע תיבה: הקלידו בה שם ולחצו שוב על הרצה.",
+        starter: "",
+        hint: 'name = input("What is your name? ") ובשורה הבאה print("Hello", name)',
+        check: (lines, code, typed) => {
+          if (!/input\s*\(/.test(code)) return { ok: false, msg: "לא מצאתי input. התוכנית צריכה לשאול את המשתמש." };
+          if (!typed.length || !typed[0].trim()) return { ok: false, msg: "לא הוקלד שם בתיבה. הקלידו שם והריצו שוב." };
+          const nm = typed[0].trim();
+          const ok = lines.slice(1).some(l => l.includes("Hello") && l.includes(nm)) || lines.some(l => l.trim() === `Hello ${nm}`);
+          if (!ok) return { ok: false, msg: `ציפיתי לשורה כמו: Hello ${nm}. בדקו שאתם מדפיסים את המשתנה ולא את שמו במירכאות.` };
+          return { ok: true, msg: "מעולה! התוכנית שלכם מדברת עם המשתמש. 👋" };
+        } },
+      { title: "מכפילים מספר",
+        task: "בקשו מהמשתמש מספר, והדפיסו את המספר כפול 2. (רמז קטן: זוכרים מה input מחזיר?)",
+        starter: "",
+        hint: 'n = int(input("Number? ")) ואז print(n * 2)',
+        check: (lines, code, typed) => {
+          if (!/input\s*\(/.test(code)) return { ok: false, msg: "צריך לבקש מספר מהמשתמש עם input." };
+          const t = (typed[0] || "").trim();
+          if (!/^-?\d+$/.test(t)) return { ok: false, msg: "הקלידו בתיבה מספר שלם (למשל 7) ונסו שוב." };
+          const want = String(parseInt(t, 10) * 2);
+          const out = lines.map(s => s.trim());
+          if (out.includes(t + t)) return { ok: false, msg: `הודפס ${t + t}: הטקסט שוכפל ולא הוכפל. עטפו את input ב-int(...)` };
+          if (!out.includes(want)) return { ok: false, msg: `ציפיתי ל-${want}. בדקו את החישוב.` };
+          if (!/int\s*\(/.test(code)) return { ok: false, msg: "התוצאה נכונה, אבל השתמשו ב-int כדי להפוך את הקלט למספר." };
+          return { ok: true, msg: "בדיוק! הפכתם טקסט למספר וחישבתם. 🔢" };
+        } },
+      { title: "אתגר: מה הגיל בשנה הבאה?",
+        task: "שאלו את המשתמש שתי שאלות: מה השם שלו ובן/בת כמה הוא. אחר כך הדפיסו שורה אחת בצורה הזו: Dana will be 31 next year (עם השם והגיל שהוקלדו, והגיל + 1).",
+        starter: "",
+        hint: 'name = input("Name? ")\nage = int(input("Age? "))\nprint(name, "will be", age + 1, "next year")',
+        check: (lines, code, typed) => {
+          if (typed.length < 2) return { ok: false, msg: "צריך לשאול שתי שאלות: קודם שם, אחר כך גיל." };
+          const nm = typed[0].trim(), ag = typed[1].trim();
+          if (!/^\d+$/.test(ag)) return { ok: false, msg: "בשאלה השנייה הקלידו גיל כמספר (למשל 30) ונסו שוב." };
+          const want = `${nm} will be ${parseInt(ag, 10) + 1} next year`;
+          const out = lines.map(s => s.trim());
+          if (out.includes(want)) return { ok: true, msg: "אלופים! שילבתם שאלות, המרה למספר, חישוב והדפסה. 🚀" };
+          if (out.some(l => l.includes(ag + "1"))) return { ok: false, msg: "נראה שהגיל נשאר טקסט, ו-1 נדבק אליו. עטפו ב-int(...)" };
+          return { ok: false, msg: `ציפיתי לשורה בדיוק כזו: ${want}` };
+        } }
+    ]
+  },
+  {
+    id: "if",
+    title: "שיעור 4: התוכנית מחליטה עם if",
+    minutes: 15,
+    explain: [
+      {
+        title: "התוכנית מחליטה",
+        html: `<p>עד עכשיו כל השורות רצו תמיד. עם <code>if</code> ("אם") התוכנית בודקת משהו, ומריצה שורות <b>רק אם</b> הבדיקה נכונה:</p>
+<pre>age = int(input("Age? "))
+if age >= 18:
+    print("You can vote")
+print("Bye")</pre>
+               <ul>
+                 <li>אם הקלדתם 30: מודפס <code>You can vote</code> ואחר כך <code>Bye</code>.</li>
+                 <li>אם הקלדתם 12: מודפס רק <code>Bye</code>.</li>
+               </ul>
+               <p>שני דברים חדשים בכתיב:</p>
+               <ul>
+                 <li><b>נקודתיים</b> <code>:</code> בסוף שורת ה-<code>if</code>.</li>
+                 <li><b>הזחה</b>, כלומר 4 רווחים בתחילת השורה שבתוך ה-if. כך Python יודע אילו שורות "שייכות" ל-if. באפליקציה, Enter אחרי שורה שנגמרת ב-<code>:</code> מוסיף את 4 הרווחים לבד, ו-Backspace מוחק אותם בבת אחת.</li>
+               </ul>`
+      },
+      {
+        title: "השוואות",
+        html: `<p>הבדיקה ב-if היא בדרך כלל <b>השוואה</b>. התוצאה שלה היא <code>True</code> (נכון) או <code>False</code> (לא נכון):</p>
+<pre>print(7 > 3)     <span class="res"># True</span>
+print(2 > 9)     <span class="res"># False</span></pre>
+               <ul>
+                 <li><code>&gt;</code> גדול מ-, <code>&lt;</code> קטן מ-</li>
+                 <li><code>&gt;=</code> גדול או שווה, <code>&lt;=</code> קטן או שווה</li>
+                 <li><code>==</code> שווה, <code>!=</code> לא שווה</li>
+               </ul>
+               <p><b>זהירות:</b> <code>=</code> אחד <b>שם ערך בקופסה</b>. <code>==</code> כפול <b>בודק אם שני דברים שווים</b>.</p>
+<pre>x = 5          <span class="res"># שים 5 ב-x</span>
+if x == 5:     <span class="res"># האם x שווה ל-5?</span>
+    print("Five!")</pre>`
+      },
+      {
+        title: "else: ואם לא?",
+        html: `<p><code>else</code> ("אחרת") אומר מה לעשות כשהבדיקה <b>לא</b> נכונה. תמיד רץ רק אחד מהשניים:</p>
+<pre>temp = 20
+if temp > 25:
+    print("Hot")
+else:
+    print("Nice")
+<span class="res"># Nice</span></pre>
+               <p>גם אחרי <code>else</code> יש נקודתיים, והשורות שבתוכו מוזחות ב-4 רווחים.</p>
+               <p>אפשר להשוות גם טקסט. ההשוואה מדויקת, כולל אותיות גדולות וקטנות:</p>
+<pre>name = input("Name? ")
+if name == "Dana":
+    print("Hi Dana!")
+else:
+    print("Who are you?")</pre>`
+      },
+      {
+        title: "הזחה וטעויות נפוצות",
+        html: `<p>השורה שחוזרת לצד שמאל <b>יוצאת</b> מה-if, ורצה תמיד:</p>
+<pre>score = 40
+if score > 50:
+    print("Passed")
+print("Done")      <span class="res"># רץ תמיד, כי הוא לא מוזח</span>
+<span class="res"># Done</span></pre>
+               <p>טעויות שכולם עושים בהתחלה:</p>
+               <ul>
+                 <li><code>if x > 5</code> בלי <code>:</code> בסוף → <code>SyntaxError</code></li>
+                 <li><code>if x = 5:</code> עם = אחד → <code>SyntaxError</code>. צריך <code>==</code></li>
+                 <li>שורה בתוך if בלי רווחים בהתחלה → <code>IndentationError</code></li>
+                 <li>השוואת input למספר בלי <code>int</code> → <code>TypeError</code>, כי input מחזיר טקסט</li>
+               </ul>`
+      }
+    ],
+    quiz: [
+      { q: `חזרה משיעור 3: מה קורה כשהתוכנית מגיעה לשורה הזו?<pre>city = input("City? ")</pre>`, tag: "מה עושה input",
+        opts: ["מודפס City? והתוכנית ממשיכה מיד", "התוכנית מציגה City?, מחכה שיקלידו, ושומרת את הטקסט שהוקלד ב-city", "נוצר משתנה city עם הטקסט \"City? \"", "התוכנית בודקת אם city קיים"], a: 1,
+        why: "input עוצר, מציג את השאלה, מחכה להקלדה ומחזיר את מה שהוקלד (כטקסט). ה-= שם את זה ב-city." },
+      { q: `מה יופיע על המסך?<pre>print(7 > 3)</pre>`, tag: "השוואות",
+        opts: ["True", "False", "7 > 3", "4"], a: 0,
+        why: "7 באמת גדול מ-3, ולכן תוצאת ההשוואה היא True." },
+      { q: `מה יופיע על המסך?<pre>name = "Dana"\nif name != "Avi":\n    print("Not Avi")\nelse:\n    print("Hi Avi")</pre>`, tag: "השוואות",
+        opts: ["Not Avi", "Hi Avi", "Dana", "הודעת שגיאה"], a: 0,
+        why: "!= פירושו \"שונה מ-\". Dana שונה מ-Avi, אז התנאי נכון ומודפס Not Avi." },
+      { q: "איזו שורה בודקת אם x שווה ל-5?", tag: "= מול ==",
+        opts: ["if x = 5:", "if x == 5:", "if x == 5", "if (x) 5:"], a: 1,
+        why: "השוואה עושים עם == כפול, ובסוף שורת if צריך נקודתיים." },
+      { q: `מה יופיע על המסך?<pre>x = 10\nif x > 5:\n    print("Big")\nprint("Done")</pre>`, tag: "מה רץ בתוך if",
+        opts: ["רק Big", "רק Done", "Big ואחריו Done", "כלום"], a: 2,
+        why: "10 > 5 נכון, אז Big מודפס. Done לא מוזח, אז הוא רץ תמיד." },
+      { q: `מה יופיע על המסך?<pre>x = 3\nif x > 5:\n    print("Big")\nprint("Done")</pre>`, tag: "מה רץ בתוך if",
+        opts: ["רק Big", "רק Done", "Big ואחריו Done", "הודעת שגיאה"], a: 1,
+        why: "3 > 5 לא נכון, אז השורה המוזחת מדולגת. Done מחוץ ל-if ולכן רץ." },
+      { q: `מה יופיע על המסך?<pre>temp = 20\nif temp > 25:\n    print("Hot")\nelse:\n    print("Nice")</pre>`, tag: "else",
+        opts: ["Hot", "Nice", "Hot ואחריו Nice", "כלום"], a: 1,
+        why: "20 > 25 לא נכון, אז רץ החלק של else. תמיד רץ רק אחד מהשניים." },
+      { q: `למה השורה הזו גורמת לשגיאה?<pre>if age > 18\n    print("Adult")</pre>`, tag: "כתיב של if",
+        opts: ["חסרות נקודתיים : בסוף שורת ה-if", "צריך == במקום >", "אסור להשתמש במילה age", "print לא יכול להיות בתוך if"], a: 0,
+        why: "בסוף כל שורת if (וגם else) חייבות להיות נקודתיים." }
+    ],
+    exercises: [
+      { title: "מבוגר או ילד?",
+        task: "שאלו את המשתמש מה הגיל שלו. אם הגיל 18 ומעלה, הדפיסו Adult. אחרת, הדפיסו Child. אחרי שזה עובד, נסו להריץ שוב עם גיל אחר.",
+        starter: "",
+        hint: 'age = int(input("Age? "))\nif age >= 18:\n    print("Adult")\nelse:\n    print("Child")',
+        check: (lines, code, typed) => {
+          if (!/\bif\b/.test(code)) return { ok: false, msg: "חסר if. התוכנית צריכה להחליט לפי הגיל." };
+          if (!/\belse\s*:/.test(code)) return { ok: false, msg: "חסר else: בשביל המקרה של Child." };
+          const t = (typed[0] || "").trim();
+          if (!/^\d+$/.test(t)) return { ok: false, msg: "הקלידו גיל כמספר (למשל 30) ונסו שוב." };
+          const age = parseInt(t, 10), want = age >= 18 ? "Adult" : "Child", other = age >= 18 ? "Child" : "Adult";
+          const out = lines.map(s => s.trim());
+          if (out.includes(other)) return { ok: false, msg: `הודפס ${other}, אבל לגיל ${age} צריך ${want}.${age === 18 ? " בדקו: 18 עצמו צריך להיות Adult, אז צריך >= ולא >." : " בדקו את ההשוואה."}` };
+          if (!out.includes(want)) return { ok: false, msg: `לגיל ${age} ציפיתי שיודפס ${want}.` };
+          return { ok: true, msg: `מעולה! לגיל ${age} התוכנית החליטה נכון: ${want}. 🎯 נסו גם גיל אחר ותראו שהתשובה משתנה.` };
+        } },
+      { title: "סיסמה סודית",
+        task: "שאלו את המשתמש סיסמה. אם הוא הקליד בדיוק python123, הדפיסו Welcome. אחרת, הדפיסו Wrong password. נסו להריץ פעם עם הסיסמה הנכונה ופעם עם סיסמה אחרת.",
+        starter: "",
+        hint: 'password = input("Password? ")\nif password == "python123":\n    print("Welcome")\nelse:\n    print("Wrong password")',
+        check: (lines, code, typed) => {
+          if (!/\bif\b/.test(code) || !/\belse\s*:/.test(code)) return { ok: false, msg: "צריך if וגם else." };
+          if (!code.includes("==")) return { ok: false, msg: "כדי לבדוק אם הסיסמה שווה, השתמשו ב-== (כפול)." };
+          if (!code.includes("python123")) return { ok: false, msg: "הסיסמה בקוד צריכה להיות \"python123\", בתוך מירכאות." };
+          if (!typed.length) return { ok: false, msg: "התוכנית צריכה לשאול סיסמה עם input." };
+          const right = typed[0] === "python123", want = right ? "Welcome" : "Wrong password", other = right ? "Wrong password" : "Welcome";
+          const out = lines.map(s => s.trim());
+          if (out.includes(other)) return { ok: false, msg: `הקלדתם ${right ? "את הסיסמה הנכונה" : "סיסמה אחרת"}, אבל הודפס ${other}. בדקו את התנאי.` };
+          if (!out.includes(want)) return { ok: false, msg: `ציפיתי שיודפס ${want}.` };
+          return { ok: true, msg: right ? "נכנסתם! 🔓 נסו עכשיו סיסמה שגויה ותראו את ה-else בפעולה." : "נחסמתם, בדיוק כמו שצריך! 🔒 נסו עכשיו את python123." };
+        } },
+      { title: "אתגר: הנחה בקופה",
+        task: "שאלו את המשתמש מה המחיר (מספר). קנייה של 100 ומעלה מקבלת הנחה של 20. בסוף הדפיסו תמיד שורה אחת: Final price: ואחריה המחיר הסופי. למשל 150 → Final price: 130, ו-60 → Final price: 60.",
+        starter: "",
+        hint: 'price = int(input("Price? "))\nif price >= 100:\n    price = price - 20\nprint("Final price:", price)\n\nשימו לב: ה-print לא מוזח, כדי שירוץ תמיד.',
+        check: (lines, code, typed) => {
+          if (!/\bif\b/.test(code)) return { ok: false, msg: "צריך if כדי להחליט אם מגיעה הנחה." };
+          const t = (typed[0] || "").trim();
+          if (!/^\d+$/.test(t)) return { ok: false, msg: "הקלידו מחיר כמספר שלם (למשל 150) ונסו שוב." };
+          const p = parseInt(t, 10), want = `Final price: ${p >= 100 ? p - 20 : p}`;
+          const out = lines.map(s => s.trim()).filter(s => !s.endsWith(t) || s.startsWith("Final"));
+          if (out.includes(want)) return { ok: true, msg: `בדיוק! ${want}. 🛒 נסו גם מחיר ${p >= 100 ? "מתחת ל-100" : "של 100 ומעלה"}.` };
+          if (!out.some(l => l.startsWith("Final price"))) return { ok: false, msg: p < 100 ? "לא הודפס כלום. אולי ה-print מוזח ונמצא בתוך ה-if? הוציאו אותו לצד שמאל, כדי שירוץ תמיד." : "לא מצאתי שורה שמתחילה ב-Final price:" };
+          if (p === 100) return { ok: false, msg: `ציפיתי ל: ${want}. בדיוק 100 גם מקבל הנחה, אז צריך >= ולא >.` };
+          return { ok: false, msg: `ציפיתי לשורה בדיוק כזו: ${want}` };
+        } }
+    ]
+  },
+  {
+    id: "for",
+    title: "שיעור 5: לחזור על פעולות עם for",
+    minutes: 15,
+    explain: [
+      {
+        title: "לחזור על פעולה בלי להעתיק",
+        html: `<p>רוצים להדפיס Hello שלוש פעמים? אפשר לכתוב שלוש שורות, אבל מה אם צריך 1000? בשביל זה יש <b>לולאה</b>: קוד שחוזר על עצמו.</p>
+<pre>for i in range(3):
+    print("Hello")
+<span class="res"># Hello
+# Hello
+# Hello</span></pre>
+               <ul>
+                 <li><code>range(3)</code> אומר "3 פעמים".</li>
+                 <li>כמו ב-if: נקודתיים <code>:</code> בסוף, ו-4 רווחים בשורות שחוזרות.</li>
+                 <li>כל השורות המוזחות חוזרות בכל סיבוב. השורה הראשונה שלא מוזחת רצה פעם אחת, אחרי הלולאה.</li>
+               </ul>`
+      },
+      {
+        title: "המשתנה של הלולאה, ו-range",
+        html: `<p>ה-<code>i</code> הוא משתנה שמשתנה בכל סיבוב. בכל פעם הוא מקבל את המספר הבא:</p>
+<pre>for i in range(4):
+    print(i)
+<span class="res"># 0
+# 1
+# 2
+# 3</span></pre>
+               <p>שימו לב: <code>range(4)</code> מתחיל ב-<b>0</b> ונעצר <b>לפני</b> 4. אלה עדיין 4 סיבובים.</p>
+               <p>אפשר גם לבחור מאיפה להתחיל: <code>range(1, 6)</code> נותן 1, 2, 3, 4, 5. המספר השני לא נכלל.</p>`
+      },
+      {
+        title: "לצבור תוצאה בלולאה",
+        html: `<p>טריק חשוב: משתנה שמתחיל ב-0, ובכל סיבוב מוסיפים לו (כמו הנקודות משיעור 2):</p>
+<pre>total = 0
+for i in range(1, 5):
+    total = total + i
+print(total)
+<span class="res"># 10   (1 + 2 + 3 + 4)</span></pre>
+               <p>ה-print <b>לא</b> מוזח, אז הוא רץ פעם אחת בסוף. אם היה מוזח, הוא היה מדפיס את הסכום אחרי כל סיבוב.</p>`
+      },
+      {
+        title: "if בתוך לולאה, ותזכורת: != (שונה מ-)",
+        html: `<p>תזכורת משיעור 4: <code>!=</code> פירושו <b>"שונה מ-"</b>. הוא ההפך של <code>==</code>:</p>
+<pre>print(3 != 5)    <span class="res"># True   (3 באמת שונה מ-5)</span>
+print(4 != 4)    <span class="res"># False  (4 לא שונה מ-4)</span></pre>
+               <p>אפשר לשים if בתוך לולאה, ואז ההחלטה נבדקת בכל סיבוב מחדש. כאן מדפיסים את כל המספרים <b>חוץ מ-</b>2:</p>
+<pre>for i in range(5):
+    if i != 2:
+        print(i)
+<span class="res"># 0
+# 1
+# 3
+# 4</span></pre>
+               <p>שימו לב להזחה: ה-print בתוך ה-if מוזח פעמיים (8 רווחים), כי הוא בתוך if שבתוך for.</p>`
+      },
+      {
+        title: "לולאה על טקסט, וטעויות נפוצות",
+        html: `<p>אפשר לעבור עם for גם על אותיות של טקסט:</p>
+<pre>for letter in "Hi!":
+    print(letter)
+<span class="res"># H
+# i
+# !</span></pre>
+               <p>טעויות נפוצות:</p>
+               <ul>
+                 <li>שכחתם <code>:</code> בסוף שורת ה-for → <code>SyntaxError</code></li>
+                 <li>שורה שצריכה לחזור לא מוזחת → היא רצה רק פעם אחת, אחרי הלולאה</li>
+                 <li>מצפים ש-<code>range(5)</code> יגיע ל-5. הוא נעצר ב-4</li>
+               </ul>`
+      }
+    ],
+    quiz: [
+      { q: `חזרה משיעור 4 (השוואות): מה יופיע?<pre>x = 5\nif x >= 5:\n    print("A")\nelse:\n    print("B")\nprint(x > 5)</pre>`, tag: "חזרה: השוואות",
+        opts: ["A ואחריו False", "B ואחריו True", "A ואחריו True", "B ואחריו False"], a: 0,
+        why: "5 >= 5 נכון (גדול או שווה), אז מודפס A. אבל 5 > 5 לא נכון (5 לא גדול מעצמו), אז מודפס False.",
+        alts: [
+          { q: `חזרה (השוואות): מה יופיע?<pre>x = 10\nprint(x >= 10)\nprint(x > 10)</pre>`,
+            opts: ["True ואחריו False", "False ואחריו True", "True ואחריו True", "False ואחריו False"], a: 0,
+            why: "10 >= 10 נכון, כי \"גדול או שווה\" כולל שוויון. 10 > 10 לא נכון, כי 10 לא גדול מעצמו." },
+          { q: `חזרה (השוואות): מה יופיע?<pre>age = 18\nif age > 18:\n    print("Old")\nelse:\n    print("Young")</pre>`,
+            opts: ["Young", "Old", "Old ואחריו Young", "הודעת שגיאה"], a: 0,
+            why: "18 > 18 לא נכון (18 לא גדול מ-18), אז רץ ה-else. אם היה כתוב >=, היה מודפס Old." },
+          { q: `חזרה (השוואות): מה יופיע?<pre>n = 3\nprint(n <= 3)\nprint(n < 3)</pre>`,
+            opts: ["True ואחריו False", "False ואחריו True", "True ואחריו True", "False ואחריו False"], a: 0,
+            why: "3 <= 3 נכון, כי \"קטן או שווה\" כולל שוויון. 3 < 3 לא נכון." }
+        ] },
+      { q: `כמה פעמים יודפס Hi?<pre>for i in range(3):\n    print("Hi")</pre>`, tag: "כמה פעמים לולאה רצה",
+        opts: ["2", "3", "4", "פעם אחת"], a: 1,
+        why: "range(3) נותן 3 סיבובים (0, 1, 2), ובכל סיבוב מודפס Hi." },
+      { q: `מה יודפס?<pre>for i in range(4):\n    print(i)</pre>`, tag: "range",
+        opts: ["1 2 3 4", "0 1 2 3", "0 1 2 3 4", "4"], a: 1,
+        why: "range(4) מתחיל ב-0 ונעצר לפני 4." },
+      { q: "אילו מספרים נותן range(1, 4)?", tag: "range",
+        opts: ["1, 2, 3, 4", "1, 2, 3", "0, 1, 2, 3", "2, 3"], a: 1,
+        why: "מתחיל במספר הראשון (1) ונעצר לפני המספר השני (4)." },
+      { q: `מה יודפס?<pre>total = 0\nfor i in range(3):\n    total = total + 2\nprint(total)</pre>`, tag: "בתוך הלולאה או מחוץ לה",
+        opts: ["2 4 6 (בשלוש שורות)", "6", "2", "0"], a: 1,
+        why: "בכל אחד משלושת הסיבובים מוסיפים 2, אז total = 6. ה-print לא מוזח, ולכן מודפס פעם אחת בסוף.",
+        alts: [
+          { q: `מה יודפס?<pre>total = 0\nfor i in range(3):\n    total = total + 1\n    print(total)</pre>`,
+            opts: ["1 2 3 (בשלוש שורות)", "3", "0 1 2 (בשלוש שורות)", "1"], a: 0,
+            why: "הפעם ה-print מוזח, אז הוא בתוך הלולאה ורץ בכל סיבוב, אחרי כל הוספה: 1, 2, 3." },
+          { q: `מה יודפס?<pre>count = 0\nfor letter in "abcd":\n    count = count + 1\nprint(count)</pre>`,
+            opts: ["4", "1 2 3 4 (בארבע שורות)", "abcd", "0"], a: 0,
+            why: "בכל אחת מ-4 האותיות מוסיפים 1. ה-print לא מוזח, אז הוא רץ פעם אחת בסוף ומדפיס 4." }
+        ] },
+      { q: `כמה פעמים יודפס Done?<pre>for i in range(5):\n    print(i)\nprint("Done")</pre>`, tag: "בתוך הלולאה או מחוץ לה",
+        opts: ["פעם אחת", "5 פעמים", "6 פעמים", "אף פעם"], a: 0,
+        why: "print(\"Done\") לא מוזח, אז הוא מחוץ ללולאה ורץ פעם אחת, אחרי שהלולאה נגמרת.",
+        alts: [
+          { q: `כמה פעמים יודפס Done?<pre>for i in range(5):\n    print(i)\n    print("Done")</pre>`,
+            opts: ["5 פעמים", "פעם אחת", "6 פעמים", "אף פעם"], a: 0,
+            why: "print(\"Done\") מוזח, אז הוא בתוך הלולאה וחוזר בכל אחד מ-5 הסיבובים." },
+          { q: `מה יודפס?<pre>for i in range(2):\n    print("Hi")\nprint("Bye")</pre>`,
+            opts: ["Hi, Hi, Bye", "Hi, Bye, Hi, Bye", "Hi, Bye", "Bye, Hi, Hi"], a: 0,
+            why: "רק השורה המוזחת (Hi) חוזרת פעמיים. Bye לא מוזח ורץ פעם אחת בסוף." }
+        ] },
+      { q: `מה יודפס?<pre>for letter in "abc":\n    print(letter)</pre>`, tag: "לולאה על טקסט",
+        opts: ["abc", "a, b ו-c, כל אחת בשורה", "letter שלוש פעמים", "הודעת שגיאה"], a: 1,
+        why: "for עובר על האותיות אחת-אחת, ו-letter מקבל בכל סיבוב את האות הבאה." },
+      { q: `מה יודפס?<pre>for i in range(4):\n    if i != 1:\n        print(i)</pre>`, tag: "!= ו-if בתוך לולאה",
+        opts: ["0 2 3", "1", "0 1 2 3", "1 2 3"], a: 0,
+        why: "!= פירושו \"שונה מ-\". בכל סיבוב בודקים אם i שונה מ-1. רק כש-i הוא 1 התנאי לא נכון, ולכן 1 לא מודפס.",
+        alts: [
+          { q: `מה יודפס?<pre>for i in range(1, 5):\n    if i != 3:\n        print(i)</pre>`,
+            opts: ["1 2 4", "3", "1 2 3 4", "1 2"], a: 0,
+            why: "range(1, 5) נותן 1, 2, 3, 4. בכל סיבוב בודקים אם i שונה מ-3, ולכן רק 3 מדולג." },
+          { q: `מה יודפס?<pre>for letter in "abc":\n    if letter != "b":\n        print(letter)</pre>`,
+            opts: ["a ו-c", "b", "a, b ו-c", "כלום"], a: 0,
+            why: "עוברים על כל אות ובודקים אם היא שונה מ-b. רק b לא עומדת בתנאי, אז היא לא מודפסת." },
+          { q: `מה יודפס?<pre>for i in range(3):\n    if i != 5:\n        print(i)</pre>`,
+            opts: ["0 1 2", "כלום", "5", "0 1 2 3 4"], a: 0,
+            why: "אף i (0, 1, 2) לא שווה ל-5, אז התנאי \"שונה מ-5\" נכון בכל סיבוב, וכולם מודפסים." }
+        ] },
+      { q: `מה יודפס?<pre>print(7 != 7)\nprint(7 != 8)</pre>`, tag: "!= ו-if בתוך לולאה",
+        opts: ["False ואחריו True", "True ואחריו False", "True ואחריו True", "False ואחריו False"], a: 0,
+        why: "7 לא שונה מ-7, אז False. 7 כן שונה מ-8, אז True.",
+        alts: [
+          { q: `מה יופיע?<pre>a = 5\nb = 5\nif a != b:\n    print("Different")\nelse:\n    print("Same")</pre>`,
+            opts: ["Same", "Different", "Different ואחריו Same", "הודעת שגיאה"], a: 0,
+            why: "a ו-b שניהם 5, אז הם לא שונים. התנאי a != b לא נכון, ורץ ה-else." },
+          { q: `מה יופיע?<pre>pet = "cat"\nprint(pet != "dog")\nprint(pet != "cat")</pre>`,
+            opts: ["True ואחריו False", "False ואחריו True", "True ואחריו True", "cat"], a: 0,
+            why: "cat שונה מ-dog, אז True. cat לא שונה מ-cat, אז False." }
+        ] },
+      { q: "איזו שורה כתובה נכון?", tag: "כתיב של for",
+        opts: ["for i in range(5)", "for i in range(5):", "for range(5):", "for i = range(5):"], a: 1,
+        why: "for, שם משתנה, in, ממה עוברים, ונקודתיים בסוף." }
+    ],
+    exercises: [
+      { title: "חמש פעמים",
+        task: "השתמשו בלולאת for כדי להדפיס Python is fun חמש פעמים, כל פעם בשורה. (בלי לכתוב 5 פקודות print!)",
+        starter: "",
+        hint: 'for i in range(5):\n    print("Python is fun")',
+        check: (lines, code) => {
+          if (!has(code, /\bfor\b/)) return { ok: false, msg: "צריך להשתמש בלולאת for." };
+          if ((code.match(/print\s*\(/g) || []).length > 1) return { ok: false, msg: "נסו עם print אחד בלבד בתוך הלולאה. הלולאה עושה את החזרות." };
+          const d = diffLines(lines, Array(5).fill("Python is fun"));
+          return d ? { ok: false, msg: d } : { ok: true, msg: "מעולה! שורה אחת של print עבדה 5 פעמים. 🔁" };
+        } },
+      { title: "סופרים עד 10",
+        task: "הדפיסו את המספרים מ-1 עד 10, כל מספר בשורה, בעזרת for ו-range.",
+        starter: "",
+        hint: "range(1, 11) נותן את 1 עד 10, כי המספר השני לא נכלל.\nfor i in range(1, 11):\n    print(i)",
+        check: (lines, code) => {
+          if (!has(code, /\bfor\b/) || !has(code, /range\s*\(/)) return { ok: false, msg: "צריך for ו-range." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out[0] === "0") return { ok: false, msg: "התחלתם מ-0. כדי להתחיל מ-1, כתבו range(1, ...)." };
+          if (out[out.length - 1] === "9") return { ok: false, msg: "נעצרתם ב-9. זכרו: המספר השני ב-range לא נכלל, אז צריך range(1, 11)." };
+          const d = diffLines(lines, ["1","2","3","4","5","6","7","8","9","10"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "בדיוק! הבנתם איך range מתחיל ונגמר. 🔢" };
+        } },
+      { title: "הכול חוץ מ-5",
+        task: "הדפיסו את המספרים מ-1 עד 10, כל מספר בשורה, חוץ מהמספר 5. השתמשו בלולאת for ובתוכה if עם != .",
+        starter: "",
+        hint: "for i in range(1, 11):\n    if i != 5:\n        print(i)",
+        check: (lines, code) => {
+          if (!has(code, /\bfor\b/)) return { ok: false, msg: "צריך לולאת for." };
+          if (!has(code, /!=/)) return { ok: false, msg: "השתמשו ב-!= (שונה מ-) כדי לדלג על 5." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.includes("5")) return { ok: false, msg: "5 עדיין הודפס. בדקו את התנאי: if i != 5:, וש-print מוזח בתוך ה-if." };
+          if (out.length === 1 && out[0] !== "5") return { ok: false, msg: "הודפס רק מספר אחד. אולי השתמשתם ב-== במקום ב-!= ?" };
+          const d = diffLines(lines, ["1", "2", "3", "4", "6", "7", "8", "9", "10"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "מצוין! for עבר על כל המספרים, ו-!= דילג בדיוק על 5. 🎯" };
+        } },
+      { title: "אתגר: לוח הכפל",
+        task: "שאלו את המשתמש מספר, והדפיסו את לוח הכפל שלו מ-1 עד 10 בצורה הזו (למשל עבור 7):\n7 x 1 = 7\n7 x 2 = 14\n... עד 7 x 10 = 70",
+        starter: "",
+        hint: 'n = int(input("Number? "))\nfor i in range(1, 11):\n    print(n, "x", i, "=", n * i)',
+        check: (lines, code, typed) => {
+          if (!has(code, /\bfor\b/)) return { ok: false, msg: "צריך לולאת for." };
+          const t = (typed[0] || "").trim();
+          if (!/^-?\d+$/.test(t)) return { ok: false, msg: "הקלידו מספר שלם בתיבה (למשל 7) ונסו שוב." };
+          const n = parseInt(t, 10);
+          const want = Array.from({ length: 10 }, (_, k) => `${n} x ${k + 1} = ${n * (k + 1)}`);
+          const d = diffLines(lines.slice(1), want);
+          return d ? { ok: false, msg: d } : { ok: true, msg: `וואו! לוח הכפל של ${n} בשלוש שורות קוד. 🚀` };
+        } }
+    ]
+  },
+  {
+    id: "while",
+    title: "שיעור 6: לולאה עם תנאי: while",
+    minutes: 15,
+    explain: [
+      {
+        title: "while: כל עוד",
+        html: `<p><code>for</code> מתאים כשיודעים כמה פעמים לחזור. <code>while</code> ("כל עוד") חוזר <b>כל עוד תנאי נכון</b>:</p>
+<pre>count = 1
+while count <= 3:
+    print(count)
+    count = count + 1
+print("Done")
+<span class="res"># 1
+# 2
+# 3
+# Done</span></pre>
+               <p>בכל סיבוב Python בודק את התנאי מחדש. כש-count מגיע ל-4, התנאי <code>4 <= 3</code> כבר לא נכון, והלולאה נגמרת.</p>`
+      },
+      {
+        title: "🔍 טבלת מעקב: לקרוא קוד כמו המחשב",
+        html: `<p>כדי לדעת מה לולאה תדפיס, לא מנחשים. עוקבים אחריה <b>סיבוב-סיבוב</b>, ורושמים טבלה (בראש או על דף):</p>
+<pre>n = 1
+while n < 4:
+    print(n)
+    n = n + 1
+print("Done")</pre>
+<table class="trace">
+  <tr><th>סיבוב</th><th>n בתחילת הסיבוב</th><th>האם <code>n < 4</code>?</th><th>מה מודפס</th><th>n בסוף הסיבוב</th></tr>
+  <tr><td>1</td><td>1</td><td>כן</td><td>1</td><td>2</td></tr>
+  <tr><td>2</td><td>2</td><td>כן</td><td>2</td><td>3</td></tr>
+  <tr><td>3</td><td>3</td><td>כן</td><td>3</td><td>4</td></tr>
+  <tr class="exit"><td>—</td><td>4</td><td>לא, יוצאים</td><td>—</td><td></td></tr>
+  <tr><td colspan="3">אחרי הלולאה (שורה לא מוזחת)</td><td>Done</td><td></td></tr>
+</table>
+               <p>שלושה כללים:</p>
+               <ul>
+                 <li>התנאי נבדק <b>בתחילת</b> כל סיבוב. ברגע שהוא לא נכון, יוצאים, גם אם יש עוד שורות בלולאה.</li>
+                 <li>רק שורות <b>מוזחות</b> חוזרות. שורה לא מוזחת רצה פעם אחת, אחרי הלולאה.</li>
+                 <li><code>&lt;</code> לא כולל שוויון (<code>4 &lt; 4</code> לא נכון), ו-<code>&lt;=</code> כן (<code>4 &lt;= 4</code> נכון).</li>
+               </ul>
+               <p>💡 בחידון, כשיש שאלה על לולאה, נסו לבנות טבלה כזו לפני שבוחרים תשובה.</p>`
+      },
+      {
+        title: "זהירות: לולאה שלא נגמרת",
+        html: `<p>אם שוכחים לשנות את המשתנה שבתנאי, התנאי נשאר נכון לנצח:</p>
+<pre>count = 1
+while count <= 3:
+    print(count)
+    <span class="res"># שכחנו count = count + 1 ...</span></pre>
+               <p>זו <b>לולאה אינסופית</b>, והתוכנית תדפיס 1 בלי סוף. באפליקציה שלנו היא תיעצר אוטומטית, ותקבלו הודעה.</p>
+               <p><b>כלל:</b> בתוך לולאת while, משהו צריך לקרב את התנאי להפוך ל-False.</p>`
+      },
+      {
+        title: "דוגמה: חיסכון עד מטרה",
+        html: `<p>while מתאים כשלא יודעים מראש כמה סיבובים יהיו:</p>
+<pre>money = 0
+months = 0
+while money < 500:
+    money = money + 120
+    months = months + 1
+print("Months:", months)
+<span class="res"># Months: 5</span></pre>
+               <p>לא היינו צריכים לחשב מראש כמה חודשים. הלולאה רצה עד שהגענו ליעד.</p>`
+      },
+      {
+        title: "for או while?",
+        html: `<ul>
+                 <li><b>יודעים כמה פעמים?</b> (10 פעמים, על כל אות) → <code>for</code></li>
+                 <li><b>חוזרים עד שמשהו קורה?</b> (עד שמגיעים ליעד, עד שהסיסמה נכונה) → <code>while</code></li>
+               </ul>
+               <p>ואם התנאי לא נכון כבר בהתחלה, while לא ירוץ אפילו פעם אחת:</p>
+<pre>x = 10
+while x < 5:
+    print("Never")
+print("End")
+<span class="res"># End</span></pre>`
+      }
+    ],
+    quiz: [
+      { q: `חזרה משיעור 5: מה יודפס?<pre>for i in range(1, 4):\n    if i >= 2:\n        print(i)\nprint("End")</pre>`, tag: "חזרה: השוואות ובתוך/מחוץ ללולאה",
+        opts: ["2, 3, End", "1, 2, 3, End", "2, End, 3, End", "3, End"], a: 0,
+        why: "i עובר 1, 2, 3. רק 2 ו-3 עומדים ב-i >= 2 (כולל שוויון!). End לא מוזח, אז הוא מודפס פעם אחת בסוף.",
+        alts: [
+          { q: `חזרה משיעור 5: מה יודפס?<pre>for i in range(3):\n    if i > 1:\n        print("Big")\nprint("Done")</pre>`,
+            opts: ["Big, Done", "Big, Big, Done", "Done, Done, Done", "Big, Done, Big, Done"], a: 0,
+            why: "i עובר 0, 1, 2. רק 2 גדול מ-1 (1 לא גדול מעצמו), אז Big מודפס פעם אחת. Done מחוץ ללולאה, ולכן פעם אחת בסוף." },
+          { q: `חזרה משיעור 5: מה יודפס?<pre>total = 0\nfor i in range(1, 4):\n    if i <= 2:\n        total = total + i\nprint(total)</pre>`,
+            opts: ["3", "6", "1, 3", "2"], a: 0,
+            why: "רק 1 ו-2 עומדים ב-i <= 2, אז total = 1 + 2 = 3. ה-print מחוץ ללולאה, ולכן מודפס פעם אחת." },
+          { q: `חזרה משיעור 5: מה יודפס?<pre>for i in range(2, 5):\n    print(i)</pre>`,
+            opts: ["2 3 4", "2 3 4 5", "0 1 2 3 4", "3 4 5"], a: 0,
+            why: "מתחיל ב-2 ונעצר לפני 5." },
+          { q: `חזרה משיעור 5: מה יודפס?<pre>count = 0\nfor i in range(5):\n    if i >= 3:\n        count = count + 1\nprint(count)</pre>`,
+            opts: ["2", "3", "1, 2", "0"], a: 0,
+            why: "i עובר 0 עד 4. רק 3 ו-4 עומדים ב-i >= 3, אז count גדל פעמיים: 2. ה-print מחוץ ללולאה." },
+          { q: `חזרה משיעור 5: מה יודפס?<pre>for i in range(1, 4):\n    if i < 3:\n        print(i)\n    print("Bye")</pre>`,
+            opts: ["1, Bye, 2, Bye, Bye", "1, 2, Bye", "1, 2, 3, Bye", "1, Bye, 2, Bye, 3, Bye"], a: 0,
+            why: "Bye מוזח (בתוך ה-for, לא בתוך ה-if), אז הוא מודפס בכל סיבוב. i מודפס רק כש-i < 3, כלומר 1 ו-2. בסיבוב של 3 מודפס רק Bye." }
+        ] },
+      { q: `מה יודפס?<pre>n = 1\nwhile n < 4:\n    print(n)\n    n = n + 1</pre>`, tag: "איך while רץ",
+        opts: ["1 2 3", "1 2 3 4", "1", "בלי סוף"], a: 0,
+        why: "ההדפסה היא 1, 2, 3. כש-n מגיע ל-4, התנאי 4 < 4 לא נכון והלולאה נגמרת.",
+        alts: [
+          { q: `מה יודפס?<pre>k = 2\nwhile k <= 4:\n    print(k)\n    k = k + 1</pre>`,
+            opts: ["2 3 4", "2 3", "2 3 4 5", "3 4 5"], a: 0,
+            why: "סיבובים: k=2 (2<=4 כן), k=3 (כן), k=4 (4<=4 כן, כי <= כולל שוויון), k=5 (לא, יוצאים). מודפס 2, 3, 4." },
+          { q: `מה יודפס?<pre>n = 0\nwhile n < 3:\n    n = n + 1\n    print(n)</pre>`,
+            opts: ["1 2 3", "0 1 2", "0 1 2 3", "1 2"], a: 0,
+            why: "כאן קודם מגדילים ורק אחר כך מדפיסים. סיבוב 1: n הופך ל-1 ומודפס. סיבוב 2: 2. סיבוב 3: 3. אחר כך 3 < 3 לא נכון ויוצאים." },
+          { q: `מה יודפס?<pre>n = 10\nwhile n > 7:\n    print(n)\n    n = n - 1</pre>`,
+            opts: ["10 9 8", "10 9 8 7", "9 8 7", "10"], a: 0,
+            why: "n יורד: 10, 9, 8 (כולם גדולים מ-7). כש-n הוא 7, התנאי 7 > 7 לא נכון ויוצאים." }
+        ] },
+      { q: `מה הבעיה בקוד הזה?<pre>x = 1\nwhile x < 5:\n    print(x)</pre>`, tag: "לולאה אינסופית",
+        opts: ["אין בעיה, מודפס 1 2 3 4", "x אף פעם לא משתנה, אז הלולאה לא נגמרת", "חסרות נקודתיים", "while לא עובד עם מספרים"], a: 1,
+        why: "x נשאר 1 לנצח, אז x < 5 תמיד נכון. צריך להוסיף x = x + 1 בתוך הלולאה." },
+      { q: `מה יודפס?<pre>x = 10\nwhile x < 5:\n    print("A")\nprint("B")</pre>`, tag: "איך while רץ",
+        opts: ["A ואחריו B", "רק B", "A בלי סוף", "כלום"], a: 1,
+        why: "10 < 5 לא נכון כבר מההתחלה, אז הלולאה לא רצה אף פעם. B מחוץ ללולאה ולכן רץ.",
+        alts: [
+          { q: `מה יודפס?<pre>x = 5\nwhile x < 5:\n    print("A")\nprint("B")</pre>`,
+            opts: ["רק B", "A ואחריו B", "A בלי סוף", "כלום"], a: 0,
+            why: "5 < 5 לא נכון (5 לא קטן מעצמו), אז הלולאה לא רצה אף פעם. B מחוץ ללולאה, ולכן רץ." },
+          { q: `מה יודפס?<pre>x = 3\nwhile x < 5:\n    print("A")\n    x = x + 1\nprint("B")</pre>`,
+            opts: ["A, A, B", "A, B, A, B", "A, A, A, B", "רק B"], a: 0,
+            why: "x=3 (כן): A. x=4 (כן): A. x=5: 5 < 5 לא נכון, יוצאים. B לא מוזח, ולכן מודפס פעם אחת בסוף." }
+        ] },
+      { q: "רוצים לשאול סיסמה שוב ושוב עד שהמשתמש מקליד נכון. מה מתאים?", tag: "for או while",
+        opts: ["for, כי זה תמיד עדיף", "while, כי לא יודעים מראש כמה ניסיונות יהיו", "if לבד", "print"], a: 1,
+        why: "חוזרים עד שמשהו קורה, ולא מספר קבוע של פעמים. זה בדיוק while." },
+      { q: `מה יודפס?<pre>x = 1\nwhile x < 20:\n    x = x * 3\nprint(x)</pre>`, tag: "איך while רץ",
+        opts: ["9", "27", "20", "3 9 27"], a: 1,
+        why: "x עובר 1 → 3 → 9 → 27. כש-x הוא 27, התנאי 27 < 20 לא נכון. ה-print מחוץ ללולאה, אז מודפס רק 27.",
+        alts: [
+          { q: `מה יודפס?<pre>x = 2\nwhile x < 30:\n    x = x * 2\nprint(x)</pre>`,
+            opts: ["32", "16", "4 8 16 32", "30"], a: 0,
+            why: "x עובר 2 → 4 → 8 → 16 → 32. כש-x הוא 32, התנאי 32 < 30 לא נכון. ה-print מחוץ ללולאה, אז מודפס רק 32." },
+          { q: `מה יודפס?<pre>total = 0\nn = 1\nwhile n <= 3:\n    total = total + n\n    n = n + 1\nprint(total)</pre>`,
+            opts: ["6", "3", "1 3 6", "10"], a: 0,
+            why: "n=1: total=1. n=2: total=3. n=3 (3<=3 כן): total=6. n=4: יוצאים. ה-print מחוץ ללולאה ומדפיס 6." }
+        ] },
+      { q: `🔍 טבלת מעקב: מה הערך של n בסוף הסיבוב השני?<pre>n = 1\nwhile n < 10:\n    n = n + 3</pre>`, tag: "טבלת מעקב",
+        opts: ["7", "4", "10", "5"], a: 0,
+        why: "סיבוב 1: n מתחיל ב-1 ונגמר ב-4. סיבוב 2: מתחיל ב-4 ונגמר ב-7.",
+        alts: [
+          { q: `🔍 טבלת מעקב: כמה סיבובים תרוץ הלולאה?<pre>n = 0\nwhile n < 6:\n    n = n + 2</pre>`,
+            opts: ["3", "6", "2", "4"], a: 0,
+            why: "n בתחילת כל סיבוב: 0, 2, 4. כשהוא 6, התנאי 6 < 6 לא נכון. כלומר 3 סיבובים." },
+          { q: `🔍 טבלת מעקב: מה הערך של n אחרי הלולאה?<pre>n = 1\nwhile n < 10:\n    n = n + 4</pre>`,
+            opts: ["13", "9", "10", "12"], a: 0,
+            why: "n עובר 1 → 5 → 9 → 13. ב-9 התנאי עוד נכון (9 < 10), אז מוסיפים 4 עוד פעם. ב-13 יוצאים." }
+        ] },
+      { q: "איזו שורה כתובה נכון?", tag: "כתיב של while",
+        opts: ["while x < 10", "while (x < 10)", "while x < 10:", "while x < 10 do:"], a: 2,
+        why: "while, תנאי, ונקודתיים בסוף, בדיוק כמו if." }
+    ],
+    exercises: [
+      { title: "ספירה לאחור",
+        task: "השתמשו ב-while כדי להדפיס ספירה לאחור מ-5 עד 1 (כל מספר בשורה), ובסוף, אחרי הלולאה, הדפיסו Go!",
+        starter: "",
+        hint: 'count = 5\nwhile count > 0:\n    print(count)\n    count = count - 1\nprint("Go!")',
+        check: (lines, code) => {
+          if (!has(code, /\bwhile\b/)) return { ok: false, msg: "צריך להשתמש ב-while." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.filter(s => s === "Go!").length > 1) return { ok: false, msg: "Go! הודפס יותר מפעם אחת. הוציאו את ה-print שלו מהלולאה (בלי רווחים בהתחלה)." };
+          const d = diffLines(lines, ["5", "4", "3", "2", "1", "Go!"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "שיגור מוצלח! 🚀" };
+        } },
+      { title: "מכפילים עד 100",
+        task: "התחילו ממשתנה n = 1. כל עוד n קטן מ-100, הדפיסו אותו והכפילו אותו ב-2. (התוצאה: 1, 2, 4, 8 ... 64)",
+        starter: "",
+        hint: "n = 1\nwhile n < 100:\n    print(n)\n    n = n * 2",
+        check: (lines, code) => {
+          if (!has(code, /\bwhile\b/)) return { ok: false, msg: "צריך להשתמש ב-while." };
+          const d = diffLines(lines, ["1", "2", "4", "8", "16", "32", "64"]);
+          if (d && lines.map(s => s.trim()).includes("128")) return { ok: false, msg: "הודפס גם 128. בדקו את הסדר: קודם print ורק אחר כך מכפילים, והתנאי הוא n < 100." };
+          return d ? { ok: false, msg: d } : { ok: true, msg: "מצוין! המספרים גדלים מהר, ו-while עצר בדיוק בזמן. 📈" };
+        } },
+      { title: "אתגר: כמה חודשים לחסוך?",
+        task: "רוצים לחסוך 1000 שקלים, ובכל חודש חוסכים 250. בעזרת while, חשבו כמה חודשים זה ייקח. בסוף הדפיסו שורה אחת: Months: ואחריה מספר החודשים.",
+        starter: "",
+        hint: 'money = 0\nmonths = 0\nwhile money < 1000:\n    money = money + 250\n    months = months + 1\nprint("Months:", months)',
+        check: (lines, code) => {
+          if (!has(code, /\bwhile\b/)) return { ok: false, msg: "צריך להשתמש ב-while." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.length > 1 && out.every(s => s.startsWith("Months"))) return { ok: false, msg: "השורה הודפסה כמה פעמים. ה-print צריך להיות אחרי הלולאה, בלי רווחים בהתחלה." };
+          const d = diffLines(lines, ["Months: 4"]);
+          if (d && out.includes("Months: 5")) return { ok: false, msg: "יצא 5, וצריך 4. בדקו את התנאי: ממשיכים לחסוך רק כל עוד money < 1000." };
+          return d ? { ok: false, msg: d } : { ok: true, msg: "בדיוק 4 חודשים! 💰 שימו לב שלא הייתם צריכים לחשב את זה בעצמכם." };
+        } }
+    ]
+  },
+  {
+    id: "lists",
+    title: "שיעור 7: רשימות, הרבה ערכים בקופסה אחת",
+    minutes: 15,
+    explain: [
+      {
+        title: "מה זו רשימה?",
+        html: `<p>משתנה רגיל מחזיק ערך אחד. <b>רשימה</b> (list) מחזיקה הרבה ערכים לפי סדר, בתוך סוגריים מרובעים <code>[ ]</code> עם פסיקים:</p>
+<pre>fruits = ["apple", "banana", "cherry"]
+print(fruits)
+<span class="res"># ['apple', 'banana', 'cherry']</span></pre>
+               <p>אפשר רשימה של מספרים, של טקסטים, ואפילו רשימה ריקה: <code>items = []</code>.</p>`
+      },
+      {
+        title: "לשלוף ערך לפי מקום",
+        html: `<p>כל ערך ברשימה נמצא ב<b>מקום</b> (index). הספירה מתחילה ב-<b>0</b>!</p>
+<pre>fruits = ["apple", "banana", "cherry"]
+print(fruits[0])    <span class="res"># apple</span>
+print(fruits[2])    <span class="res"># cherry</span>
+print(fruits[-1])   <span class="res"># cherry   (מינוס 1 = האחרון)</span></pre>
+               <p>אם תבקשו <code>fruits[3]</code>, מקום שלא קיים, תקבלו <code>IndexError</code>.</p>`
+      },
+      {
+        title: "len ו-append",
+        html: `<ul>
+                 <li><code>len(fruits)</code> מחזיר כמה ערכים יש ברשימה (length, אורך).</li>
+                 <li><code>fruits.append("kiwi")</code> מוסיף ערך לסוף הרשימה. שימו לב לנקודה.</li>
+               </ul>
+<pre>items = []
+items.append("milk")
+items.append("bread")
+print(items)        <span class="res"># ['milk', 'bread']</span>
+print(len(items))   <span class="res"># 2</span></pre>`
+      },
+      {
+        title: "לעבור על רשימה עם for",
+        html: `<p>הכוח האמיתי: for עובר על כל הערכים ברשימה, אחד-אחד:</p>
+<pre>prices = [10, 25, 5]
+total = 0
+for p in prices:
+    print(p)
+    total = total + p
+print("Total:", total)
+<span class="res"># 10
+# 25
+# 5
+# Total: 40</span></pre>
+               <p>ועוד דבר קטן: חילוק עם <code>/</code> נותן מספר עשרוני, למשל <code>40 / 3</code> נותן <code>13.333...</code>, ו-<code>10 / 4</code> נותן <code>2.5</code>.</p>`
+      }
+    ],
+    quiz: [
+      { q: `חזרה: מה יודפס?<pre>for i in range(1, 5):\n    if i >= 3:\n        print(i)\nprint("End")</pre>`, tag: "חזרה: השוואות ובתוך/מחוץ ללולאה",
+        opts: ["3 4 End", "4 End", "1 2 3 4 End", "3 End 4 End"], a: 0,
+        why: "i עובר על 1, 2, 3, 4. רק 3 ו-4 הם >= 3 (3 גדול או שווה ל-3). End לא מוזח, ולכן הוא מחוץ ללולאה ומודפס פעם אחת בסוף.",
+        alts: [
+          { q: `חזרה: מה יודפס?<pre>for i in range(1, 5):\n    if i > 2:\n        print(i)\nprint("Done")</pre>`,
+            opts: ["3 4 Done", "2 3 4 Done", "3 Done 4 Done", "3 4"], a: 0,
+            why: "רק 3 ו-4 גדולים מ-2 (2 > 2 לא נכון). Done מחוץ ללולאה, ולכן מודפס פעם אחת בסוף." },
+          { q: `חזרה משיעור 6: מה יודפס?<pre>n = 1\nwhile n <= 3:\n    print(n)\n    n = n + 1\nprint("Bye")</pre>`,
+            opts: ["1 2 3 Bye", "1 Bye 2 Bye 3 Bye", "1 2 Bye", "1 2 3 4 Bye"], a: 0,
+            why: "טבלת מעקב: n=1, 2, 3 התנאי נכון ומודפס. n=4: 4 <= 3 לא נכון, יוצאים. Bye מחוץ ללולאה, פעם אחת." },
+          { q: `חזרה: מה יודפס?<pre>for i in range(4):\n    if i >= 2:\n        print("Big")\n    print(i)</pre>`,
+            opts: ["0 1 Big 2 Big 3", "Big 2 Big 3", "0 1 2 3 Big", "0 1 Big Big 2 3"], a: 0,
+            why: "print(i) בתוך הלולאה אבל מחוץ ל-if, ולכן רץ בכל סיבוב. Big מודפס רק כש-i הוא 2 או 3, לפני המספר." }
+        ] },
+      { q: `מה יודפס?<pre>colors = ["red", "green", "blue"]\nprint(colors[1])</pre>`, tag: "מקום ברשימה",
+        opts: ["red", "green", "blue", "הודעת שגיאה"], a: 1,
+        why: "הספירה מתחילה ב-0: red במקום 0, green במקום 1." },
+      { q: `מה יודפס?<pre>nums = [4, 8, 15, 16]\nprint(len(nums))</pre>`, tag: "len",
+        opts: ["3", "4", "16", "43"], a: 1,
+        why: "len סופר כמה ערכים יש ברשימה: 4." },
+      { q: `מה יש ב-items אחרי הקוד?<pre>items = ["a"]\nitems.append("b")\nitems.append("c")</pre>`, tag: "append",
+        opts: ['["a"]', '["c", "b", "a"]', '["a", "b", "c"]', '["b", "c"]'], a: 2,
+        why: "append מוסיף לסוף הרשימה, לפי הסדר." },
+      { q: `מה יודפס?<pre>pets = ["cat", "dog"]\nprint(pets[2])</pre>`, tag: "מקום ברשימה",
+        opts: ["dog", "cat", "IndexError (שגיאה)", "כלום"], a: 2,
+        why: "יש רק מקומות 0 ו-1. מקום 2 לא קיים, ולכן מתקבלת IndexError." },
+      { q: `מה יודפס?<pre>total = 0\nfor x in [1, 2, 3]:\n    total = total + x\nprint(total)</pre>`, tag: "לולאה על רשימה",
+        opts: ["6", "123", "3", "1 2 3"], a: 0,
+        why: "for עובר על 1, 2, 3 ומוסיף כל אחד ל-total: 1 + 2 + 3 = 6." },
+      { q: `איך שולפים את הערך האחרון ברשימה?<pre>names = ["Dan", "Noa", "Avi"]</pre>`, tag: "מקום ברשימה",
+        opts: ["names[3]", "names[-1]", "names[last]", "names(2)"], a: 1,
+        why: "מינוס 1 הוא תמיד האחרון. names[2] גם עובד כאן, אבל names[3] לא קיים." }
+    ],
+    exercises: [
+      { title: "הראשון והאחרון",
+        task: 'צרו רשימה colors עם הערכים "red", "green", "blue" (בסדר הזה). הדפיסו את הצבע הראשון ואחריו את האחרון, כל אחד בשורה, בעזרת מקום ברשימה.',
+        starter: "",
+        hint: 'colors = ["red", "green", "blue"]\nprint(colors[0])\nprint(colors[-1])',
+        check: (lines, code) => {
+          if (!has(code, /colors\s*=\s*\[/)) return { ok: false, msg: "צרו רשימה: colors = [\"red\", \"green\", \"blue\"]" };
+          if (!has(code, /colors\s*\[\s*-?\d+\s*\]/)) return { ok: false, msg: "שלפו את הערכים מהרשימה עם colors[...] במקום להקליד אותם." };
+          const d = diffLines(lines, ["red", "blue"]);
+          if (d && lines.map(s => s.trim()).includes("green")) return { ok: false, msg: "הודפס green. זכרו: הספירה מתחילה ב-0, והאחרון הוא [-1] או [2]." };
+          return d ? { ok: false, msg: d } : { ok: true, msg: "מעולה! 🎨 שלפתם ערכים לפי מקום." };
+        } },
+      { title: "רשימת קניות",
+        task: 'התחילו מרשימה ריקה items = []. הוסיפו לה בעזרת append את "milk", "bread" ו-"eggs". אחר כך, בלולאת for, הדפיסו כל פריט בשורה. בסוף הדפיסו Total: ואחריו מספר הפריטים (עם len).',
+        starter: "",
+        hint: 'items = []\nitems.append("milk")\nitems.append("bread")\nitems.append("eggs")\nfor item in items:\n    print(item)\nprint("Total:", len(items))',
+        check: (lines, code) => {
+          if (!has(code, /\.append\s*\(/)) return { ok: false, msg: "הוסיפו את הפריטים עם items.append(...)." };
+          if (!has(code, /\bfor\b/)) return { ok: false, msg: "הדפיסו את הפריטים עם לולאת for." };
+          if (!has(code, /len\s*\(/)) return { ok: false, msg: "את מספר הפריטים חשבו עם len(items)." };
+          const d = diffLines(lines, ["milk", "bread", "eggs", "Total: 3"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "הרשימה מוכנה לסופר! 🛒" };
+        } },
+      { title: "אתגר: ממוצע ציונים",
+        task: "נתונה הרשימה grades = [90, 75, 100, 60]. בעזרת לולאת for, חשבו את סכום הציונים. אחר כך הדפיסו Average: ואחריו הממוצע (הסכום חלקי מספר הציונים).",
+        starter: "grades = [90, 75, 100, 60]\n",
+        hint: 'grades = [90, 75, 100, 60]\ntotal = 0\nfor g in grades:\n    total = total + g\nprint("Average:", total / len(grades))',
+        check: (lines, code) => {
+          if (!has(code, /\bfor\b/)) return { ok: false, msg: "חשבו את הסכום עם לולאת for." };
+          if (!has(code, /grades\s*=\s*\[\s*90\s*,\s*75\s*,\s*100\s*,\s*60\s*\]/)) return { ok: false, msg: "השאירו את הרשימה grades = [90, 75, 100, 60] כמו שהיא." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.includes("Average: 81")) return { ok: false, msg: "יצא 81 ולא 81.25. השתמשו ב-/ רגיל לחילוק." };
+          if (out.length > 1 && out.every(s => s.startsWith("Average"))) return { ok: false, msg: "הממוצע הודפס בכל סיבוב. הוציאו את ה-print מהלולאה." };
+          const d = diffLines(lines, ["Average: 81.25"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "ממוצע 81.25. חישבתם כמו מנתחי נתונים! 📊" };
+        } }
+    ]
+  },
+  {
+    id: "functions",
+    title: "שיעור 8: פונקציות, קוד שנותנים לו שם",
+    minutes: 15,
+    explain: [
+      {
+        title: "מה זו פונקציה?",
+        html: `<p><b>פונקציה</b> היא קבוצת שורות שנותנים לה שם, ואז אפשר להפעיל אותה כמה פעמים שרוצים. כבר הכרתם פונקציות: <code>print</code>, <code>input</code>, <code>len</code>. עכשיו נכתוב משלנו:</p>
+<pre>def greet():
+    print("Hello!")
+    print("Nice to meet you")
+
+greet()
+greet()</pre>
+               <ul>
+                 <li><code>def</code> (מ-define, להגדיר) <b>מגדיר</b> את הפונקציה. בשלב הזה עוד לא מודפס כלום!</li>
+                 <li><code>greet()</code> <b>מפעיל</b> אותה (קוראים לזה "לקרוא לפונקציה"). כאן היא רצה פעמיים, אז מודפסות 4 שורות.</li>
+                 <li>כרגיל: נקודתיים בסוף, ו-4 רווחים בשורות שבתוך הפונקציה.</li>
+               </ul>`
+      },
+      {
+        title: "לתת לפונקציה מידע",
+        html: `<p>בתוך הסוגריים אפשר לשים <b>פרמטר</b>, משתנה שמקבל ערך בכל קריאה:</p>
+<pre>def greet(name):
+    print("Hello", name)
+
+greet("Dana")    <span class="res"># Hello Dana</span>
+greet("Avi")     <span class="res"># Hello Avi</span></pre>
+               <p>בכל קריאה, <code>name</code> מקבל את מה ששמנו בסוגריים.</p>`
+      },
+      {
+        title: "return: פונקציה שמחזירה תשובה",
+        html: `<p><code>return</code> מחזיר תוצאה מהפונקציה למי שקרא לה. ואז אפשר לשמור אותה במשתנה או לחשב איתה:</p>
+<pre>def double(n):
+    return n * 2
+
+x = double(5)
+print(x)              <span class="res"># 10</span>
+print(double(7) + 1)  <span class="res"># 15</span></pre>
+               <p><b>ההבדל:</b> <code>print</code> רק מציג על המסך. <code>return</code> מחזיר ערך שאפשר להמשיך לעבוד איתו. פונקציה בלי return מחזירה <code>None</code> ("כלום").</p>`
+      },
+      {
+        title: "🔍 טבלת מעקב: מה המחשב עושה עם פונקציה",
+        html: `<p>גם כאן לא מנחשים. עוקבים אחרי הקוד <b>שורה-שורה</b>, כמו המחשב:</p>
+<pre>def double(n):
+    return n * 2
+
+print("Start")
+x = double(5)
+print(x)</pre>
+<table class="trace">
+  <tr><th>צעד</th><th>השורה</th><th>מה המחשב עושה</th><th>מה מודפס</th></tr>
+  <tr><td>1</td><td><code>def double(n):</code></td><td>רק <b>לומד</b> את הפונקציה ושומר אותה. לא מריץ את מה שבפנים!</td><td>—</td></tr>
+  <tr><td>2</td><td><code>print("Start")</code></td><td>מדפיס</td><td>Start</td></tr>
+  <tr><td>3</td><td><code>double(5)</code></td><td><b>קריאה</b> (שם + סוגריים): קופץ לתוך הפונקציה, ו-n מקבל 5</td><td>—</td></tr>
+  <tr><td>4</td><td><code>return n * 2</code></td><td>מחזיר 10 <b>לשורה שקראה</b>. לא מדפיס! ואז x = 10</td><td>—</td></tr>
+  <tr><td>5</td><td><code>print(x)</code></td><td>מדפיס את x</td><td>10</td></tr>
+</table>
+<p><b>print מול return</b>, באותה פונקציה בשתי גרסאות:</p>
+<table class="trace">
+  <tr><th></th><th><code>def a(n):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(n * 2)</code></th><th><code>def b(n):<br>&nbsp;&nbsp;&nbsp;&nbsp;return n * 2</code></th></tr>
+  <tr><td>הקריאה <code>a(5)</code> / <code>b(5)</code> מציגה משהו על המסך?</td><td>כן, 10</td><td>לא, כלום</td></tr>
+  <tr><td>מה חוזר לשורה שקראה?</td><td>None ("כלום")</td><td>10</td></tr>
+  <tr><td><code>x = ...(5)</code> ואז <code>print(x)</code></td><td>10, ואחר כך None</td><td>10</td></tr>
+</table>
+               <p>ארבעה כללים:</p>
+               <ul>
+                 <li><code>def</code> הוא כמו <b>מתכון</b>: כותבים אותו, אבל עוד לא מבשלים.</li>
+                 <li>הפונקציה רצה רק כשיש <b>קריאה</b>: השם שלה עם סוגריים, למשל <code>double(5)</code>. כל קריאה = עוד ריצה אחת.</li>
+                 <li><code>print</code> = מציג על <b>המסך</b>. <code>return</code> = מחזיר ערך <b>לקוד</b> שקרא, ושם אפשר לשמור אותו או להדפיס אותו.</li>
+                 <li><code>return</code> לבד לא מדפיס כלום. כדי לראות את הערך צריך <code>print(...)</code> מסביב לקריאה.</li>
+               </ul>
+               <p>💡 בחידון, כשיש פונקציה, עברו על הקוד שורה-שורה ושאלו: "האם יש כאן קריאה? ואם כן, לאן הולך הערך?"</p>`
+      },
+      {
+        title: "פונקציה עם if, וטעויות נפוצות",
+        html: `<p>בתוך פונקציה אפשר להשתמש בכל מה שלמדנו:</p>
+<pre>def check_age(age):
+    if age >= 18:
+        return "Adult"
+    else:
+        return "Child"
+
+print(check_age(30))   <span class="res"># Adult</span></pre>
+               <p>טעויות נפוצות:</p>
+               <ul>
+                 <li>קוראים לפונקציה <b>לפני</b> שהגדרנו אותה → <code>NameError</code>. קודם def, אחר כך הקריאה.</li>
+                 <li>שוכחים סוגריים: <code>greet</code> בלי <code>()</code> לא מפעיל כלום.</li>
+                 <li>הקריאה לפונקציה מוזחת בטעות ונמצאת בתוך ה-def.</li>
+               </ul>`
+      }
+    ],
+    quiz: [
+      { q: `חזרה משיעור 7: מה יודפס?<pre>nums = [5, 10, 15]\nprint(nums[0] + nums[-1])</pre>`, tag: "חזרה: רשימות",
+        opts: ["15", "20", "25", "510"], a: 1,
+        why: "nums[0] הוא 5, nums[-1] הוא 15, וביחד 20." },
+      { q: `מה יודפס כשמריצים את הקוד הזה?<pre>def hello():\n    print("Hi")</pre>`, tag: "הגדרה מול קריאה",
+        opts: ["Hi", "כלום", "hello", "הודעת שגיאה"], a: 1,
+        why: "def רק מגדיר את הפונקציה. בלי קריאה hello() היא לא רצה.",
+        alts: [
+          { q: `מה יודפס?<pre>def hello():\n    print("Hi")\n\nprint("Bye")</pre>`,
+            opts: ["Hi Bye", "Bye", "Hi", "כלום"], a: 1,
+            why: "def רק מגדיר. אין קריאה hello(), אז Hi לא מודפס. רק print(\"Bye\") רץ." },
+          { q: `מה יודפס?<pre>print("A")\ndef show():\n    print("B")\nprint("C")</pre>`,
+            opts: ["A B C", "A C", "A", "B"], a: 1,
+            why: "השורה print(\"B\") נמצאת בתוך def, ואף אחד לא קורא ל-show(). לכן רק A ו-C." },
+          { q: `מה יודפס?<pre>def hello():\n    print("Hi")\n\nhello</pre>`,
+            opts: ["Hi", "כלום", "hello", "הודעת שגיאה"], a: 1,
+            why: "בלי סוגריים זו לא קריאה. רק hello() מפעיל את הפונקציה." }
+        ] },
+      { q: `כמה פעמים יודפס Hi?<pre>def hello():\n    print("Hi")\n\nhello()\nhello()\nhello()</pre>`, tag: "הגדרה מול קריאה",
+        opts: ["1", "3", "4", "0"], a: 1,
+        why: "כל קריאה hello() מריצה את הפונקציה פעם אחת. יש 3 קריאות.",
+        alts: [
+          { q: `מה יודפס?<pre>def beep():\n    print("Beep")\n\nbeep()\nprint("End")\nbeep()</pre>`,
+            opts: ["Beep End Beep", "Beep Beep End", "End", "Beep End"], a: 0,
+            why: "המחשב עובר שורה-שורה: קריאה (Beep), אחר כך End, ואחר כך עוד קריאה (Beep)." },
+          { q: `כמה פעמים יודפס Hi?<pre>def hello():\n    print("Hi")\n\nfor i in range(3):\n    hello()</pre>`,
+            opts: ["1", "3", "4", "0"], a: 1,
+            why: "הקריאה hello() נמצאת בתוך הלולאה, שרצה 3 סיבובים. כל סיבוב = קריאה אחת." },
+          { q: `כמה פעמים יודפס Hi?<pre>def hello():\n    print("Hi")\n    print("Hi")\n\nhello()\nhello()</pre>`,
+            opts: ["2", "4", "1", "6"], a: 1,
+            why: "כל קריאה מריצה את כל מה שבתוך הפונקציה: 2 שורות. 2 קריאות × 2 = 4." }
+        ] },
+      { q: `מה יודפס?<pre>def greet(name):\n    print("Hi", name)\n\ngreet("Noa")</pre>`, tag: "פרמטרים",
+        opts: ["Hi name", "Hi Noa", "Noa", "הודעת שגיאה"], a: 1,
+        why: "בקריאה, name מקבל את \"Noa\"." },
+      { q: `מה יודפס?<pre>def add(a, b):\n    return a + b\n\nprint(add(3, 4))</pre>`, tag: "return",
+        opts: ["a + b", "34", "7", "None"], a: 2,
+        why: "a מקבל 3, b מקבל 4, והפונקציה מחזירה 7, ש-print מציג." },
+      { q: `מה יודפס בשורה האחרונה?<pre>def show(n):\n    print(n * 2)\n\nx = show(5)\nprint(x)</pre>`, tag: "print מול return",
+        opts: ["10", "None", "5", "show"], a: 1,
+        why: "show מדפיסה 10, אבל אין בה return, אז היא מחזירה None, וזה מה שנשמר ב-x.",
+        alts: [
+          { q: `מה יודפס בשורה האחרונה?<pre>def show(n):\n    return n * 2\n\nx = show(5)\nprint(x)</pre>`,
+            opts: ["10", "None", "5", "show"], a: 0,
+            why: "הפעם יש return: הפונקציה מחזירה 10, והוא נשמר ב-x." },
+          { q: `מה יודפס (כל השורות)?<pre>def show(n):\n    print(n + 1)\n\nx = show(3)\nprint(x)</pre>`,
+            opts: ["4 None", "4 4", "None", "4"], a: 0,
+            why: "הקריאה show(3) מדפיסה 4. אין return, אז x מקבל None, ו-print(x) מדפיס None." },
+          { q: `מה יודפס?<pre>def add_one(n):\n    return n + 1\n\nprint(add_one(2) + add_one(3))</pre>`,
+            opts: ["7", "34", "None", "5"], a: 0,
+            why: "add_one(2) מחזיר 3, add_one(3) מחזיר 4. מחברים: 7, ו-print מציג." }
+        ] },
+      { q: `מה יודפס?<pre>def triple(n):\n    return n * 3\n\ntriple(4)\nprint("Done")</pre>`, tag: "print מול return",
+        opts: ["12 Done", "Done", "12", "None Done"], a: 1,
+        why: "triple(4) מחזיר 12, אבל אף אחד לא מדפיס או שומר אותו. return לבד לא מציג כלום. לכן רק Done.",
+        alts: [
+          { q: `מה יודפס?<pre>def triple(n):\n    print(n * 3)\n\ntriple(4)\nprint("Done")</pre>`,
+            opts: ["12 Done", "Done", "12", "None Done"], a: 0,
+            why: "הפעם יש print בתוך הפונקציה, אז הקריאה triple(4) מציגה 12. אחריה Done." },
+          { q: `מה יודפס?<pre>def get_name():\n    return "Dana"\n\nname = get_name()\nprint("Hi", name)</pre>`,
+            opts: ["Hi Dana", "Hi name", "Dana Hi Dana", "Hi None"], a: 0,
+            why: "get_name() מחזיר \"Dana\" (בלי להדפיס), והוא נשמר ב-name. רק print(\"Hi\", name) מציג." }
+        ] },
+      { q: "איזו שורה מגדירה פונקציה נכון?", tag: "כתיב של def",
+        opts: ["def square(n):", "def square n:", "function square(n):", "def square(n)"], a: 0,
+        why: "def, שם, פרמטרים בסוגריים, ונקודתיים בסוף." }
+    ],
+    exercises: [
+      { title: "הפונקציה הראשונה שלכם",
+        task: "הגדירו פונקציה say_hi שמדפיסה Hi!. אחר כך קראו לה 3 פעמים.",
+        starter: "",
+        hint: 'def say_hi():\n    print("Hi!")\n\nsay_hi()\nsay_hi()\nsay_hi()',
+        check: (lines, code) => {
+          if (!has(code, /def\s+say_hi\s*\(\s*\)\s*:/)) return { ok: false, msg: "הגדירו את הפונקציה כך: def say_hi():" };
+          if ((code.match(/print\s*\(/g) || []).length > 1) return { ok: false, msg: "שימו print אחד בלבד, בתוך הפונקציה. את החזרה עושות הקריאות." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (!out.length) return { ok: false, msg: "לא הודפס כלום. הגדרתם את הפונקציה, אבל צריך גם לקרוא לה: say_hi() (בלי רווחים בהתחלה)." };
+          const d = diffLines(lines, ["Hi!", "Hi!", "Hi!"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "הפונקציה הראשונה שלכם עובדת! 🎉" };
+        } },
+      { title: "פונקציה שמחזירה תשובה",
+        task: "הגדירו פונקציה square שמקבלת מספר n ומחזירה (עם return) את n כפול n. אחר כך הדפיסו את square(4) ואת square(9), כל אחד בשורה.",
+        starter: "",
+        hint: "def square(n):\n    return n * n\n\nprint(square(4))\nprint(square(9))",
+        check: (lines, code) => {
+          if (!has(code, /def\s+square\s*\(\s*\w+\s*\)\s*:/)) return { ok: false, msg: "הגדירו: def square(n):" };
+          if (!has(code, /\breturn\b/)) return { ok: false, msg: "הפונקציה צריכה להחזיר את התוצאה עם return, ולא להדפיס אותה." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.includes("None")) return { ok: false, msg: "הודפס None, כלומר הפונקציה לא החזירה כלום. בדקו את ה-return." };
+          const d = diffLines(lines, ["16", "81"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "מצוין! הפונקציה מחשבת ומחזירה תשובה. ✨" };
+        } },
+      { title: "אתגר: עבר או נכשל",
+        task: "הגדירו פונקציה result שמקבלת ציון ומחזירה Pass אם הוא 60 ומעלה, ו-Fail אחרת. אחר כך, בלולאת for על הרשימה scores = [95, 40, 70, 55], הדפיסו לכל ציון שורה כמו: 95 Pass",
+        starter: "scores = [95, 40, 70, 55]\n",
+        hint: 'def result(score):\n    if score >= 60:\n        return "Pass"\n    else:\n        return "Fail"\n\nscores = [95, 40, 70, 55]\nfor s in scores:\n    print(s, result(s))',
+        check: (lines, code) => {
+          if (!has(code, /def\s+result\s*\(/)) return { ok: false, msg: "הגדירו פונקציה בשם result: def result(score):" };
+          if (!has(code, /\breturn\b/)) return { ok: false, msg: "הפונקציה צריכה להחזיר (return) את Pass או Fail." };
+          if (!has(code, /\bfor\b/)) return { ok: false, msg: "עברו על הציונים עם לולאת for." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.some(s => s.endsWith("None"))) return { ok: false, msg: "הודפס None, כלומר result לא החזירה ערך. בדקו את ה-return (בתוך ה-if וגם בתוך ה-else)." };
+          const d = diffLines(lines, ["95 Pass", "40 Fail", "70 Pass", "55 Fail"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "אלופים! שילבתם פונקציה, if, רשימה ולולאה. זה כבר קוד אמיתי. 🏆" };
+        } }
+    ]
+  },
+  {
+    id: "project1",
+    optional: true, // תרגול נוסף: לא נועל את מה שבא אחריו
+    title: "🛠️ פרויקט: מעקב הוצאות שבועי",
+    minutes: 30,
+    explain: [
+      {
+        title: "מה בונים?",
+        html: `<p>תוכנית אמיתית, שימושית: <b>מעקב הוצאות</b>. היא שואלת מה התקציב, ואז מקבלת הוצאות אחת אחרי השנייה עד שכותבים <code>done</code>. בסוף היא מציגה דוח:</p>
+<pre>Budget? 300
+Expense? 50
+Expense? 120
+Expense? 30
+Expense? done
+Total: 200
+Biggest: 120
+Average: 66.66666666666667
+OK</pre>
+               <p>אין כאן כמעט חומר חדש. זה <b>כל מה שלמדתם</b>, ביחד: input, while, רשימה ו-append, for, if, ופונקציות עם return.</p>
+               <p>בונים בשלבים, כמו מתכנתים אמיתיים: כל שלב הוא חלק קטן שעובד, ובסוף מחברים הכול.</p>
+               <ol>
+                 <li>לאסוף הוצאות לרשימה</li>
+                 <li>פונקציה שמחשבת סכום</li>
+                 <li>פונקציה שמוצאת את הגדולה ביותר</li>
+                 <li>פונקציה לממוצע</li>
+                 <li>אתגר: הכול ביחד</li>
+               </ol>`
+      },
+      {
+        title: "שני דברים קטנים לפני שמתחילים",
+        html: `<p><b>1. input בתוך לולאה</b>: לשאול שוב ושוב, עד שכותבים done:</p>
+<pre>expenses = []
+answer = ""
+while answer != "done":
+    answer = input("Expense? ")
+    if answer != "done":
+        expenses.append(int(answer))
+print(expenses)</pre>
+<table class="trace">
+  <tr><th>סיבוב</th><th>האם <code>answer != "done"</code>?</th><th>הקלידו</th><th>expenses בסוף הסיבוב</th></tr>
+  <tr><td>1</td><td>כן ("" שונה מ-done)</td><td>50</td><td>[50]</td></tr>
+  <tr><td>2</td><td>כן</td><td>20</td><td>[50, 20]</td></tr>
+  <tr><td>3</td><td>כן</td><td>done</td><td>[50, 20] (ה-if מונע להכניס את done)</td></tr>
+  <tr class="exit"><td>—</td><td>לא, יוצאים</td><td></td><td></td></tr>
+</table>
+               <p>באפליקציה, כש-input נמצא בתוך לולאה, כותבים בתיבה את <b>כל</b> התשובות מופרדות בפסיק: <code>50, 20, done</code></p>
+               <p><b>2. חילוק עם <code>/</code></b> נותן תמיד מספר עם נקודה: <code>180 / 3</code> הוא <code>60.0</code>, ו-<code>200 / 3</code> הוא <code>66.66666666666667</code>. זה תקין.</p>`
+      }
+    ],
+    quiz: [
+      { q: `חזרה (print מול return): מה יודפס?<pre>def total(nums):\n    s = 0\n    for n in nums:\n        s = s + n\n    return s\n\ntotal([10, 20])\nprint("OK")</pre>`, tag: "חזרה: print מול return",
+        opts: ["OK", "30 OK", "30", "None OK"], a: 0,
+        why: "total מחזירה 30, אבל אף אחד לא מדפיס את מה שחזר. return לבד לא מציג כלום. לכן רק OK.",
+        alts: [
+          { q: `חזרה (print מול return): מה יודפס?<pre>def total(nums):\n    s = 0\n    for n in nums:\n        s = s + n\n    return s\n\nprint(total([10, 20]))</pre>`,
+            opts: ["30", "1020", "None", "כלום"], a: 0,
+            why: "total מחזירה 30, ו-print שמסביב לקריאה מציג אותו." },
+          { q: `חזרה (print מול return): מה יודפס?<pre>def total(nums):\n    s = 0\n    for n in nums:\n        s = s + n\n    print(s)\n\nx = total([5, 5])\nprint(x)</pre>`,
+            opts: ["10 None", "10 10", "None", "10"], a: 0,
+            why: "total מדפיסה 10 בעצמה, אבל אין return, אז x מקבל None, ו-print(x) מדפיס None." }
+        ] },
+      { q: `מקלידים 50, אחר כך 20, אחר כך done. מה יודפס?<pre>expenses = []\nanswer = ""\nwhile answer != "done":\n    answer = input("Expense? ")\n    if answer != "done":\n        expenses.append(int(answer))\nprint(expenses)</pre>`, tag: "input בתוך לולאה",
+        opts: ["[50, 20]", "[50, 20, 'done']", "[]", "[20]"], a: 0,
+        why: "בכל סיבוב מוסיפים את המספר. כש-answer הוא done, ה-if מדלג על append, והתנאי של while עוצר את הלולאה." },
+      { q: `מה יודפס?<pre>print(180 / 3)</pre>`, tag: "חילוק",
+        opts: ["60.0", "60", "60.3", "שגיאה"], a: 0,
+        why: "חילוק עם / תמיד נותן מספר עם נקודה, גם כשהתוצאה שלמה." },
+      { q: `טבלת מעקב: מה יודפס?<pre>biggest = 0\nfor n in [30, 80, 50]:\n    if n > biggest:\n        biggest = n\nprint(biggest)</pre>`, tag: "מעקב: הגדול ביותר",
+        opts: ["80", "50", "30", "160"], a: 0,
+        why: "סיבוב 1: 30 > 0, biggest=30. סיבוב 2: 80 > 30, biggest=80. סיבוב 3: 50 > 80 לא נכון, נשאר 80." }
+    ],
+    exercises: [
+      { title: "שלב 1: לאסוף הוצאות",
+        task: "כתבו תוכנית ששואלת \"Expense? \" שוב ושוב עד שמקלידים done, ומוסיפה כל הוצאה (כמספר!) לרשימה expenses. בסוף הדפיסו את הרשימה.\nבתיבה הקלידו למשל: 50, 20, 30, done",
+        starter: "expenses = []\n",
+        hint: 'expenses = []\nanswer = ""\nwhile answer != "done":\n    answer = input("Expense? ")\n    if answer != "done":\n        expenses.append(int(answer))\nprint(expenses)',
+        check: (lines, code, typed) => {
+          if (!has(code, /\bwhile\b/)) return { ok: false, msg: "צריך לולאת while שממשיכה עד done." };
+          if (!has(code, /\.append\s*\(/)) return { ok: false, msg: "הוסיפו כל הוצאה לרשימה עם expenses.append(...)." };
+          const t = typed.map(s => String(s).trim());
+          if (t[t.length - 1] !== "done") return { ok: false, msg: "בתיבה, התשובה האחרונה צריכה להיות done (למשל: 50, 20, 30, done)." };
+          const nums = t.slice(0, -1);
+          if (!nums.length || nums.some(s => !/^\d+$/.test(s))) return { ok: false, msg: "לפני done הקלידו לפחות הוצאה אחת, ורק מספרים שלמים (למשל: 50, 20, 30, done)." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          const last = out[out.length - 1] || "";
+          if (/'/.test(last)) return { ok: false, msg: `הודפס ${last}. יש מירכאות, אז המספרים נשמרו כטקסט${/done/.test(last) ? ", וגם done נכנס לרשימה (חסר if שבודק שזה לא done)" : ". עטפו ב-int(...) לפני append"}.` };
+          const want = "[" + nums.join(", ") + "]";
+          return last === want ? { ok: true, msg: "שלב 1 עובד! יש לכם רשימה של הוצאות. 📋" } : { ok: false, msg: `השורה האחרונה צריכה להיות ${want}, אבל הודפס "${last}".` };
+        } },
+      { title: "שלב 2: כמה הוצאתי בסך הכול?",
+        task: "הגדירו פונקציה total שמקבלת רשימת הוצאות, מחברת אותן בלולאת for, ומחזירה (return) את הסכום. אחר כך הדפיסו את total(expenses). צריך להתקבל 100.",
+        starter: "expenses = [50, 20, 30]\n",
+        hint: "def total(expenses):\n    s = 0\n    for e in expenses:\n        s = s + e\n    return s\n\nexpenses = [50, 20, 30]\nprint(total(expenses))",
+        check: (lines, code) => {
+          if (!has(code, /def\s+total\s*\(\s*\w+\s*\)\s*:/)) return { ok: false, msg: "הגדירו: def total(expenses):" };
+          if (!has(code, /\bfor\b/)) return { ok: false, msg: "חברו את ההוצאות בלולאת for (כמו בשיעור 7)." };
+          if (!has(code, /\breturn\b/)) return { ok: false, msg: "הפונקציה צריכה להחזיר את הסכום עם return, ולא רק להדפיס." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.includes("None")) return { ok: false, msg: "הודפס None: הפונקציה לא החזירה ערך. אולי ה-return מוזח בתוך הלולאה, או שחסר?" };
+          if (out[0] === "50") return { ok: false, msg: "הודפס 50, כלומר הפונקציה חזרה אחרי הסיבוב הראשון. ה-return צריך להיות מחוץ ללולאה (באותה הזחה כמו for)." };
+          const d = diffLines(lines, ["100"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "מעולה! total מחשבת ומחזירה. 💰" };
+        } },
+      { title: "שלב 3: ההוצאה הגדולה ביותר",
+        task: "הגדירו פונקציה biggest שמקבלת רשימת הוצאות ומחזירה את הגדולה ביותר. השתמשו ב-for ו-if (כמו בשאלת טבלת המעקב). הדפיסו את biggest(expenses). צריך להתקבל 120.",
+        starter: "expenses = [50, 120, 30]\n",
+        hint: "def biggest(expenses):\n    big = 0\n    for e in expenses:\n        if e > big:\n            big = e\n    return big\n\nexpenses = [50, 120, 30]\nprint(biggest(expenses))",
+        check: (lines, code) => {
+          if (!has(code, /def\s+biggest\s*\(\s*\w+\s*\)\s*:/)) return { ok: false, msg: "הגדירו: def biggest(expenses):" };
+          if (!has(code, /\bfor\b/) || !has(code, /\bif\b/)) return { ok: false, msg: "השתמשו בלולאת for ובתוכה if שבודק אם ההוצאה גדולה יותר מהגדולה עד עכשיו." };
+          if (!has(code, /\breturn\b/)) return { ok: false, msg: "הפונקציה צריכה להחזיר (return) את התוצאה." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.includes("None")) return { ok: false, msg: "הודפס None: הפונקציה לא החזירה ערך." };
+          if (out[0] === "30") return { ok: false, msg: "הודפס 30, הקטנה ביותר. אולי ההשוואה הפוכה (< במקום >)?" };
+          const d = diffLines(lines, ["120"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "יפה! מצאתם את הגדולה ביותר בעצמכם. 🔝" };
+        } },
+      { title: "שלב 4: ממוצע",
+        task: "הפונקציה total כבר כתובה. הגדירו פונקציה average שמחזירה את הסכום חלקי מספר ההוצאות (רמז: total ו-len). הדפיסו את average(expenses). צריך להתקבל 60.0.",
+        starter: "def total(expenses):\n    s = 0\n    for e in expenses:\n        s = s + e\n    return s\n\nexpenses = [40, 120, 20]\n",
+        hint: "def average(expenses):\n    return total(expenses) / len(expenses)\n\nprint(average(expenses))",
+        check: (lines, code) => {
+          if (!has(code, /def\s+average\s*\(\s*\w+\s*\)\s*:/)) return { ok: false, msg: "הגדירו: def average(expenses):" };
+          if (!has(code, /\breturn\b[^\n]*\//) && !has(code, /\/[^\n]*\n[\s\S]*\breturn\b/)) return { ok: false, msg: "חשבו סכום חלקי כמות (עם /) והחזירו עם return." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.includes("None")) return { ok: false, msg: "הודפס None: average לא החזירה ערך." };
+          if (out[0] === "60") return { ok: false, msg: "הודפס 60 ולא 60.0. השתמשו בחילוק רגיל /." };
+          const d = diffLines(lines, ["60.0"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "נהדר! פונקציה שמשתמשת בפונקציה אחרת. 🧮" };
+        } },
+      { title: "אתגר: מעקב ההוצאות המלא",
+        task: "חברו הכול לתוכנית אחת:\n1. העתיקו את הפונקציות total, biggest, average.\n2. שאלו \"Budget? \" (מספר).\n3. אספו הוצאות עד done (כמו בשלב 1).\n4. הדפיסו דוח של 4 שורות:\nTotal: 200\nBiggest: 120\nAverage: 66.66666666666667\nובשורה האחרונה: Over budget! אם הסכום גדול מהתקציב, ואחרת OK.\nלבדיקה, בתיבה של Budget כתבו 300, ובתיבה של Expense כתבו: 50, 120, 30, done",
+        starter: "# 1. functions: total, biggest, average\n\n# 2. ask for the budget\n\n# 3. collect expenses until done\n\n# 4. print the report\n",
+        hint: 'def total(expenses):\n    s = 0\n    for e in expenses:\n        s = s + e\n    return s\n\ndef biggest(expenses):\n    big = 0\n    for e in expenses:\n        if e > big:\n            big = e\n    return big\n\ndef average(expenses):\n    return total(expenses) / len(expenses)\n\nbudget = int(input("Budget? "))\nexpenses = []\nanswer = ""\nwhile answer != "done":\n    answer = input("Expense? ")\n    if answer != "done":\n        expenses.append(int(answer))\n\nprint("Total:", total(expenses))\nprint("Biggest:", biggest(expenses))\nprint("Average:", average(expenses))\nif total(expenses) > budget:\n    print("Over budget!")\nelse:\n    print("OK")',
+        check: (lines, code, typed) => {
+          for (const f of ["total", "biggest", "average"])
+            if (!has(code, new RegExp(`def\\s+${f}\\s*\\(`))) return { ok: false, msg: `חסרה הפונקציה ${f}. העתיקו אותה מהשלב הקודם.` };
+          if (!has(code, /\bwhile\b/)) return { ok: false, msg: "אספו את ההוצאות בלולאת while (כמו בשלב 1)." };
+          const t = typed.map(s => String(s).trim());
+          if (!/^\d+$/.test(t[0] || "")) return { ok: false, msg: "התשובה הראשונה (Budget) צריכה להיות מספר שלם, למשל 300." };
+          if (t[t.length - 1] !== "done") return { ok: false, msg: "ברשימת ההוצאות, התשובה האחרונה צריכה להיות done (למשל: 50, 120, 30, done)." };
+          const nums = t.slice(1, -1);
+          if (!nums.length || nums.some(s => !/^\d+$/.test(s))) return { ok: false, msg: "הקלידו לפחות הוצאה אחת לפני done, ורק מספרים שלמים." };
+          const n = nums.map(Number), budget = Number(t[0]);
+          const sum = n.reduce((a, b) => a + b, 0), big = Math.max(...n), avg = sum / n.length;
+          const avgStr = Number.isInteger(avg) ? avg + ".0" : String(avg);
+          const want = [`Total: ${sum}`, `Biggest: ${big}`, `Average: ${avgStr}`, sum > budget ? "Over budget!" : "OK"];
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.length < 4) return { ok: false, msg: `הדוח צריך 4 שורות בסוף. השורה הראשונה שלו: ${want[0]}` };
+          const d = diffLines(out.slice(-4), want);
+          return d ? { ok: false, msg: "בדוח (4 השורות האחרונות): " + d } : { ok: true, msg: "🏆 בניתם תוכנית שימושית אמיתית, מאפס! עכשיו אתם באמת שולטים ביסודות של Python." };
+        } }
+    ]
+  },
+  {
+    id: "project2",
+    title: "🧾 פרויקט: חלוקת חשבון במסעדה",
+    minutes: 30,
+    explain: [
+      {
+        title: "מה בונים?",
+        html: `<p>יצאתם למסעדה עם חברים. כמה כל אחד צריך לשלם, כולל טיפ? ומי עוד לא שילם מספיק? התוכנית תענה:</p>
+<pre>Bill? 200
+Tip percent? 10
+People? 4
+Paid? 55
+Paid? 40
+Paid? 60
+Paid? 50
+Total: 220.0
+Each: 55.0
+Missing: 2
+Not finished</pre>
+               <p><code>Missing: 2</code> אומר ששני אנשים שילמו פחות מהחלק שלהם (מי ששילמו 40 ו-50).</p>
+               <p>בונים ב-5 שלבים, וכל שלב עובד בפני עצמו. <b>הרמזים כאן בשני שלבים:</b> לחיצה ראשונה נותנת כיוון במילים, ורק לחיצה שנייה מראה את הפתרון. נסו להסתדר בלי הלחיצה השנייה.</p>`
+      },
+      {
+        title: "🔁 print מול return: שיטת ההחלפה",
+        html: `<p>הנה דרך אחרת לחשוב על זה. כשהמחשב מסיים קריאה לפונקציה, הוא <b>מוחק את הקריאה ושם במקומה את מה שחזר</b>:</p>
+<table class="trace">
+  <tr><th>בתוך הפונקציה tip</th><th>השורה שלנו</th><th>אחרי ההחלפה</th><th>התוצאה</th></tr>
+  <tr><td><code>return 20</code></td><td><code>200 + tip()</code></td><td><code>200 + 20</code></td><td>220 ✓</td></tr>
+  <tr><td><code>print(20)</code></td><td><code>200 + tip()</code></td><td><code>200 + None</code></td><td>שגיאה ✗</td></tr>
+</table>
+               <p>בשורה השנייה, 20 כן הופיע על המסך, אבל <b>לא חזר לקוד</b>. אתם רואים אותו, והתוכנית לא יכולה להשתמש בו.</p>
+               <ul>
+                 <li>צריך להמשיך לחשב עם התוצאה? <b>return</b>.</li>
+                 <li>רק רוצים לראות אותה על המסך? <b>print</b>.</li>
+                 <li>גם וגם? הפונקציה עושה return, ומבחוץ כותבים <code>print(tip())</code>.</li>
+               </ul>
+               <p>💡 בחידון: מצאו את הקריאה, ושאלו "מה אני שם במקומה?". אם אין return, התשובה היא <code>None</code>.</p>`
+      },
+      {
+        title: "שלושה דברים קטנים שנצטרך",
+        html: `<p><b>1. חילוק תמיד נותן נקודה</b>, גם כשהתוצאה שלמה. וגם חישוב שמשתמש בתוצאה הזו נשאר עם נקודה:</p>
+<pre>print(100 / 4)       <span class="res"># 25.0</span>
+print(7 / 2)         <span class="res"># 3.5</span>
+print(100 / 4 + 10)  <span class="res"># 35.0</span></pre>
+               <p><b>2. return מסיים את הפונקציה.</b> שורות שבאות אחריו בתוך הפונקציה לא רצות. לכן, כשמחשבים משהו בלולאה, כותבים את ה-return <b>אחרי</b> הלולאה:</p>
+<pre>def count_big(nums):
+    count = 0
+    for n in nums:
+        if n > 10:
+            count = count + 1
+    return count
+
+print(count_big([5, 20, 30]))  <span class="res"># 2</span></pre>
+               <p><b>3. input בתוך for</b>: כשיודעים מראש כמה פעמים לשאול:</p>
+<pre>people = 3
+paid = []
+for i in range(people):
+    paid.append(int(input("Paid? ")))
+print(paid)</pre>
+               <p>באפליקציה כותבים את כל התשובות בתיבה אחת, עם פסיקים: <code>50, 20, 30</code></p>`
+      }
+    ],
+    quiz: [
+      { q: `חזרה: מה יודפס?<pre>def tip(bill):\n    return bill / 10\n\ntip(200)\nprint("Done")</pre>`, tag: "print מול return",
+        opts: ["Done", "20.0 Done", "20.0", "None Done"], a: 0,
+        why: "במקום tip(200) יש עכשיו 20.0, אבל אף אחד לא מדפיס אותו. רק Done מופיע.",
+        alts: [
+          { q: `חזרה: מה יודפס?<pre>def fee(n):\n    print(n + 5)\n\nfee(10)\nprint("Done")</pre>`,
+            opts: ["15 Done", "Done", "None Done", "15"], a: 0,
+            why: "ה-print שבתוך הפונקציה רץ בזמן הקריאה ומציג 15. אחר כך מודפס Done." },
+          { q: `חזרה: מה יודפס?<pre>def fee(n):\n    return n + 5\n\nprint(fee(10))\nfee(20)</pre>`,
+            opts: ["15", "15 25", "25", "None"], a: 0,
+            why: "רק הקריאה הראשונה נמצאת בתוך print. fee(20) מחזירה 25, אבל אף אחד לא מציג אותו." }
+        ] },
+      { q: `מה יודפס (כל השורות)?<pre>def fee(n):\n    print(n + 5)\n\nx = fee(10)\nprint(x)</pre>`, tag: "print מול return",
+        opts: ["15 None", "15 15", "15", "None"], a: 0,
+        why: "הקריאה מציגה 15. אין return, אז במקום הקריאה בא None, והוא נשמר ב-x.",
+        alts: [
+          { q: `מה יודפס (כל השורות)?<pre>def fee(n):\n    return n + 5\n\nx = fee(10)\nprint(x)</pre>`,
+            opts: ["15", "15 15", "15 None", "None"], a: 0,
+            why: "במקום fee(10) בא 15 ונשמר ב-x. הוא מודפס פעם אחת, ב-print(x)." },
+          { q: `מה יודפס?<pre>def fee(n):\n    return n + 5\n\nx = fee(10) + fee(20)\nprint(x)</pre>`,
+            opts: ["40", "15 25", "None", "15 25 40"], a: 0,
+            why: "מחליפים כל קריאה במה שחזר: 15 + 25 = 40." }
+        ] },
+      { q: `עם איזו פונקציה החישוב <code>100 + ...(20)</code> יעבוד?<pre>def a(n):\n    print(n * 2)\n\ndef b(n):\n    return n * 2</pre>`, tag: "print מול return",
+        opts: ["רק b", "רק a", "שתיהן", "אף אחת"], a: 0,
+        why: "עם b מקבלים 100 + 40. עם a מקבלים 100 + None, וזו שגיאה.",
+        alts: [
+          { q: `איזו קריאה תציג משהו על המסך?<pre>def a(n):\n    print(n * 2)\n\ndef b(n):\n    return n * 2\n\na(5)\nb(5)</pre>`,
+            opts: ["רק a(5)", "רק b(5)", "שתיהן", "אף אחת"], a: 0,
+            why: "a מדפיסה בעצמה. b רק מחזירה 10, ואין print שיציג אותו." }
+        ] },
+      { q: `מה יודפס?<pre>print(100 / 4)</pre>`, tag: "חילוק",
+        opts: ["25.0", "25", "4", "הודעת שגיאה"], a: 0,
+        why: "חילוק עם / תמיד נותן מספר עם נקודה, גם כשהתוצאה שלמה.",
+        alts: [
+          { q: `מה יודפס?<pre>print(90 / 3)</pre>`,
+            opts: ["30.0", "30", "3", "הודעת שגיאה"], a: 0,
+            why: "חילוק עם / תמיד נותן מספר עם נקודה: 30.0." },
+          { q: `מה יודפס?<pre>print(7 / 2)</pre>`,
+            opts: ["3.5", "3", "4", "3.0"], a: 0,
+            why: "/ הוא חילוק רגיל ולא מעגל: 3.5." }
+        ] },
+      { q: `מה יודפס?<pre>def split(total, people):\n    return total / people\n\nprint(split(120, 4) + 10)</pre>`, tag: "חילוק בתוך פונקציה",
+        opts: ["40.0", "40", "30.0", "None"], a: 0,
+        why: "במקום split(120, 4) בא 30.0. ועוד 10 זה 40.0, והנקודה נשארת.",
+        alts: [
+          { q: `מה יודפס?<pre>def split(total, people):\n    return total / people\n\nshare = split(60, 3)\nprint(share)</pre>`,
+            opts: ["20.0", "20", "60", "None"], a: 0,
+            why: "split מחזירה 60 / 3, כלומר 20.0, והוא נשמר ב-share." }
+        ] },
+      { q: `מה יודפס?<pre>def add(a, b):\n    return a + b\n\ndef half(n):\n    return n / 2\n\nprint(half(add(50, 30)))</pre>`, tag: "פונקציה בתוך פונקציה",
+        opts: ["40.0", "80", "40", "None"], a: 0,
+        why: "מתחילים מבפנים: add(50, 30) הופך ל-80. נשאר half(80), שהופך ל-40.0.",
+        alts: [
+          { q: `מה יודפס?<pre>def add(a, b):\n    return a + b\n\ndef double(n):\n    return n * 2\n\nprint(double(add(3, 4)))</pre>`,
+            opts: ["14", "7", "10", "None"], a: 0,
+            why: "מתחילים מבפנים: add(3, 4) הופך ל-7. נשאר double(7), שהופך ל-14." }
+        ] },
+      { q: `טבלת מעקב: מה יודפס?<pre>count = 0\nfor p in [50, 30, 60]:\n    if p < 50:\n        count = count + 1\nprint(count)</pre>`, tag: "ספירה בלולאה",
+        opts: ["1", "2", "30", "0"], a: 0,
+        why: "50 < 50 לא נכון, 30 < 50 נכון (count=1), 60 < 50 לא נכון. לכן 1.",
+        alts: [
+          { q: `טבלת מעקב: מה יודפס?<pre>count = 0\nfor p in [50, 30, 60]:\n    if p <= 50:\n        count = count + 1\nprint(count)</pre>`,
+            opts: ["2", "1", "80", "3"], a: 0,
+            why: "<= כולל שוויון: 50 נספר, וגם 30. 60 לא. לכן 2." }
+        ] },
+      { q: `מה יודפס?<pre>def check(n):\n    return n + 1\n    print("Hi")\n\nprint(check(4))</pre>`, tag: "return מסיים את הפונקציה",
+        opts: ["5", "Hi 5", "5 Hi", "Hi"], a: 0,
+        why: "return מסיים את הפונקציה, ולכן השורה print(\"Hi\") שאחריו לא רצה.",
+        alts: [
+          { q: `שימו לב להזחה של return. מה יודפס?<pre>def add_all(nums):\n    s = 0\n    for n in nums:\n        s = s + n\n        return s\n\nprint(add_all([5, 10, 20]))</pre>`,
+            opts: ["5", "35", "20", "None"], a: 0,
+            why: "ה-return בתוך הלולאה, ולכן הפונקציה מסתיימת כבר בסיבוב הראשון, עם 5." }
+        ] }
+    ],
+    exercises: [
+      { title: "שלב 1: לתקן את הטיפ",
+        task: "הקוד כאן שבור. קודם הריצו אותו כמו שהוא, וראו מה קורה.\nאחר כך תקנו את הפונקציה tip, כך שהשורה הבאה תודפס, ורק היא:\nTotal: 220.0",
+        starter: 'def tip(bill):\n    print(bill * 10 / 100)\n\ntotal = 200 + tip(200)\nprint("Total:", total)\n',
+        nudge: "מה בא במקום הקריאה tip(200)? הפונקציה מציגה את הטיפ על המסך, אבל לא מחזירה אותו. איזו מילה מחזירה ערך לקוד?",
+        hint: 'def tip(bill):\n    return bill * 10 / 100\n\ntotal = 200 + tip(200)\nprint("Total:", total)',
+        check: (lines, code) => {
+          if (!has(code, /def\s+tip\s*\(/)) return { ok: false, msg: "השאירו את הפונקציה tip, ותקנו אותה." };
+          if (!has(code, /\breturn\b/)) return { ok: false, msg: "הפונקציה tip עדיין לא מחזירה ערך. צריך בה return." };
+          if (!has(code, /\btip\s*\(\s*200\s*\)/)) return { ok: false, msg: "השאירו את הקריאה tip(200) בחישוב של total." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (out.length > 1 && out[0] === "20.0") return { ok: false, msg: "החישוב נכון! אבל 20.0 מודפס מתוך הפונקציה. מחקו משם את ה-print, והשאירו רק return." };
+          const d = diffLines(lines, ["Total: 220.0"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "תיקנתם באג אמיתי! עכשיו הטיפ חוזר לקוד, ואפשר לחשב איתו. 🔧" };
+        } },
+      { title: "שלב 2: סכום כולל טיפ",
+        task: "הגדירו פונקציה add_tip עם שני פרמטרים, bill ו-percent, שמחזירה את החשבון כולל הטיפ.\nהטיפ הוא: bill * percent / 100\nהדפיסו את add_tip(200, 10) ואחר כך את add_tip(80, 25). צריך להתקבל:\n220.0\n100.0",
+        starter: "",
+        nudge: "צריך להחזיר את החשבון עצמו ועוד הטיפ. הפונקציה רק מחזירה, וה-print נמצא מבחוץ, מסביב לכל קריאה.",
+        hint: "def add_tip(bill, percent):\n    return bill + bill * percent / 100\n\nprint(add_tip(200, 10))\nprint(add_tip(80, 25))",
+        check: (lines, code) => {
+          if (!has(code, /def\s+add_tip\s*\(\s*\w+\s*,\s*\w+\s*\)\s*:/)) return { ok: false, msg: "הגדירו: def add_tip(bill, percent):" };
+          if (!has(code, /\breturn\b/)) return { ok: false, msg: "הפונקציה צריכה להחזיר את התוצאה עם return." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (!out.length) return { ok: false, msg: "לא הודפס כלום. return לא מציג על המסך: צריך print מסביב לכל קריאה." };
+          if (out.includes("None")) return { ok: false, msg: "הודפס None: הפונקציה לא החזירה ערך." };
+          if (out[0] === "20.0") return { ok: false, msg: "הודפס 20.0, שזה רק הטיפ. הוסיפו אליו את החשבון עצמו." };
+          const want = [220, 100];
+          if (out.length !== 2 || out.some((s, i) => !near(Number(s), want[i]))) return { ok: false, msg: `ציפיתי לשתי שורות: 220.0 ואז 100.0. הודפס: ${out.join(", ")}` };
+          return { ok: true, msg: "מצוין! פונקציה אחת שעובדת לכל חשבון ולכל אחוז טיפ. 💸" };
+        } },
+      { title: "שלב 3: כמה כל אחד משלם?",
+        task: "הפונקציה add_tip כבר כתובה. הגדירו פונקציה split עם הפרמטרים total ו-people, שמחזירה כמה כל אחד משלם.\nאחר כך חשבו חשבון של 200 עם 10 אחוז טיפ, מחולק ל-4 אנשים: השתמשו בתוצאה של add_tip בתוך split, והדפיסו. צריך להתקבל 55.0",
+        starter: "def add_tip(bill, percent):\n    return bill + bill * percent / 100\n\n",
+        nudge: "split מחלקת את הסכום במספר האנשים. אחר כך אפשר לשמור את add_tip(200, 10) במשתנה, ולשלוח אותו ל-split יחד עם 4.",
+        hint: "def add_tip(bill, percent):\n    return bill + bill * percent / 100\n\ndef split(total, people):\n    return total / people\n\ntotal = add_tip(200, 10)\nprint(split(total, 4))",
+        check: (lines, code) => {
+          if (!has(code, /def\s+split\s*\(\s*\w+\s*,\s*\w+\s*\)\s*:/)) return { ok: false, msg: "הגדירו: def split(total, people):" };
+          if ((code.match(/\breturn\b/g) || []).length < 2) return { ok: false, msg: "גם split צריכה להחזיר את התוצאה עם return." };
+          if ((code.match(/\badd_tip\s*\(/g) || []).length < 2) return { ok: false, msg: "קראו ל-add_tip(200, 10) כדי לקבל את הסכום כולל הטיפ." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (!out.length) return { ok: false, msg: "לא הודפס כלום. צריך print מסביב לקריאה ל-split." };
+          if (out.includes("None")) return { ok: false, msg: "הודפס None: הפונקציה לא החזירה ערך." };
+          if (out[0] === "50.0") return { ok: false, msg: "הודפס 50.0, כלומר חילקתם את החשבון בלי הטיפ. שלחו ל-split את מה ש-add_tip החזירה." };
+          return out.length === 1 && near(Number(out[0]), 55) ? { ok: true, msg: "יפה! התוצאה של פונקציה אחת נכנסה לפונקציה אחרת. זה בדיוק הכוח של return. 🔗" }
+            : { ok: false, msg: `ציפיתי לשורה אחת: 55.0. הודפס: ${out.join(", ")}` };
+        } },
+      { title: "שלב 4: כמה עוד לא שילמו מספיק?",
+        task: "הגדירו פונקציה count_missing עם הפרמטרים paid (רשימת תשלומים) ו-share (כמה כל אחד צריך לשלם). הפונקציה מחזירה כמה אנשים שילמו פחות מ-share.\nמי ששילמו בדיוק share, בסדר גמור.\nהדפיסו את count_missing(paid, 55). צריך להתקבל 2",
+        starter: "paid = [55, 40, 60, 50]\n",
+        nudge: "מתחילים מונה ב-0. עוברים על התשלומים עם for, ואם תשלום קטן מ-share מוסיפים 1 למונה. את ה-return כותבים אחרי הלולאה, באותה הזחה כמו for.",
+        hint: "def count_missing(paid, share):\n    count = 0\n    for p in paid:\n        if p < share:\n            count = count + 1\n    return count\n\npaid = [55, 40, 60, 50]\nprint(count_missing(paid, 55))",
+        check: (lines, code) => {
+          if (!has(code, /def\s+count_missing\s*\(\s*\w+\s*,\s*\w+\s*\)\s*:/)) return { ok: false, msg: "הגדירו: def count_missing(paid, share):" };
+          if (!has(code, /\bfor\b/) || !has(code, /\bif\b/)) return { ok: false, msg: "עברו על התשלומים עם for, ובדקו כל אחד עם if." };
+          if (!has(code, /\breturn\b/)) return { ok: false, msg: "הפונקציה צריכה להחזיר את המונה עם return." };
+          const out = lines.map(s => s.trim()).filter(Boolean);
+          if (!out.length) return { ok: false, msg: "לא הודפס כלום. צריך print מסביב לקריאה לפונקציה." };
+          if (out.includes("None")) return { ok: false, msg: "הודפס None: הפונקציה לא החזירה ערך." };
+          if (out[0] === "0") return { ok: false, msg: "הודפס 0. אולי ה-return נמצא בתוך הלולאה, ולכן הפונקציה מסתיימת כבר בסיבוב הראשון?" };
+          if (out[0] === "3") return { ok: false, msg: "הודפס 3, כלומר גם מי ששילמו בדיוק 55 נספרו. בדקו: < או <= ?" };
+          if (out[0] === "1") return { ok: false, msg: "הודפס 1. אולי ההשוואה הפוכה? מחפשים מי ששילמו פחות מ-share." };
+          const d = diffLines(lines, ["2"]);
+          return d ? { ok: false, msg: d } : { ok: true, msg: "מעולה! לולאה, if ומונה, והכול בתוך פונקציה. 🕵️" };
+        } },
+      { title: "אתגר: התוכנית המלאה",
+        task: 'חברו הכול לתוכנית אחת. שלוש הפונקציות כבר כאן.\n1. שאלו: "Bill? ", אחר כך "Tip percent? ", אחר כך "People? " (מספרים שלמים).\n2. שאלו "Paid? " פעם אחת לכל אדם, ואספו את התשלומים לרשימה.\n3. הדפיסו דוח של 4 שורות:\nTotal: 220.0\nEach: 55.0\nMissing: 2\nNot finished\nאם אף אחד לא חסר (Missing: 0), השורה האחרונה היא All paid\nלבדיקה כתבו בתיבות: 200, אחר כך 10, אחר כך 4. ובתיבה של Paid כתבו את כל התשלומים: 55, 40, 60, 50',
+        starter: "def add_tip(bill, percent):\n    return bill + bill * percent / 100\n\ndef split(total, people):\n    return total / people\n\ndef count_missing(paid, share):\n    count = 0\n    for p in paid:\n        if p < share:\n            count = count + 1\n    return count\n\n# 1. ask for bill, percent, people\n\n# 2. collect the payments\n\n# 3. print the report\n",
+        nudge: "עבדו לפי הסדר, והריצו אחרי כל חלק. את התשלומים אוספים עם for i in range(people) ו-append. לפני הדוח, שמרו במשתנים את מה שכל פונקציה מחזירה: total, share, missing. בסוף צריך if שבודק אם missing שווה ל-0.",
+        hint: 'def add_tip(bill, percent):\n    return bill + bill * percent / 100\n\ndef split(total, people):\n    return total / people\n\ndef count_missing(paid, share):\n    count = 0\n    for p in paid:\n        if p < share:\n            count = count + 1\n    return count\n\nbill = int(input("Bill? "))\npercent = int(input("Tip percent? "))\npeople = int(input("People? "))\n\npaid = []\nfor i in range(people):\n    paid.append(int(input("Paid? ")))\n\ntotal = add_tip(bill, percent)\nshare = split(total, people)\nmissing = count_missing(paid, share)\n\nprint("Total:", total)\nprint("Each:", share)\nprint("Missing:", missing)\nif missing == 0:\n    print("All paid")\nelse:\n    print("Not finished")',
+        check: (lines, code, typed) => {
+          for (const f of ["add_tip", "split", "count_missing"])
+            if ((code.match(new RegExp(`\\b${f}\\s*\\(`, "g")) || []).length < 2) return { ok: false, msg: `צריך להשתמש בפונקציה ${f}: להשאיר את ההגדרה, וגם לקרוא לה.` };
+          const t = typed.map(s => String(s).trim());
+          if (t.length < 4 || t.some(s => !/^\d+$/.test(s))) return { ok: false, msg: "צריך לשאול על Bill, Tip percent, People, ועל תשלום של כל אדם, ולהקליד רק מספרים שלמים." };
+          const [bill, percent, people] = t.map(Number), paid = t.slice(3).map(Number);
+          if (paid.length !== people) return { ok: false, msg: `יש ${people} אנשים, אבל התוכנית שאלה על ${paid.length} תשלומים. השתמשו ב-for i in range(people).` };
+          const total = bill + bill * percent / 100, share = total / people;
+          const out = lines.map(s => s.trim()).filter(Boolean).slice(-4);
+          const num = (s, name) => { const m = (s || "").match(new RegExp(`^${name}:\\s*(\\d+(?:\\.\\d+)?)$`)); return m ? Number(m[1]) : NaN; };
+          if (!near(num(out[0], "Total"), total)) return { ok: false, msg: `בדוח (4 השורות האחרונות), השורה הראשונה צריכה להיות Total: ${pyNum(total)}. הודפס: "${out[0] || ""}"` };
+          if (!near(num(out[1], "Each"), share)) return { ok: false, msg: `השורה השנייה בדוח צריכה להיות Each: ${pyNum(share)}. הודפס: "${out[1] || ""}"` };
+          const missing = paid.filter(p => p < num(out[1], "Each")).length;
+          if (num(out[2], "Missing") !== missing) return { ok: false, msg: `השורה השלישית בדוח צריכה להיות Missing: ${missing}. הודפס: "${out[2] || ""}"` };
+          const last = missing === 0 ? "All paid" : "Not finished";
+          if (out[3] !== last) return { ok: false, msg: `השורה האחרונה צריכה להיות ${last}. הודפס: "${out[3] || ""}"` };
+          return { ok: true, msg: "🏆 התוכנית המלאה עובדת! בפעם הבאה במסעדה, אתם על החשבון." };
+        } }
+    ]
+  }
+];
+
+// ===================== שמירת התקדמות =====================
+const KEY = "tutor-progress-v1";
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || { lessons: {} }; } catch { return { lessons: {} }; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch {} syncApp(); }
+let P = load();
+function L(id) { return P.lessons[id] ||= { quiz: {}, ex: {}, confused: [], done: false }; }
+
+// ===================== עזרים לבדיקת תרגילים =====================
+// משווה את השורות שהודפסו לשורות שציפינו להן, ומחזיר הודעה בעברית על ההבדל הראשון (או null אם הכול תואם)
+function diffLines(lines, want) {
+  const out = lines.map(s => s.trim()).filter(Boolean);
+  for (let i = 0; i < want.length; i++) {
+    if (out[i] !== want[i]) return out[i] === undefined
+      ? `הודפסו רק ${out.length} שורות, וציפיתי ל-${want.length}. שורה ${i + 1} צריכה להיות: ${want[i]}`
+      : `שורה ${i + 1}: ציפיתי ל-"${want[i]}", אבל הודפס "${out[i]}"`;
+  }
+  if (out.length > want.length) return `הודפסו ${out.length} שורות, וציפיתי רק ל-${want.length}. השורה המיותרת: "${out[want.length]}"`;
+  return null;
+}
+const has = (code, re) => re.test(code);
+const near = (a, b) => Math.abs(a - b) < 1e-6; // השוואת מספרים עם נקודה
+const pyNum = n => Number.isInteger(n) ? n + ".0" : String(n); // מספר כמו ש-Python מציג אחרי חילוק
+
+// ===================== Python בדפדפן (Pyodide) =====================
+let pyPromise = null;
+function getPy() {
+  if (!pyPromise) {
+    pyPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/pyodide/v0.29.0/full/pyodide.js";
+      s.onload = () => loadPyodide().then(py => {
+        // input() לוקח את התשובה הבאה מתיבות הקלט שבדף, ומציג אותה כמו בטרמינל
+        // (לא משתמשים ב-prompt() כי יש דפדפנים שלא תומכים בו)
+        py.runPython(`
+import builtins, js, sys
+class NoMoreInputError(Exception): pass
+class InfiniteLoopError(Exception): pass
+def _tutor_input(msg=""):
+    ans = js.tutorNextAnswer()
+    if ans is None:
+        raise NoMoreInputError("input() was called more times than there are answers")
+    ans = str(ans)
+    print(str(msg) + ans)
+    js.tutorTyped.push(ans)
+    return ans
+builtins.input = _tutor_input
+
+# מריץ את הקוד של התלמיד: כל הרצה מתחילה "נקייה", ולולאה שלא נגמרת נעצרת
+def _tutor_run(code):
+    count = [0]
+    def tracer(frame, event, arg):
+        if event == "line":
+            count[0] += 1
+            if count[0] > 200000:
+                raise InfiniteLoopError("the program ran too long (endless loop?)")
+        return tracer
+    compiled = compile(code, "<code>", "exec")
+    sys.settrace(tracer)
+    try:
+        exec(compiled, {"__name__": "__main__"})
+    finally:
+        sys.settrace(None)
+`);
+        resolve(py);
+      }, reject);
+      s.onerror = () => reject(new Error("no-net"));
+      document.head.appendChild(s);
+    });
+    pyPromise.catch(() => { pyPromise = null; });
+  }
+  return pyPromise;
+}
+const ERR_HE = {
+  NameError: "Python לא מכיר את השם הזה. אולי שכחתם מירכאות סביב טקסט, או שכתבתם Print עם אות גדולה?",
+  SyntaxError: "יש בעיה בכתיב של השורה. בדקו סוגריים ( ) ומירכאות \" \" (שכל אחד נפתח וגם נסגר), נקודתיים : בסוף שורת if/else, ו-== להשוואה.",
+  TypeError: "ניסיתם לשלב סוגים שלא מתחברים (למשל טקסט ומספר בחישוב). אם המספר הגיע מ-input, צריך לעטוף אותו ב-int(...).",
+  ValueError: "int() קיבל טקסט שהוא לא מספר שלם. הריצו שוב והקלידו מספר, למשל 7.",
+  ZeroDivisionError: "אי אפשר לחלק באפס 🙂",
+  IndentationError: "בעיית הזחה (רווחים בתחילת שורה). שורות בתוך if/else/for/while/def מתחילות ב-4 רווחים (מקש Tab), ושאר השורות בצמוד לשמאל.",
+  IndexError: "ניסיתם לגשת למקום שלא קיים ברשימה. זכרו: המקום הראשון הוא 0, והאחרון הוא len(...) פחות 1.",
+  AttributeError: "השתמשתם בפעולה שלא קיימת על הדבר הזה. בדקו כתיב, למשל items.append(...) עם נקודה.",
+  InfiniteLoopError: "התוכנית רצה יותר מדי זמן, וכנראה יש לולאה שלא נגמרת. בדקו שהמשתנה שבתנאי של while משתנה בתוך הלולאה.",
+  NoMoreInputError: "התוכנית ביקשה קלט (input) יותר פעמים ממה שיש תשובות בתיבות.",
+  UnboundLocalError: "משתמשים במשתנה בתוך פונקציה לפני שנתנו לו ערך שם.",
+  RecursionError: "פונקציה קוראת לעצמה בלי סוף. בדקו את הקריאות לפונקציה."
+};
+async function runCode(code) {
+  const py = await getPy();
+  const lines = [];
+  window.tutorTyped = [];
+  const queue = [...(window.tutorAnswers || [])];
+  // undefined (ולא null) כי Pyodide הופך undefined ל-None של Python
+  window.tutorNextAnswer = () => queue.length ? queue.shift() : undefined;
+  const push = s => { if (lines.length < 2000) lines.push(s); };
+  py.setStdout({ batched: push });
+  py.setStderr({ batched: push });
+  try { py.globals.get("_tutor_run")(code); return { lines, error: null }; }
+  catch (e) {
+    const msg = String(e.message || e).trim().split("\n").pop();
+    const type = (msg.match(/^(\w+Error)/) || [])[1];
+    return { lines, error: { raw: msg, he: (type === "TypeError" && /NoneType/.test(msg) ? "אחד הערכים בחישוב הוא None (\"כלום\"). כנראה שפונקציה עושה print במקום return, ולכן לא חזר ממנה ערך." : ERR_HE[type]) || "משהו השתבש. קראו את ההודעה באנגלית ונסו לתקן." } };
+  }
+}
+
+// ===================== מסכים =====================
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function score(lesson) {
+  const st = L(lesson.id);
+  const first = lesson.quiz.filter((_, i) => st.quiz[i]?.firstTry).length;
+  const solved = lesson.exercises.filter((_, i) => st.ex[i]?.solved).length;
+  const hints = lesson.exercises.reduce((n, _, i) => n + (st.ex[i]?.hint || st.ex[i]?.nudge ? 1 : 0), 0);
+  // בתרגיל עם nudge יש שני שלבי רמז: קודם כיוון במילים, ואז הפתרון המלא. סופרים גם כמה פתרונות נחשפו
+  const shown = lesson.exercises.some(x => x.nudge) ? lesson.exercises.filter((x, i) => x.nudge && st.ex[i]?.hint).length : null;
+  const weak = [...new Set(lesson.quiz.filter((q, i) => st.quiz[i] && !st.quiz[i].firstTry).map(q => q.tag))];
+  const ratio = first / lesson.quiz.length;
+  const allSolved = solved === lesson.exercises.length;
+  let level = "none";
+  if (st.done) level = (ratio >= 0.8 && allSolved && st.confused.length === 0) ? "mastered" : "practice";
+  return { first, solved, hints, shown, weak, ratio, level, confused: st.confused };
+}
+
+// שיעור נפתח רק אחרי שליטה בשיעור שלפניו. שליטה נשמרת לתמיד (גם אם עושים שיעור שוב ומקבלים פחות)
+// שיעורים שהמשתמש/ת כבר שלט/ה בהם, לפי הסיכומים שהודבקו ל-Claude (יומן המשוב ב-README).
+// ככה ההתקדמות לא הולכת לאיבוד גם בדפדפן שלא שומר localStorage (כמו הדפדפן המובנה של Claude).
+// Claude מעדכן את הרשימה בכל פעם שמודבק סיכום עם "שולט/ת".
+let MASTERED_BY_LOG = ["print", "variables", "input", "if", "for", "while", "lists", "functions"];
+function isMastered(l) { return MASTERED_BY_LOG.includes(l.id) || !!L(l.id).mastered || score(l).level === "mastered"; }
+// השיעור שצריך לשלוט בו כדי לפתוח את שיעור i (מדלגים על תרגולים שהם optional)
+function gateOf(i) { let j = i - 1; while (j > 0 && LESSONS[j].optional) j--; return j; }
+function isUnlocked(i) { return i === 0 || isMastered(LESSONS[gateOf(i)]); }
+
+function home() {
+  const items = LESSONS.map((l, i) => {
+    if (!isUnlocked(i)) {
+      return `<div class="card lesson-item"><div class="spacer"><b>${esc(l.title)}</b><div class="status">נפתח אחרי שליטה בשיעור ${gateOf(i) + 1}</div></div>
+        <span class="badge lock">נעול 🔒</span></div>`;
+    }
+    const s = score(l);
+    const badge = s.level === "mastered" || isMastered(l) ? `<span class="badge ok">שולטים ✓</span>`
+      : l.optional ? `<span class="badge none">תרגול נוסף, לא חובה</span>`
+      : s.level === "practice" ? `<span class="badge warn">כדאי לחזור</span>`
+      : `<span class="badge none">חדש</span>`;
+    return `<div class="card lesson-item"><div class="spacer"><b>${esc(l.title)}</b><div class="status">כ-${l.minutes} דקות</div></div>${badge}
+      <button class="primary" onclick="startLesson(${i})">${L(l.id).done ? "לעשות שוב" : "להתחיל"}</button></div>`;
+  }).join("");
+  const allDone = LESSONS.every(l => l.optional || isMastered(l));
+  app.innerHTML = `<h1>מורה פרטי 🧑‍🏫</h1><p class="sub">לומדים Python מאפס, צעד קטן בכל פעם.</p>${items}
+    <div class="card lesson-item"><div class="spacer"><b>🚀 פרק 2: קבצים, ספריות ועוד</b><div class="status">${allDone ? "סיימתם את היסודות! ספרו ל-Claude אם רוצים להמשיך לפרק 2" : "נפתח אחרי הפרויקט"}</div></div>
+      <span class="badge ${allDone ? "ok" : "lock"}">${allDone ? "מוכן 🎉" : "נעול 🔒"}</span></div>`;
+}
+
+let cur = null; // { li, steps, i }
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function startLesson(li) {
+  const l = LESSONS[li];
+  if (!isUnlocked(li)) { home(); return; }
+  P.lessons[l.id] = { quiz: {}, ex: {}, confused: [], done: false, mastered: !!P.lessons[l.id]?.mastered }; save();
+  const steps = [
+    ...l.explain.map((e, i) => ({ kind: "explain", i })),
+    // סדר האפשרויות מעורבב בכל פעם, כדי שאי אפשר יהיה לנחש לפי המיקום
+    // לשאלה יכולות להיות גרסאות (alts). בכל פעם נבחרת אחת באקראי, כדי שחזרה על שיעור לא תהיה שינון
+    ...l.quiz.map((q0, i) => {
+      const versions = [q0, ...(q0.alts || []).map(a => ({ tag: q0.tag, ...a }))];
+      const q = versions[Math.floor(Math.random() * versions.length)];
+      return { kind: "quiz", i, q, order: shuffle(q.opts.map((_, k) => k)) };
+    }),
+    ...l.exercises.map((x, i) => ({ kind: "ex", i })),
+    { kind: "summary" }
+  ];
+  cur = { li, steps, i: 0 };
+  render();
+}
+function next() { cur.i++; render(); window.scrollTo(0, 0); }
+function prev() { if (cur.i > 0) { cur.i--; render(); } }
+function confused(tag) {
+  const st = L(LESSONS[cur.li].id);
+  if (!st.confused.includes(tag)) st.confused.push(tag); save();
+  const b = document.getElementById("confBtn"); if (b) { b.textContent = "סומן לחזרה ✓"; b.disabled = true; }
+}
+
+function render() {
+  const l = LESSONS[cur.li], step = cur.steps[cur.i];
+  const pct = Math.round(cur.i / (cur.steps.length - 1) * 100);
+  const head = `<div class="row" style="margin:0 0 10px"><button class="ghost" onclick="goMenu()">→ לתפריט</button><span class="spacer"></span><span class="status">${esc(l.title)}</span></div>
+    <div class="bar"><div style="width:${pct}%"></div></div>`;
+  let body = "";
+  if (step.kind === "explain") {
+    const e = l.explain[step.i];
+    body = `<div class="card"><span class="kind">הסבר ${step.i + 1}/${l.explain.length}</span><h2>${esc(e.title)}</h2>${e.html}
+      <div class="row"><button class="primary" onclick="next()">הבנתי, הלאה</button>
+      ${step.i > 0 ? `<button onclick="prev()">אחורה</button>` : ""}<span class="spacer"></span>
+      <button id="confBtn" class="ghost" onclick='confused(${JSON.stringify("הסבר: " + e.title)})'>🤔 לא הבנתי</button></div></div>`;
+  } else if (step.kind === "quiz") {
+    const q = step.q;
+    body = `<div class="card"><span class="kind">חידון ${step.i + 1}/${l.quiz.length}</span><div>${q.q}</div>
+      <div class="opts">${step.order.map(k => `<button class="opt" dir="auto" onclick="answer(${k}, this)">${esc(q.opts[k])}</button>`).join("")}</div>
+      <div id="fb"></div>
+      <div class="row"><button id="nextBtn" class="primary" onclick="next()" disabled>הלאה</button></div></div>`;
+  } else if (step.kind === "ex") {
+    const x = l.exercises[step.i];
+    body = `<div class="card"><span class="kind">תרגול ${step.i + 1}/${l.exercises.length}</span><h2>${esc(x.title)}</h2><p class="task">${esc(x.task)}</p>
+      <textarea id="code" spellcheck="false" placeholder="כתבו כאן את הקוד...">${esc(x.starter)}</textarea>
+      <div class="row"><button class="primary" id="runBtn" onclick="runEx()">▶ הרצה</button>
+        <button id="hintBtn" onclick="showHint()">💡 רמז</button><span class="spacer"></span><span class="status" id="pyStatus"></span></div>
+      <div id="inbox"></div>
+      <div class="out" id="out"><span class="status">כאן יופיע מה שהתוכנית מדפיסה</span></div>
+      <div id="hint"></div><div id="fb"></div>
+      <div class="row"><button id="nextBtn" class="primary" onclick="next()" ${L(l.id).ex[step.i]?.solved ? "" : "disabled"}>הלאה</button>
+        <span class="spacer"></span><button class="ghost" onclick="skipEx()">דילוג</button></div></div>`;
+    setTimeout(() => {
+      const ta = document.getElementById("code");
+      if (!ta) return; // כבר עברו למסך אחר
+      ta.focus();
+      ta.addEventListener("keydown", ev => {
+        if (ev.key === "Tab") { ev.preventDefault(); const p = ta.selectionStart; ta.setRangeText("    ", p, ta.selectionEnd, "end"); }
+        if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); runEx(); return; }
+        // Enter רגיל: שומר על ההזחה של השורה, ומוסיף 4 רווחים אחרי שורה שנגמרת ב-:
+        if (ev.key === "Enter" && !ev.shiftKey) {
+          ev.preventDefault();
+          const p = ta.selectionStart, before = ta.value.slice(0, p);
+          const line = before.slice(before.lastIndexOf("\n") + 1);
+          let indent = line.match(/^ */)[0];
+          if (/:\s*$/.test(line)) indent += "    ";
+          ta.setRangeText("\n" + indent, p, ta.selectionEnd, "end");
+        }
+        // Backspace בתוך הזחה: מוחק 4 רווחים בבת אחת (כדי לצאת מ-if/for)
+        if (ev.key === "Backspace" && ta.selectionStart === ta.selectionEnd) {
+          const p = ta.selectionStart, before = ta.value.slice(0, p);
+          const line = before.slice(before.lastIndexOf("\n") + 1);
+          if (line.length >= 4 && /^ +$/.test(line)) {
+            ev.preventDefault();
+            const n = line.length % 4 || 4;
+            ta.setRangeText("", p - n, p, "end");
+          }
+        }
+      });
+      const s = document.getElementById("pyStatus");
+      s.textContent = "טוען את Python...";
+      getPy().then(() => { s.textContent = "Python מוכן ✓ (אפשר גם Ctrl+Enter)"; })
+             .catch(() => { s.textContent = "לא הצלחתי לטעון את Python. צריך חיבור לאינטרנט."; });
+    });
+  } else {
+    body = summary(l);
+  }
+  app.innerHTML = head + body;
+}
+
+function answer(k, btn) {
+  const l = LESSONS[cur.li], qi = cur.steps[cur.i].i, q = cur.steps[cur.i].q, st = L(l.id);
+  const rec = st.quiz[qi] ||= { firstTry: null, attempts: 0 };
+  if (rec.solved) return;
+  rec.attempts++;
+  const ok = k === q.a;
+  if (rec.firstTry === null) rec.firstTry = ok;
+  btn.classList.add(ok ? "ok" : "bad");
+  const fb = document.getElementById("fb");
+  if (ok) {
+    rec.solved = true;
+    fb.innerHTML = `<div class="fb ok">✔ נכון! ${esc(q.why)}</div>`;
+    document.getElementById("nextBtn").disabled = false;
+  } else {
+    fb.innerHTML = `<div class="fb bad">✘ לא בדיוק. נסו שוב — לא נורא, ככה לומדים.</div>`;
+    btn.disabled = true;
+  }
+  save();
+}
+
+async function runEx() {
+  const l = LESSONS[cur.li], xi = cur.steps[cur.i].i, x = l.exercises[xi], st = L(l.id);
+  const code = document.getElementById("code").value;
+  const out = document.getElementById("out"), fb = document.getElementById("fb"), btn = document.getElementById("runBtn");
+  if (!code.trim()) { fb.innerHTML = `<div class="fb warn">עוד לא כתבתם קוד 🙂</div>`; return; }
+  // אם בקוד יש input: מציגים תיבה לכל שאלה, וממלאים לפני ההרצה
+  // input בשורה מוזחת (בתוך לולאה או פונקציה) יכול לרוץ כמה פעמים: התיבה שלו מקבלת כמה תשובות מופרדות בפסיק
+  const inputs = [...code.matchAll(/\binput\s*\(\s*(?:(["'])(.*?)\1)?/g)].map(m => {
+    const lineStart = code.lastIndexOf("\n", m.index) + 1;
+    return { p: m[2] || "", multi: /^[ \t]+/.test(code.slice(lineStart, m.index)) };
+  });
+  const prompts = inputs.map(x => x.p + (x.multi ? "\u0002" : ""));
+  const inbox = document.getElementById("inbox");
+  window.tutorAnswers = [];
+  if (prompts.length) {
+    const sig = prompts.join("\u0001");
+    if (inbox.dataset.sig !== sig) {
+      const old = [...inbox.querySelectorAll("input")].map(f => f.value);
+      inbox.dataset.sig = sig;
+      inbox.innerHTML = `<div class="fb warn">⌨️ התוכנית שלכם שואלת ${prompts.length > 1 ? "שאלות" : "שאלה"}. הקלידו ${prompts.length > 1 ? "תשובות" : "תשובה"} ולחצו שוב על הרצה:</div>` +
+        inputs.map((x, k) => `<label class="inrow"><span class="inq">${esc(x.p || "(שאלה בלי טקסט)")}${x.multi ? `<div class="status" dir="rtl" style="font-family:inherit">🔁 השאלה בתוך לולאה: כתבו את כל התשובות, מופרדות בפסיק. למשל: <code dir="ltr">50, 20, 30</code></div>` : ""}</span><input dir="auto" value="${esc(old[k] || "")}" onkeydown="if(event.key==='Enter'){event.preventDefault();runEx()}"></label>`).join("");
+      fb.innerHTML = "";
+      const first = [...inbox.querySelectorAll("input")].find(f => !f.value) || inbox.querySelector("input");
+      first.focus();
+      return;
+    }
+    const fields = [...inbox.querySelectorAll("input")];
+    const empty = fields.find(f => !f.value.trim());
+    if (empty) { fb.innerHTML = `<div class="fb warn">מלאו תשובה בכל התיבות ואז הריצו.</div>`; empty.focus(); return; }
+    window.tutorAnswers = fields.flatMap((f, k) => inputs[k]?.multi ? f.value.split(",").map(s => s.trim()).filter(Boolean) : [f.value]);
+  } else { inbox.innerHTML = ""; inbox.dataset.sig = ""; }
+  btn.disabled = true; out.textContent = "מריץ...";
+  let r;
+  try { r = await runCode(code); }
+  catch { out.textContent = ""; fb.innerHTML = `<div class="fb bad">לא הצלחתי לטעון את Python. בדקו חיבור לאינטרנט ונסו שוב.</div>`; btn.disabled = false; return; }
+  btn.disabled = false;
+  const rec = st.ex[xi] ||= { attempts: 0, solved: false, hint: false };
+  rec.attempts++;
+  out.innerHTML = esc(r.lines.join("\n")) + (r.error ? `${r.lines.length ? "\n" : ""}<span class="err">${esc(r.error.raw)}</span>` : "") || `<span class="status">(לא הודפס כלום)</span>`;
+  if (r.error) {
+    fb.innerHTML = `<div class="fb bad"><b>שגיאה.</b> ${esc(r.error.he)}</div>`;
+  } else {
+    const c = x.check(r.lines, code, window.tutorTyped || []);
+    fb.innerHTML = `<div class="fb ${c.ok ? "ok" : "warn"}">${c.ok ? "✔ " : ""}${esc(c.msg)}</div>`;
+    if (c.ok) { rec.solved = true; document.getElementById("nextBtn").disabled = false; }
+  }
+  save();
+}
+function showHint() {
+  const l = LESSONS[cur.li], xi = cur.steps[cur.i].i, st = L(l.id);
+  const x = l.exercises[xi], rec = st.ex[xi] ||= { attempts: 0, solved: false, hint: false };
+  const box = document.getElementById("hint"), btn = document.getElementById("hintBtn");
+  if (x.nudge && !box.innerHTML) {
+    rec.nudge = true; save();
+    box.innerHTML = `<div class="fb warn hintbox" dir="rtl">💡 ${esc(x.nudge)}</div>`;
+    btn.textContent = "🔓 הצגת הפתרון";
+    return;
+  }
+  rec.hint = true; save();
+  box.innerHTML = `<div class="fb warn hintbox" dir="auto">💡 ${esc(x.hint)}</div>`;
+}
+function skipEx() { const l = LESSONS[cur.li]; const xi = cur.steps[cur.i].i; L(l.id).ex[xi] ||= { attempts: 0, solved: false, hint: false }; save(); next(); }
+
+function summary(l) {
+  const st = L(l.id); st.done = true; st.completedAt = new Date().toISOString(); save();
+  const s = score(l);
+  if (s.level === "mastered") { st.mastered = true; save(); }
+  const li = LESSONS.indexOf(l), nextL = LESSONS[li + 1];
+  const verdict = s.level === "mastered"
+    ? `<p class="big">🏆</p><h2>שולטים בנושא!</h2><p>עניתם נכון בניסיון ראשון על רוב השאלות ופתרתם את כל התרגילים. ${nextL && !l.optional ? `🔓 ${esc(nextL.title)} נפתח!` : "סיימתם את כל השיעורים! 🎉"}</p>`
+    : `<p class="big">🌱</p><h2>כמעט שם</h2><p>יש כמה דברים ששווה לחזק לפני שממשיכים. זה בדיוק התפקיד של חזרה.${nextL && !l.optional && !isMastered(l) ? " השיעור הבא ייפתח אחרי שליטה בשיעור הזה (80% בחידון בניסיון ראשון, כל התרגילים, ובלי 'לא הבנתי')." : ""}</p>`;
+  const weakAll = [...s.weak, ...s.confused];
+  const text = `סיכום ${l.title}
+חידון: ${s.first}/${l.quiz.length} נכונות בניסיון ראשון
+תרגילים: ${s.solved}/${l.exercises.length} נפתרו, רמזים: ${s.hints}${s.shown === null ? "" : `, פתרונות שנחשפו: ${s.shown}`}
+נושאים לחיזוק: ${weakAll.length ? weakAll.join(", ") : "אין"}
+סטטוס: ${s.level === "mastered" ? "שולט/ת" : "כדאי לחזור"}
+מה עזר / מה בלבל (כתבו כאן): `;
+  return `<div class="card">${verdict}
+    <ul><li>חידון: <b>${s.first}/${l.quiz.length}</b> נכונות בניסיון ראשון</li>
+    <li>תרגילים: <b>${s.solved}/${l.exercises.length}</b> נפתרו (רמזים: ${s.hints}${s.shown === null ? "" : `, פתרונות שנחשפו: ${s.shown}`})</li>
+    ${weakAll.length ? `<li>לחיזוק: ${weakAll.map(esc).join(" · ")}</li>` : ""}</ul></div>
+    <div class="card"><h2>שלחו לי את הסיכום 📋</h2>
+    <p>העתיקו את הטקסט, הוסיפו בשורה האחרונה מה עזר ומה בלבל, והדביקו לי בצ'אט. ככה אדע אם שולטים בנושא ואיך לשפר את השיעור הבא.</p>
+    <textarea class="copybox" id="sumText">${esc(text)}</textarea>
+    <div class="row"><button class="primary" onclick="copySum()">העתקה</button><span class="status" id="copied"></span>
+    <span class="spacer"></span><button onclick="goMenu()">לתפריט</button></div></div>`;
+}
+function copySum() {
+  const t = document.getElementById("sumText");
+  t.select();
+  const done = () => document.getElementById("copied").textContent = "הועתק ✓";
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t.value).then(done, () => { document.execCommand("copy"); done(); });
+  else { document.execCommand("copy"); done(); }
+}
+
+
+// ===================== חיבור לאפליקציה "מורה פרטי" =====================
+// בתוך האפליקציה הדף נפתח במסגרת בשם tutor-lesson. האפליקציה פותחת שיעור דרך #lesson-N,
+// וקוראת את ההתקדמות מ-tutor-progress-python: לכל שיעור מספר בין 0 ל-1.
+const EMBED = window.name === "tutor-lesson";
+function tellApp(v) { if (EMBED && parent !== window) try { parent.postMessage({ tutor: "route", v }, "*"); } catch {} }
+function syncApp() {
+  try {
+    const o = {};
+    LESSONS.forEach((l, i) => {
+      const st = P.lessons[l.id], s = st ? score(l) : null;
+      o[i + 1] = isMastered(l) || (l.optional && st && st.done) ? 1
+        : st && st.done ? 0.6
+        : st && (Object.keys(st.quiz).length || Object.keys(st.ex).length) ? 0.25 : 0;
+    });
+    localStorage.setItem("tutor-progress-python", JSON.stringify(o));
+  } catch {}
+}
+function goMenu() { if (EMBED) { tellApp("course"); } home(); history.replaceState(null, "", location.pathname); }
+const _startLesson = startLesson;
+startLesson = function (li) {
+  _startLesson(li);
+  if (cur && cur.li === li) { tellApp("lesson-" + (li + 1)); history.replaceState(null, "", "#lesson-" + (li + 1)); }
+};
+function routeHash() {
+  const m = location.hash.match(/^#lesson-(\d+)$/), i = m ? +m[1] - 1 : -1;
+  if (i >= 0 && i < LESSONS.length && isUnlocked(i)) startLesson(i); else home();
+}
+addEventListener("hashchange", routeHash);
+syncApp();
+routeHash();
+</script>
+</body>
+</html>
