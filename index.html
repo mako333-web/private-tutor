@@ -126,6 +126,11 @@ button{cursor:pointer}
 .wl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .wl button{height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--soft);font-size:15px}
 
+.mvlink{margin:12px 24px 0;align-self:flex-start;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:15px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mvbanner{margin:0 24px 14px;padding:14px 16px;border-radius:16px;background:rgba(255,253,249,.94);color:#1f1a2b;display:grid;gap:8px}
+.mvbanner a{color:#5b3a8c;font-weight:800;overflow-wrap:anywhere}
+.form textarea{width:100%;min-height:110px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--soft);font:14px/1.4 Assistant,sans-serif;direction:ltr;text-align:left}
+.ok{color:#1b7a43;font-weight:700}.bad{color:#b3123f;font-weight:700}
 @media(min-width:760px){
  .panel{justify-content:center;align-items:center;padding:24px}
  .panel .card{width:min(640px,100%);border-radius:28px;max-height:88vh}
@@ -159,6 +164,7 @@ button{cursor:pointer}
  <div class="shelfhead"><h2>התיקיות שלי</h2><span id="count"></span></div>
  <div class="shelf" id="shelf" aria-label="תיקיות נושאים"></div>
  <button class="resume" id="resume" hidden></button>
+ <button class="mvlink" id="mvopen">העברת התקדמות מהגרסה הקודמת</button>
 </main>
 
 <div class="panel" id="topic" hidden role="dialog" aria-modal="true" aria-labelledby="tname">
@@ -180,6 +186,19 @@ button{cursor:pointer}
    <button class="go" type="submit">הוספה למדף</button>
    <p>כשתרצה להתחיל, כתוב לי בצ׳אט ״בוא נבנה את התיקייה של…״ ואכין לה שיעורים כמו בקורס השעונים.</p>
    <ul class="wl" id="wl"></ul>
+  </form>
+ </div>
+</div>
+
+<div class="panel" id="mv" hidden role="dialog" aria-modal="true" aria-labelledby="mvname" style="--fc:#5b3a8c">
+ <div class="card">
+  <div class="ph"><div class="grab"></div><button class="x" id="mvclose" aria-label="סגירה">✕</button>
+   <h2 id="mvname">העברת התקדמות</h2><p>בגרסה הקודמת (בתוך Claude) לוחצים על ״העברת ההתקדמות לאפליקציה החדשה״, מעתיקים את הקוד ומדביקים אותו כאן.</p></div>
+  <form class="form" id="mvform">
+   <label for="mvcode">הדבקת הקוד</label>
+   <textarea id="mvcode" autocomplete="off" spellcheck="false"></textarea>
+   <button class="go" type="submit">העברת ההתקדמות</button>
+   <p id="mvmsg" aria-live="polite"></p>
   </form>
  </div>
 </div>
@@ -318,6 +337,24 @@ $('#ideas').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if
 $('#wl').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){A.wishes.splice(+b.dataset.del,1);save();renderWishes();renderHome();}});
 $('#aclose').addEventListener('click',()=>{$('#add').hidden=true});
 
+
+/* ---- bring progress over from the old version ---- */
+function mvImport(code){
+ const o=JSON.parse(decodeURIComponent(escape(atob(code.replace(/\s+/g,'')))));
+ if(!o||o.v!==1)throw 0;
+ if(o.w){const inc=JSON.parse(o.w),have=get('watchcourse-v1')||{};
+  const lx=Object.assign({},have.lx||{});for(const k in inc.lx||{})lx[k]=Object.assign({},lx[k]||{},inc.lx[k]);
+  const ex=[...new Set([...(have.explored||[]),...(inc.explored||[])])];
+  put('watchcourse-v1',Object.assign({},have,inc,{lx,explored:ex,l2:Object.assign({},have.l2||{},inc.l2||{}),quiz:Math.max(have.quiz||0,inc.quiz||0)}));}
+ if(o.a){const inc=JSON.parse(o.a);A.wishes=[...new Set([...(A.wishes||[]),...(inc.wishes||[])])];if(!A.last&&inc.last)A.last=inc.last;save();}
+}
+$('#mvopen').addEventListener('click',()=>{$('#mvcode').value='';$('#mvmsg').textContent='';$('#mv').hidden=false;});
+$('#mvform').addEventListener('submit',e=>{e.preventDefault();const m=$('#mvmsg');
+ try{mvImport($('#mvcode').value);const t=T('watches'),s=stat(t);m.className='ok';m.textContent=`ההתקדמות הועברה: ${s.done} מתוך ${t.lessons.length} שיעורי שעונים הושלמו.`;renderHome();setTimeout(()=>{$('#mv').hidden=true},1600);}
+ catch(err){m.className='bad';m.textContent='הקוד לא נקרא. העתק אותו שוב מהגרסה הקודמת, את כולו, ונסה שוב.';}});
+$('#mvclose').addEventListener('click',()=>{$('#mv').hidden=true});
+$('#mv').addEventListener('click',e=>{if(e.target.id=='mv')$('#mv').hidden=true});
+
 /* ---- events ---- */
 $('#shelf').addEventListener('click',e=>{const f=e.target.closest('.folder');if(!f)return;
  if(f.dataset.t) openTopic(f.dataset.t);
@@ -328,7 +365,7 @@ $('#tlist').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if
 $('#tclose').addEventListener('click',()=>{location.hash='home'});
 $('#lback').addEventListener('click',()=>{location.hash=cur?cur.id:'home'});
 for(const id of['topic','add'])$('#'+id).addEventListener('click',e=>{if(e.target.id==id){id=='add'?$('#add').hidden=true:location.hash='home'}});
-addEventListener('keydown',e=>{if(e.key!='Escape')return;if(!$('#add').hidden)$('#add').hidden=true;else if(!$('#lesson').hidden)location.hash=cur.id;else if(!$('#topic').hidden)location.hash='home';});
+addEventListener('keydown',e=>{if(e.key!='Escape')return;if(!$('#mv').hidden)$('#mv').hidden=true;else if(!$('#add').hidden)$('#add').hidden=true;else if(!$('#lesson').hidden)location.hash=cur.id;else if(!$('#topic').hidden)location.hash='home';});
 addEventListener('storage',()=>{renderHome();if(cur&&!$('#topic').hidden)openTopic(cur.id,false)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){sky();renderHome();}});
 
