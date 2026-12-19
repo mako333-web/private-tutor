@@ -244,6 +244,14 @@ const TOPICS=[{
  },
  href:n=>'watches.html#lesson-'+n
 }];
+/* more subjects: each lives in its own folder with a course.json */
+const EXTRA=['mechanics','israel'];
+const loadExtra=()=>Promise.all(EXTRA.map(id=>fetch(id+'/course.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))).then(list=>list.forEach((c,i)=>{
+ if(!c||!Array.isArray(c.lessons)||TOPICS.some(t=>t.id==EXTRA[i]))return; const id=EXTRA[i];
+ TOPICS.push({id,name:c.name,color:c.color||'#5b3a8c',desc:c.desc||'',icon:c.icon||'',mods:c.mods||[{t:c.name,d:''}],lessons:c.lessons,
+  progress:n=>{const v=+((get('tutor-progress-'+id)||{})[n])||0;return Math.max(0,Math.min(1,v));},
+  href:n=>id+'/index.html#lesson-'+n});
+}));
 const IDEAS=['אסטרונומיה','היסטוריה של ישראל','צילום','בישול','השקעות','מוזיקה'];
 
 let A=get('tutor-app-v1')||{};A.wishes=A.wishes||[];
@@ -371,6 +379,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){sky();ren
 
 sky(); setInterval(sky,5*60*1000);
 route();
+loadExtra().then(()=>{if(TOPICS.length>1)route();});
 setTimeout(()=>document.body.classList.remove('load'),1800);
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
